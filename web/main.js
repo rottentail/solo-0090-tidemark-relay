@@ -1,5 +1,5 @@
 import {api} from './api.js';
-import {archivePanel} from './archive-panel.js';
+import {archivePanel, quarantinePanel} from './archive-panel.js';
 import {element, size} from './format.js';
 import {policyPanel} from './policy-panel.js';
 import {trafficPanel} from './traffic-panel.js';
@@ -9,7 +9,8 @@ let identity;
 async function refresh() {
   const connection = element('link-state');
   try {
-    const [process, live, deliveries] = await Promise.all([api('/process'), api('/live'), api('/deliveries')]);
+    const [process, live, deliveries, quarantine] = await Promise.all(
+      [api('/process'), api('/live'), api('/deliveries'), api('/quarantine')]);
     const instance = `${process.boot_id}/${process.pid}/${process.start_ticks ?? 'unknown'}`;
     if (identity && instance !== identity) {
       location.reload();
@@ -32,6 +33,7 @@ async function refresh() {
       await archivePanel();
       archiveReady = true;
     }
+    quarantinePanel(quarantine);
   } catch (error) {
     connection.textContent = '● 观测中断';
     connection.dataset.offline = 'true';

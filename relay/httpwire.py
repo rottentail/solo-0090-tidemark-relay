@@ -60,6 +60,22 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, RecursionError) as error:
             raise RelayError(400, 'body_json', '请求必须是正确的 JSON') from error
 
+    def optional_body(self):
+        try:
+            length = int(self.headers.get('Content-Length', '0'))
+        except ValueError as error:
+            raise RelayError(400, 'body_length', '无效的请求字节数') from error
+        if length == 0:
+            return {}
+        if length > 8192:
+            raise RelayError(413, 'body_limit', '请求字节数超限')
+        if self.headers.get_content_type() != 'application/json':
+            raise RelayError(415, 'body_type', '仅接受 application/json')
+        try:
+            return json.loads(self.rfile.read(length))
+        except (ValueError, RecursionError) as error:
+            raise RelayError(400, 'body_json', '请求必须是正确的 JSON') from error
+
     def asset(self, name):
         path = ASSETS / name
         if path.parent != ASSETS or path.suffix not in {'.css', '.js', '.html'} or not path.is_file():

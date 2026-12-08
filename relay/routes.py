@@ -25,6 +25,8 @@ def route_request(handler):
             return handler.json(relay.control.live())
         if path == f'{PREFIX}/deliveries':
             return handler.json(relay.control.deliveries())
+        if path == f'{PREFIX}/quarantine':
+            return handler.json(relay.control.quarantine_view())
         if path == f'{PREFIX}/process':
             return handler.json(sample())
         parts = path.removeprefix(PREFIX + '/seals/').split('/')
@@ -44,6 +46,20 @@ def route_request(handler):
     if handler.command == 'POST' and path.startswith(PREFIX + '/seals/') and path.endswith('/inspect'):
         key = path.removeprefix(PREFIX + '/seals/').removesuffix('/inspect')
         return handler.json(inspect(relay.catalog, relay.catalog.get(key)))
+    if handler.command == 'POST' and path.startswith(PREFIX + '/seals/') and (
+            path.endswith('/quarantine') or path.endswith('/release')):
+        isolating = path.endswith('/quarantine')
+        suffix = '/quarantine' if isolating else '/release'
+        seal = relay.catalog.get(path.removeprefix(PREFIX + '/seals/').removesuffix(suffix))
+        message = handler.optional_body()
+        if not isinstance(message, dict) or set(message) - {'reason'}:
+            raise RelayError(422, 'invalid_change', '变更请求结构有误')
+        reason = message.get('reason')
+        if reason is not None and (not isinstance(reason, str) or not 0 < len(reason.strip()) <= 200):
+            raise RelayError(422, 'invalid_change', '隔离说明字段无效')
+        if isolating:
+            return handler.json(relay.control.isolate(seal, reason))
+        return handler.json(relay.control.reinstate(seal))
     if handler.command == 'POST' and path in (f'{PREFIX}/apply', f'{PREFIX}/rollback'):
         message = handler.body()
         applying = path.endswith('/apply')

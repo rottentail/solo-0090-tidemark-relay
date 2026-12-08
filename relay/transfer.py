@@ -7,6 +7,7 @@ from .window import select_window
 def transfer(relay, handler, seal, query):
     window = select_window(query, seal.size)
     channel = query.get('channel', 'beam')
+    relay.control.ensure_open(seal)
     with open_seal(relay.catalog, seal) as medium:
         medium.seek(window.start)
         lease = relay.control.admit(channel, seal, window)

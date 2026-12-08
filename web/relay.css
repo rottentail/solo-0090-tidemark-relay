@@ -52,5 +52,12 @@ input { display: block; margin-top: 5px; width: 100%; padding: 7px 8px; border: 
 .changes li { margin-bottom: 4px; }
 .segments { display: flex; gap: 4px; }
 .segments button[aria-pressed="true"] { background: #e4f2ed; color: #005a4b; border-color: #b0d2c7; }
+.state-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: .72rem; border: 1px solid #b0d2c7; background: #e4f2ed; color: #005a4b; }
+.state-badge[data-state="quarantined"] { background: #fdece4; border-color: #e0a07e; color: #9a3f16; }
+tr[data-quarantined="true"] { background: #fff8f4; }
+.quarantine-log { border-top: 1px solid var(--line); background: #f7fafb; padding: 12px 17px; }
+.quarantine-log h3 { font-size: .85rem; margin-bottom: 6px; }
+.quarantine-log ol { margin: 0; padding-left: 18px; color: var(--muted); font-size: .77rem; max-height: 128px; overflow: auto; }
+.quarantine-log li { margin-bottom: 4px; overflow-wrap: anywhere; }
 @media (max-width: 900px) { .bench { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 570px) { main { padding-top: 23px; } .gauges { grid-template-columns: repeat(2, 1fr); } .gauges div:nth-child(3) { border-left: 0; } .gauges div:nth-child(n+3) { border-top: 1px solid var(--line); } .intro p { font-size: .78rem; } }

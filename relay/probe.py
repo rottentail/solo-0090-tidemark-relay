@@ -47,7 +47,7 @@ class Probe:
             raise RuntimeError(f'{path}: {status} {data}')
         return data
 
-    def fetch(self, key, channel='beam', window=None, read_delay=0, abandon=False):
+    def fetch(self, key, channel='beam', window=None, read_delay=0, abandon=False, read_size=65_536):
         fields = {'channel': channel}
         if window is not None:
             fields.update(zip(('start', 'end'), window))
@@ -64,13 +64,19 @@ class Probe:
             generation = int(response.getheader('X-Tide-Generation', '0'))
             serial = int(response.getheader('X-Tide-Stream', '0'))
             if response.status in (200, 206) and abandon:
-                first = response.read(4096)
+                first = response.read(read_size)
                 digest.update(first)
                 received += len(first)
                 socket_handle.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack('ii', 1, 0))
                 response.close()
+            elif read_delay and response.status in (200, 206):
+                # 直接从底层套接字按固定上限接收，确保每个读取点后客户端节流真正生效
+                while data := socket_handle.recv(read_size):
+                    received += len(data)
+                    digest.update(data)
+                    sleep(read_delay)
             else:
-                while data := response.read(65_536):
+                while data := response.read(read_size):
                     received += len(data)
                     digest.update(data)
                     if read_delay:
