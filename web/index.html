@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>潮痕 · 归档交付</title>
+  <link rel="stylesheet" href="/assets/relay.css">
+  <script type="module" src="/assets/main.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="bar"><div class="wordmark"><span class="mark" aria-hidden="true">≋</span> 潮痕 <span class="product">/ 归档交付</span></div><output id="link-state" class="online" aria-live="polite">连接中</output></div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <div><h1 id="title">归档交付值班台</h1><p>核验封存片段，观察在途读流，原地调整交付策略。</p></div>
+      <div class="identity"><span>服务进程</span><strong id="pid">—</strong></div>
+    </section>
+    <section class="gauges" aria-label="运行状态">
+      <div><span>在途读流</span><strong id="active-count">—</strong><small id="ceiling">读取额度中</small></div>
+      <div><span>当前策略</span><strong id="profile-name">—</strong><small id="generation">读取代次中</small></div>
+      <div><span>进程读取量</span><strong id="io-total">—</strong><small>累计 rchar</small></div>
+      <div><span>驻留内存</span><strong id="rss">—</strong><small id="threads">线程数 —</small></div>
+    </section>
+    <div class="bench">
+      <div class="left-rail">
+        <section class="panel" aria-labelledby="archive-title">
+          <div class="section-head"><h2 id="archive-title">封存片段</h2><span id="seal-count"></span></div>
+          <div class="scroll"><table><thead><tr><th scope="col">观测片段</th><th scope="col">潮次</th><th scope="col">长度</th><th scope="col">操作</th></tr></thead><tbody id="seals"></tbody></table></div>
+          <div class="readout" id="seal-result" aria-live="polite">选择片段可核对介质摘要。</div>
+        </section>
+        <section class="panel" aria-labelledby="traffic-title">
+          <div class="section-head"><h2 id="traffic-title">运行记录</h2><div class="segments" aria-label="记录范围"><button type="button" id="live-tab" aria-pressed="true">在途</button><button type="button" id="history-tab" aria-pressed="false">交付簿</button></div></div>
+          <div class="scroll"><table><thead id="traffic-head"></thead><tbody id="traffic-rows"></tbody></table></div>
+        </section>
+      </div>
+      <aside class="panel policy" aria-labelledby="policy-title">
+        <div class="section-head"><h2 id="policy-title">读流策略</h2><span id="edit-generation"></span></div>
+        <form id="policy-form">
+          <label class="wide">策略名称<input name="name" required maxlength="48"></label>
+          <label>块大小（字节）<input name="chunk_bytes" type="number" required min="4096" max="262144"></label>
+          <label>发送间隔（ms）<input name="pause_ms" type="number" required min="0" max="100"></label>
+          <label>全局额度<input name="slots" type="number" required min="1" max="24"></label>
+          <label>阵列通道额度<input name="beam" type="number" required min="1" max="24"></label>
+          <label>值班通道额度<input name="desk" type="number" required min="1" max="24"></label>
+          <div class="actions wide"><button type="submit" id="apply" class="primary" disabled>应用策略</button><button type="button" id="rollback" disabled>回滚</button><button type="button" id="sync" disabled>载入当前</button></div>
+          <output class="policy-result wide" id="policy-result" aria-live="polite">策略仅对接下来接单的读流生效。</output>
+        </form>
+        <div class="changes"><h3>最近变更</h3><ol id="changes"></ol></div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

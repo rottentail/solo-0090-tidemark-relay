@@ -1,0 +1,2571 @@
+{
+  "task_source_schema_version": 1,
+  "cc_feedback_profile": "cc-feedback-2611",
+  "project_domain": "系统与存储",
+  "project_subdirection": "运行态黑盒剖析与原地热修",
+  "supported_task_types": [
+    "功能开发",
+    "代码重构",
+    "功能优化",
+    "依赖升级与迁移",
+    "质量保障",
+    "项目维护",
+    "技术讨论",
+    "问题排查与诊断",
+    "部署运维"
+  ],
+  "type_coverage": {
+    "功能开发": {
+      "status": "supported",
+      "reason": "有实时容量预演、跨连接续传、片段隔离、在线变更证据等新交付的源码基础",
+      "source_anchors": [
+        "relay/leases.py",
+        "relay/window.py",
+        "relay/process.py",
+        "relay/inspect_medium.py"
+      ]
+    },
+    "Bugfix": {
+      "status": "no_verified_defect",
+      "reason": "复核未发现同时满足真实性与困难度的基线缺陷"
+    },
+    "代码重构": {
+      "status": "supported",
+      "reason": "有接单、回滚和交付统计的现有职责关系可开展设计，当前未择独立重构题",
+      "source_anchors": [
+        "relay/coordinator.py",
+        "relay/revisions.py",
+        "relay/transfer.py"
+      ]
+    },
+    "功能优化": {
+      "status": "supported",
+      "reason": "接单、发布、核验三个已有工作流有可运行的不同演进路径",
+      "source_anchors": [
+        "relay/leases.py",
+        "relay/revisions.py",
+        "relay/inspect_medium.py"
+      ]
+    },
+    "依赖升级与迁移": {
+      "status": "supported",
+      "reason": "以真实 v1 策略与发布回滚入口为新版数据格式迁移基础",
+      "source_anchors": [
+        "relay/profile.py",
+        "relay/revisions.py",
+        "relay/routes.py"
+      ]
+    },
+    "质量保障": {
+      "status": "supported",
+      "reason": "真实流与交付簿适合交错验收，当前槽位用于较少覆盖的题型",
+      "source_anchors": [
+        "relay/scenarios.py",
+        "relay/probe.py",
+        "relay/transfer.py"
+      ]
+    },
+    "项目维护": {
+      "status": "supported",
+      "reason": "真实工作负载、两档策略与值班入口支撑可执行交接手册",
+      "source_anchors": [
+        "relay/scenarios.py",
+        "relay/operator.py",
+        "relay/process.py"
+      ]
+    },
+    "技术讨论": {
+      "status": "supported",
+      "reason": "真实客户端和累计 I/O 观测可以用于观测选型，本轮共用分析位分给诊断",
+      "source_anchors": [
+        "relay/process.py",
+        "relay/probe.py",
+        "relay/delivery_log.py"
+      ]
+    },
+    "问题排查与诊断": {
+      "status": "supported",
+      "reason": "等量读流可由服务端节奏和客户端施压分别产生相似长尾，需现场分辨",
+      "source_anchors": [
+        "relay/process.py",
+        "relay/transfer.py",
+        "relay/probe.py"
+      ]
+    },
+    "部署运维": {
+      "status": "supported",
+      "reason": "现有 Linux 容器、策略发布和进程观测提供现场运行交接边界，未择题",
+      "source_anchors": [
+        "relay/server.py",
+        "relay/process.py",
+        "relay/operator.py"
+      ]
+    },
+    "泛Agent需求": {
+      "status": "unsupported",
+      "reason": "当前没有已核实且独立于产品变更与值班手册的仓库外工作交付"
+    }
+  },
+  "prompt_contract": {
+    "schema_version": 1,
+    "mode": "integrated",
+    "baseline_tier": "deep-task-ready",
+    "generation_scope": {
+      "mode": "all_supported"
+    },
+    "maximum_project_prompts": 10,
+    "minimum_active_prompts": {},
+    "minimum_anchors": {
+      "功能开发": 15,
+      "功能优化": 15,
+      "依赖升级与迁移": 15,
+      "项目维护": 15,
+      "问题排查与诊断": 15
+    },
+    "capacity_floor": {
+      "modules": 8,
+      "workflows": 10,
+      "mechanisms": 8,
+      "entities": 8,
+      "state_machines": 5,
+      "extension_seams": 12,
+      "tension_points": 10
+    }
+  },
+  "entities": [
+    {
+      "id": "cruise",
+      "label": "潮次",
+      "invariants": [
+        "多个片段共享潮次名称"
+      ]
+    },
+    {
+      "id": "seal",
+      "label": "封存片段",
+      "invariants": [
+        "同一标识映射同一长度和摘要"
+      ]
+    },
+    {
+      "id": "window",
+      "label": "读窗口",
+      "invariants": [
+        "上界不包含且不能越过片段"
+      ]
+    },
+    {
+      "id": "medium",
+      "label": "打开介质",
+      "invariants": [
+        "大小与封存目录一致后读取"
+      ]
+    },
+    {
+      "id": "channel",
+      "label": "值班通道",
+      "invariants": [
+        "接单同时受全局和本通道限额"
+      ]
+    },
+    {
+      "id": "lease",
+      "label": "读流租约",
+      "invariants": [
+        "生存期固定接单代次"
+      ]
+    },
+    {
+      "id": "revision",
+      "label": "策略代次",
+      "invariants": [
+        "已生效代次严格递增"
+      ]
+    },
+    {
+      "id": "change",
+      "label": "变更事件",
+      "invariants": [
+        "追踪旧与新代次及单调时间"
+      ]
+    },
+    {
+      "id": "receipt",
+      "label": "交付记录",
+      "invariants": [
+        "完成时确定结局，最近明细有界"
+      ]
+    },
+    {
+      "id": "process",
+      "label": "进程采样",
+      "invariants": [
+        "启动时刻配合 PID 识别同一实例"
+      ]
+    }
+  ],
+  "state_machines": [
+    {
+      "subject": "medium",
+      "states": [
+        "unopened",
+        "readable",
+        "conflict",
+        "closed"
+      ],
+      "transitions": [
+        "unopened->readable",
+        "unopened->conflict",
+        "readable->closed"
+      ],
+      "invariants": [
+        "文件句柄取得后独立于路径的后续解析"
+      ]
+    },
+    {
+      "subject": "lease",
+      "states": [
+        "requested",
+        "admitted",
+        "rejected",
+        "complete",
+        "client_gone",
+        "io_error"
+      ],
+      "transitions": [
+        "requested->admitted",
+        "requested->rejected",
+        "admitted->complete",
+        "admitted->client_gone",
+        "admitted->io_error"
+      ],
+      "invariants": [
+        "结束都释放接单份额"
+      ]
+    },
+    {
+      "subject": "revision",
+      "states": [
+        "candidate",
+        "current",
+        "previous",
+        "retired"
+      ],
+      "transitions": [
+        "candidate->current",
+        "current->previous",
+        "previous->retired"
+      ],
+      "invariants": [
+        "恢复前代配置时分配新代次"
+      ]
+    },
+    {
+      "subject": "receipt",
+      "states": [
+        "in_flight",
+        "recorded",
+        "evicted"
+      ],
+      "transitions": [
+        "in_flight->recorded",
+        "recorded->evicted"
+      ],
+      "invariants": [
+        "驱逐细节不减累计计数"
+      ]
+    },
+    {
+      "subject": "change",
+      "states": [
+        "requested",
+        "stale",
+        "invalid",
+        "applied",
+        "unchanged"
+      ],
+      "transitions": [
+        "requested->stale",
+        "requested->invalid",
+        "requested->applied",
+        "requested->unchanged"
+      ],
+      "invariants": [
+        "只有 applied 事件前进代次"
+      ]
+    }
+  ],
+  "capability_families": [
+    {
+      "family": "运行态交付扩展",
+      "occupied_by": [],
+      "available": true
+    },
+    {
+      "family": "在线工作流调整",
+      "occupied_by": [],
+      "available": true
+    },
+    {
+      "family": "策略格式与兼容",
+      "occupied_by": [],
+      "available": true
+    },
+    {
+      "family": "值班交接与复核",
+      "occupied_by": [],
+      "available": true
+    },
+    {
+      "family": "运行态观测与归因",
+      "occupied_by": [],
+      "available": true
+    }
+  ],
+  "extension_seams": [
+    {
+      "id": "impact",
+      "anchor": "relay/coordinator.py:live",
+      "entry": "GET /live",
+      "distinct_outcome": "基于正在使用的额度评估候选策略",
+      "mechanism": "capacity"
+    },
+    {
+      "id": "resume",
+      "anchor": "relay/transfer.py:transfer",
+      "entry": "GET /seals/{key}/bytes?start=…&end=…",
+      "distinct_outcome": "有凭证的跨连接传交付续作",
+      "mechanism": "resource_lifecycle"
+    },
+    {
+      "id": "quarantine",
+      "anchor": "relay/inspect_medium.py:inspect",
+      "entry": "POST /seals/{key}/inspect",
+      "distinct_outcome": "单片新流隔离与恢复",
+      "mechanism": "state_machine"
+    },
+    {
+      "id": "evidence",
+      "anchor": "relay/process.py:sample",
+      "entry": "GET /process",
+      "distinct_outcome": "导出可复核的在线变更证据",
+      "mechanism": "time_semantics"
+    },
+    {
+      "id": "slots",
+      "anchor": "relay/leases.py:acquire",
+      "entry": "GET /seals/{key}/bytes?channel=…",
+      "distinct_outcome": "窗口等待期间改判可接单资格",
+      "mechanism": "capacity"
+    },
+    {
+      "id": "scoped",
+      "anchor": "relay/revisions.py:change",
+      "entry": "POST /apply",
+      "distinct_outcome": "分通道试行与撤回",
+      "mechanism": "versioning_audit"
+    },
+    {
+      "id": "budget",
+      "anchor": "relay/inspect_medium.py:inspect",
+      "entry": "POST /seals/{key}/inspect",
+      "distinct_outcome": "预算化的可继续介质核验",
+      "mechanism": "concurrency"
+    },
+    {
+      "id": "codec",
+      "anchor": "relay/profile.py:decode",
+      "entry": "POST /apply",
+      "distinct_outcome": "稳定交换格式兼容",
+      "mechanism": "policy_rules"
+    },
+    {
+      "id": "recovery",
+      "anchor": "relay/revisions.py:change",
+      "entry": "POST /rollback",
+      "distinct_outcome": "回滚前外部确认旧流统计边界",
+      "mechanism": "recovery_rollback"
+    },
+    {
+      "id": "delivered",
+      "anchor": "relay/delivery_log.py:finish",
+      "entry": "GET /deliveries",
+      "distinct_outcome": "按对端确认关联真实收取和发送",
+      "mechanism": "lineage"
+    },
+    {
+      "id": "eof",
+      "anchor": "relay/window.py:select_window",
+      "entry": "GET /seals/{key}/bytes?start=…&end=…",
+      "distinct_outcome": "并列多窗的独立回读",
+      "mechanism": "error_propagation"
+    },
+    {
+      "id": "medium",
+      "anchor": "relay/medium.py:open_seal",
+      "entry": "GET /seals/{key}/bytes",
+      "distinct_outcome": "多介质路径的封存身份确定",
+      "mechanism": "snapshot_consistency"
+    },
+    {
+      "id": "global",
+      "anchor": "relay/coordinator.py:admit",
+      "entry": "GET /seals/{key}/bytes?channel=…",
+      "distinct_outcome": "监视全局额度争用",
+      "mechanism": "concurrency"
+    },
+    {
+      "id": "rejection",
+      "anchor": "relay/delivery_log.py:reject",
+      "entry": "GET /deliveries",
+      "distinct_outcome": "区分暂拒与终结的观测汇总",
+      "mechanism": "capacity"
+    },
+    {
+      "id": "repeat",
+      "anchor": "relay/coordinator.py:change",
+      "entry": "POST /apply",
+      "distinct_outcome": "变更重试的幂等证据",
+      "mechanism": "idempotency"
+    }
+  ],
+  "tension_points": [
+    {
+      "workflow_id": "catalog",
+      "description": "目录读到的片段能否依身份再次定位",
+      "observable_failure": "从未知名称读出其他归档"
+    },
+    {
+      "workflow_id": "window",
+      "description": "对外闭区间头与实际半开读取的一致性",
+      "observable_failure": "末字节多读或偏移一位"
+    },
+    {
+      "workflow_id": "full",
+      "description": "响应开始前对介质验证及租约取得",
+      "observable_failure": "介质无效却提交成功状态"
+    },
+    {
+      "workflow_id": "channel",
+      "description": "通道份额和全局资源要同时成立",
+      "observable_failure": "一个通道无意阻塞另一个通道"
+    },
+    {
+      "workflow_id": "inspect",
+      "description": "文件长度一致并不能证明字节完整",
+      "observable_failure": "误判同长改变为完整"
+    },
+    {
+      "workflow_id": "live",
+      "description": "当前代次改变但旧租约保持",
+      "observable_failure": "旧流被错误标作新代次"
+    },
+    {
+      "workflow_id": "history",
+      "description": "套接字发送字节与客户端实收字节口径不同",
+      "observable_failure": "中断流被记为完成"
+    },
+    {
+      "workflow_id": "process",
+      "description": "多个累计指标与启动身份约束可比较窗口",
+      "observable_failure": "把不同进程累计值直接相减"
+    },
+    {
+      "workflow_id": "apply",
+      "description": "变更与流接单要有可观测顺序",
+      "observable_failure": "切换时半个旧流改用新策略"
+    },
+    {
+      "workflow_id": "rollback",
+      "description": "恢复配置与代次单调性同时成立",
+      "observable_failure": "回滚复用旧代次导致交付复核歧义"
+    }
+  ],
+  "prompt_anchors": [
+    {
+      "id": "1-impact",
+      "task_type": "功能开发",
+      "capability_family": "运行态交付扩展",
+      "subject": "活动租约",
+      "state": "变更前",
+      "invariant": "候选观察不改变接单政策",
+      "observable": "候选影响图：在途年龄与受影响范围",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "live"
+      ],
+      "source_anchors": [
+        "relay/coordinator.py",
+        "relay/server.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/coordinator.py",
+          "relay/server.py"
+        ],
+        "functions": [
+          "live"
+        ]
+      },
+      "extension_seam_id": "impact"
+    },
+    {
+      "id": "1-resume",
+      "task_type": "功能开发",
+      "capability_family": "运行态交付扩展",
+      "subject": "传输凭证",
+      "state": "对端断开",
+      "invariant": "续作核对封存身份与实际实收范围",
+      "observable": "交付续传凭证：重连后的完整对象",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "window"
+      ],
+      "source_anchors": [
+        "relay/transfer.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/transfer.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "transfer"
+        ]
+      },
+      "extension_seam_id": "resume"
+    },
+    {
+      "id": "1-quarantine",
+      "task_type": "功能开发",
+      "capability_family": "运行态交付扩展",
+      "subject": "封存片段",
+      "state": "介质不符",
+      "invariant": "相邻片段继续按原通道交付",
+      "observable": "在线介质下线清单：片段级生效与解除",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "inspect"
+      ],
+      "source_anchors": [
+        "relay/inspect_medium.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/inspect_medium.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "inspect"
+        ]
+      },
+      "extension_seam_id": "quarantine"
+    },
+    {
+      "id": "1-evidence",
+      "task_type": "功能开发",
+      "capability_family": "运行态交付扩展",
+      "subject": "进程采样",
+      "state": "变更重叠",
+      "invariant": "进程身份与在途记录关联",
+      "observable": "变更证据包：可验证的证据完整性",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "process"
+      ],
+      "source_anchors": [
+        "relay/process.py",
+        "relay/server.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/process.py",
+          "relay/server.py"
+        ],
+        "functions": [
+          "sample"
+        ]
+      },
+      "extension_seam_id": "evidence"
+    },
+    {
+      "id": "1-slots",
+      "task_type": "功能开发",
+      "capability_family": "运行态交付扩展",
+      "subject": "值班通道",
+      "state": "繁忙",
+      "invariant": "全局与分通道额度同时正确",
+      "observable": "短窗口临时等待席：短窗口等待结果",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "channel"
+      ],
+      "source_anchors": [
+        "relay/leases.py",
+        "relay/server.py",
+        "relay/window.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/leases.py",
+          "relay/server.py",
+          "relay/window.py"
+        ],
+        "functions": [
+          "acquire"
+        ]
+      },
+      "extension_seam_id": "slots"
+    },
+    {
+      "id": "1-scoped",
+      "task_type": "功能开发",
+      "capability_family": "运行态交付扩展",
+      "subject": "通道代次",
+      "state": "全局与试行交错",
+      "invariant": "恢复时保留其他已生效值",
+      "observable": "单通道覆盖层：分通道接单来源",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "apply"
+      ],
+      "source_anchors": [
+        "relay/revisions.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/revisions.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "change"
+        ]
+      },
+      "extension_seam_id": "scoped"
+    },
+    {
+      "id": "1-budget",
+      "task_type": "功能开发",
+      "capability_family": "运行态交付扩展",
+      "subject": "核验任务",
+      "state": "部分完成",
+      "invariant": "身份变化不能产生完整确认",
+      "observable": "异步隔离核验台：可复核的核验进度",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "inspect"
+      ],
+      "source_anchors": [
+        "relay/inspect_medium.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/inspect_medium.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "inspect"
+        ]
+      },
+      "extension_seam_id": "budget"
+    },
+    {
+      "id": "1-codec",
+      "task_type": "功能开发",
+      "capability_family": "运行态交付扩展",
+      "subject": "策略文档",
+      "state": "新旧格式混用",
+      "invariant": "同含义策略得出同样接单结果",
+      "observable": "策略可移植交换件：跨版本发布与回读",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "apply"
+      ],
+      "source_anchors": [
+        "relay/profile.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/profile.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "decode"
+        ]
+      },
+      "extension_seam_id": "codec"
+    },
+    {
+      "id": "1-recovery",
+      "task_type": "功能开发",
+      "capability_family": "运行态交付扩展",
+      "subject": "旧策略",
+      "state": "并发回滚",
+      "invariant": "不能用新配置重述旧流",
+      "observable": "有确认的回滚安排：回滚前后归属",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "rollback"
+      ],
+      "source_anchors": [
+        "relay/revisions.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/revisions.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "change"
+        ]
+      },
+      "extension_seam_id": "recovery"
+    },
+    {
+      "id": "1-delivered",
+      "task_type": "功能开发",
+      "capability_family": "运行态交付扩展",
+      "subject": "交付记录",
+      "state": "有界历史缺口",
+      "invariant": "记录驱逐不产生虚假的实收成果",
+      "observable": "客户端收讫信号：审计能识别已驱逐记录",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "history"
+      ],
+      "source_anchors": [
+        "relay/delivery_log.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/delivery_log.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "finish"
+        ]
+      },
+      "extension_seam_id": "delivered"
+    },
+    {
+      "id": "1-eof",
+      "task_type": "功能开发",
+      "capability_family": "运行态交付扩展",
+      "subject": "读窗口",
+      "state": "封存末尾",
+      "invariant": "多个窗口不能混淆片段界限",
+      "observable": "多窗口交付件：独立分段完整性",
+      "primary_mechanism": "error_propagation",
+      "workflow_ids": [
+        "window"
+      ],
+      "source_anchors": [
+        "relay/window.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/window.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "select_window"
+        ]
+      },
+      "extension_seam_id": "eof"
+    },
+    {
+      "id": "1-medium",
+      "task_type": "功能开发",
+      "capability_family": "运行态交付扩展",
+      "subject": "介质",
+      "state": "同长替换",
+      "invariant": "读取结果的封存身份可判定",
+      "observable": "归档镜像分流：来源不同的实收归属",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "full"
+      ],
+      "source_anchors": [
+        "relay/medium.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/medium.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "open_seal"
+        ]
+      },
+      "extension_seam_id": "medium"
+    },
+    {
+      "id": "1-global",
+      "task_type": "功能开发",
+      "capability_family": "运行态交付扩展",
+      "subject": "全局额度",
+      "state": "额度收紧",
+      "invariant": "存活旧租约计入新单判定",
+      "observable": "全局争用轨迹：动态配额争用刻度",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "channel"
+      ],
+      "source_anchors": [
+        "relay/coordinator.py",
+        "relay/server.py",
+        "relay/window.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/coordinator.py",
+          "relay/server.py",
+          "relay/window.py"
+        ],
+        "functions": [
+          "admit"
+        ]
+      },
+      "extension_seam_id": "global"
+    },
+    {
+      "id": "1-rejection",
+      "task_type": "功能开发",
+      "capability_family": "运行态交付扩展",
+      "subject": "拒绝计数",
+      "state": "过载",
+      "invariant": "单次拒绝与传输结束分别观察",
+      "observable": "繁忙区间统计：分类拒绝与容量决定对照",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "history"
+      ],
+      "source_anchors": [
+        "relay/delivery_log.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/delivery_log.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "reject"
+        ]
+      },
+      "extension_seam_id": "rejection"
+    },
+    {
+      "id": "1-repeat",
+      "task_type": "功能开发",
+      "capability_family": "运行态交付扩展",
+      "subject": "变更事件",
+      "state": "重复提交",
+      "invariant": "重复内容不能造出新的变更记录",
+      "observable": "变更收据：客户端重做对应同一配置事实",
+      "primary_mechanism": "idempotency",
+      "workflow_ids": [
+        "apply"
+      ],
+      "source_anchors": [
+        "relay/coordinator.py",
+        "relay/server.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/coordinator.py",
+          "relay/server.py"
+        ],
+        "functions": [
+          "change"
+        ]
+      },
+      "extension_seam_id": "repeat"
+    },
+    {
+      "id": "2-impact",
+      "task_type": "功能优化",
+      "capability_family": "在线工作流调整",
+      "subject": "活动租约",
+      "state": "变更前",
+      "invariant": "候选观察不改变接单政策",
+      "observable": "在途筛查加入接单前读负担：在途年龄与受影响范围",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "live"
+      ],
+      "source_anchors": [
+        "relay/coordinator.py",
+        "relay/server.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/coordinator.py",
+          "relay/server.py"
+        ],
+        "functions": [
+          "live"
+        ]
+      }
+    },
+    {
+      "id": "2-resume",
+      "task_type": "功能优化",
+      "capability_family": "在线工作流调整",
+      "subject": "传输凭证",
+      "state": "对端断开",
+      "invariant": "续作核对封存身份与实际实收范围",
+      "observable": "读窗口纳入断线已收范围：重连后的完整对象",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "window"
+      ],
+      "source_anchors": [
+        "relay/transfer.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/transfer.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "transfer"
+        ]
+      }
+    },
+    {
+      "id": "2-quarantine",
+      "task_type": "功能优化",
+      "capability_family": "在线工作流调整",
+      "subject": "封存片段",
+      "state": "介质不符",
+      "invariant": "相邻片段继续按原通道交付",
+      "observable": "核验输出明确停止新单影响：片段级生效与解除",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "inspect"
+      ],
+      "source_anchors": [
+        "relay/inspect_medium.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/inspect_medium.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "inspect"
+        ]
+      }
+    },
+    {
+      "id": "2-evidence",
+      "task_type": "功能优化",
+      "capability_family": "在线工作流调整",
+      "subject": "进程采样",
+      "state": "变更重叠",
+      "invariant": "进程身份与在途记录关联",
+      "observable": "进程样本可比较的时间区间：可验证的证据完整性",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "process"
+      ],
+      "source_anchors": [
+        "relay/process.py",
+        "relay/server.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/process.py",
+          "relay/server.py"
+        ],
+        "functions": [
+          "sample"
+        ]
+      }
+    },
+    {
+      "id": "2-slots",
+      "task_type": "功能优化",
+      "capability_family": "在线工作流调整",
+      "subject": "值班通道",
+      "state": "繁忙",
+      "invariant": "全局与分通道额度同时正确",
+      "observable": "按等待期限保留窗口：短窗口等待结果",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "channel"
+      ],
+      "source_anchors": [
+        "relay/leases.py",
+        "relay/server.py",
+        "relay/window.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/leases.py",
+          "relay/server.py",
+          "relay/window.py"
+        ],
+        "functions": [
+          "acquire"
+        ]
+      }
+    },
+    {
+      "id": "2-scoped",
+      "task_type": "功能优化",
+      "capability_family": "在线工作流调整",
+      "subject": "通道代次",
+      "state": "全局与试行交错",
+      "invariant": "恢复时保留其他已生效值",
+      "observable": "通道级试行并保留总额：分通道接单来源",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "apply"
+      ],
+      "source_anchors": [
+        "relay/revisions.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/revisions.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "change"
+        ]
+      }
+    },
+    {
+      "id": "2-budget",
+      "task_type": "功能优化",
+      "capability_family": "在线工作流调整",
+      "subject": "核验任务",
+      "state": "部分完成",
+      "invariant": "身份变化不能产生完整确认",
+      "observable": "核验分时推进与取消：可复核的核验进度",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "inspect"
+      ],
+      "source_anchors": [
+        "relay/inspect_medium.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/inspect_medium.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "inspect"
+        ]
+      }
+    },
+    {
+      "id": "2-codec",
+      "task_type": "功能优化",
+      "capability_family": "在线工作流调整",
+      "subject": "策略文档",
+      "state": "新旧格式混用",
+      "invariant": "同含义策略得出同样接单结果",
+      "observable": "布署已有配置时显示实际字段：跨版本发布与回读",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "apply"
+      ],
+      "source_anchors": [
+        "relay/profile.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/profile.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "decode"
+        ]
+      }
+    },
+    {
+      "id": "2-recovery",
+      "task_type": "功能优化",
+      "capability_family": "在线工作流调整",
+      "subject": "旧策略",
+      "state": "并发回滚",
+      "invariant": "不能用新配置重述旧流",
+      "observable": "在途回滚前后连续预览：回滚前后归属",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "rollback"
+      ],
+      "source_anchors": [
+        "relay/revisions.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/revisions.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "change"
+        ]
+      }
+    },
+    {
+      "id": "2-delivered",
+      "task_type": "功能优化",
+      "capability_family": "在线工作流调整",
+      "subject": "交付记录",
+      "state": "有界历史缺口",
+      "invariant": "记录驱逐不产生虚假的实收成果",
+      "observable": "交付历史分辨待确认终态：审计能识别已驱逐记录",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "history"
+      ],
+      "source_anchors": [
+        "relay/delivery_log.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/delivery_log.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "finish"
+        ]
+      }
+    },
+    {
+      "id": "2-eof",
+      "task_type": "功能优化",
+      "capability_family": "在线工作流调整",
+      "subject": "读窗口",
+      "state": "封存末尾",
+      "invariant": "多个窗口不能混淆片段界限",
+      "observable": "单次交付接收多个保序区间：独立分段完整性",
+      "primary_mechanism": "error_propagation",
+      "workflow_ids": [
+        "window"
+      ],
+      "source_anchors": [
+        "relay/window.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/window.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "select_window"
+        ]
+      }
+    },
+    {
+      "id": "2-medium",
+      "task_type": "功能优化",
+      "capability_family": "在线工作流调整",
+      "subject": "介质",
+      "state": "同长替换",
+      "invariant": "读取结果的封存身份可判定",
+      "observable": "介质拒绝时保持可核验的源身份：来源不同的实收归属",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "full"
+      ],
+      "source_anchors": [
+        "relay/medium.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/medium.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "open_seal"
+        ]
+      }
+    },
+    {
+      "id": "2-global",
+      "task_type": "功能优化",
+      "capability_family": "在线工作流调整",
+      "subject": "全局额度",
+      "state": "额度收紧",
+      "invariant": "存活旧租约计入新单判定",
+      "observable": "收紧容量时给旧租约到期预估：动态配额争用刻度",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "channel"
+      ],
+      "source_anchors": [
+        "relay/coordinator.py",
+        "relay/server.py",
+        "relay/window.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/coordinator.py",
+          "relay/server.py",
+          "relay/window.py"
+        ],
+        "functions": [
+          "admit"
+        ]
+      }
+    },
+    {
+      "id": "2-rejection",
+      "task_type": "功能优化",
+      "capability_family": "在线工作流调整",
+      "subject": "拒绝计数",
+      "state": "过载",
+      "invariant": "单次拒绝与传输结束分别观察",
+      "observable": "繁忙提示按竞争通道区分：分类拒绝与容量决定对照",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "history"
+      ],
+      "source_anchors": [
+        "relay/delivery_log.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/delivery_log.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "reject"
+        ]
+      }
+    },
+    {
+      "id": "2-repeat",
+      "task_type": "功能优化",
+      "capability_family": "在线工作流调整",
+      "subject": "变更事件",
+      "state": "重复提交",
+      "invariant": "重复内容不能造出新的变更记录",
+      "observable": "重复提交带可过期意图：客户端重做对应同一配置事实",
+      "primary_mechanism": "idempotency",
+      "workflow_ids": [
+        "apply"
+      ],
+      "source_anchors": [
+        "relay/coordinator.py",
+        "relay/server.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/coordinator.py",
+          "relay/server.py"
+        ],
+        "functions": [
+          "change"
+        ]
+      }
+    },
+    {
+      "id": "3-impact",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "策略格式与兼容",
+      "subject": "活动租约",
+      "state": "变更前",
+      "invariant": "候选观察不改变接单政策",
+      "observable": "活动观测格式保留快照时点：在途年龄与受影响范围",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "live"
+      ],
+      "source_anchors": [
+        "relay/coordinator.py",
+        "relay/server.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/coordinator.py",
+          "relay/server.py"
+        ],
+        "functions": [
+          "live"
+        ]
+      }
+    },
+    {
+      "id": "3-resume",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "策略格式与兼容",
+      "subject": "传输凭证",
+      "state": "对端断开",
+      "invariant": "续作核对封存身份与实际实收范围",
+      "observable": "客户端收据格式兼容旧序号：重连后的完整对象",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "window"
+      ],
+      "source_anchors": [
+        "relay/transfer.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/transfer.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "transfer"
+        ]
+      }
+    },
+    {
+      "id": "3-quarantine",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "策略格式与兼容",
+      "subject": "封存片段",
+      "state": "介质不符",
+      "invariant": "相邻片段继续按原通道交付",
+      "observable": "封存身份迁移时匹配同长度不同内容：片段级生效与解除",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "inspect"
+      ],
+      "source_anchors": [
+        "relay/inspect_medium.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/inspect_medium.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "inspect"
+        ]
+      }
+    },
+    {
+      "id": "3-evidence",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "策略格式与兼容",
+      "subject": "进程采样",
+      "state": "变更重叠",
+      "invariant": "进程身份与在途记录关联",
+      "observable": "进程采样格式迁移保留计数口径：可验证的证据完整性",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "process"
+      ],
+      "source_anchors": [
+        "relay/process.py",
+        "relay/server.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/process.py",
+          "relay/server.py"
+        ],
+        "functions": [
+          "sample"
+        ]
+      }
+    },
+    {
+      "id": "3-slots",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "策略格式与兼容",
+      "subject": "值班通道",
+      "state": "繁忙",
+      "invariant": "全局与分通道额度同时正确",
+      "observable": "通道配额格式校验保持饱和结果：短窗口等待结果",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "channel"
+      ],
+      "source_anchors": [
+        "relay/leases.py",
+        "relay/server.py",
+        "relay/window.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/leases.py",
+          "relay/server.py",
+          "relay/window.py"
+        ],
+        "functions": [
+          "acquire"
+        ]
+      }
+    },
+    {
+      "id": "3-scoped",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "策略格式与兼容",
+      "subject": "通道代次",
+      "state": "全局与试行交错",
+      "invariant": "恢复时保留其他已生效值",
+      "observable": "作用域配置新旧表达等义：分通道接单来源",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "apply"
+      ],
+      "source_anchors": [
+        "relay/revisions.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/revisions.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "change"
+        ]
+      }
+    },
+    {
+      "id": "3-budget",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "策略格式与兼容",
+      "subject": "核验任务",
+      "state": "部分完成",
+      "invariant": "身份变化不能产生完整确认",
+      "observable": "核验摘要格式升级保留历史比对：可复核的核验进度",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "inspect"
+      ],
+      "source_anchors": [
+        "relay/inspect_medium.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/inspect_medium.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "inspect"
+        ]
+      }
+    },
+    {
+      "id": "3-codec",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "策略格式与兼容",
+      "subject": "策略文档",
+      "state": "新旧格式混用",
+      "invariant": "同含义策略得出同样接单结果",
+      "observable": "版本一策略与便携版本在线迁移：跨版本发布与回读",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "apply"
+      ],
+      "source_anchors": [
+        "relay/profile.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/profile.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "decode"
+        ]
+      }
+    },
+    {
+      "id": "3-recovery",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "策略格式与兼容",
+      "subject": "旧策略",
+      "state": "并发回滚",
+      "invariant": "不能用新配置重述旧流",
+      "observable": "迁移交错时上一策略可复用：回滚前后归属",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "rollback"
+      ],
+      "source_anchors": [
+        "relay/revisions.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/revisions.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "change"
+        ]
+      }
+    },
+    {
+      "id": "3-delivered",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "策略格式与兼容",
+      "subject": "交付记录",
+      "state": "有界历史缺口",
+      "invariant": "记录驱逐不产生虚假的实收成果",
+      "observable": "交付记录新旧终态兼容：审计能识别已驱逐记录",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "history"
+      ],
+      "source_anchors": [
+        "relay/delivery_log.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/delivery_log.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "finish"
+        ]
+      }
+    },
+    {
+      "id": "3-eof",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "策略格式与兼容",
+      "subject": "读窗口",
+      "state": "封存末尾",
+      "invariant": "多个窗口不能混淆片段界限",
+      "observable": "窗口端点格式互认：独立分段完整性",
+      "primary_mechanism": "error_propagation",
+      "workflow_ids": [
+        "window"
+      ],
+      "source_anchors": [
+        "relay/window.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/window.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "select_window"
+        ]
+      }
+    },
+    {
+      "id": "3-medium",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "策略格式与兼容",
+      "subject": "介质",
+      "state": "同长替换",
+      "invariant": "读取结果的封存身份可判定",
+      "observable": "介质目录格式升级不误重绑：来源不同的实收归属",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "full"
+      ],
+      "source_anchors": [
+        "relay/medium.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/medium.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "open_seal"
+        ]
+      }
+    },
+    {
+      "id": "3-global",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "策略格式与兼容",
+      "subject": "全局额度",
+      "state": "额度收紧",
+      "invariant": "存活旧租约计入新单判定",
+      "observable": "全局额度旧值迁移：动态配额争用刻度",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "channel"
+      ],
+      "source_anchors": [
+        "relay/coordinator.py",
+        "relay/server.py",
+        "relay/window.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/coordinator.py",
+          "relay/server.py",
+          "relay/window.py"
+        ],
+        "functions": [
+          "admit"
+        ]
+      }
+    },
+    {
+      "id": "3-rejection",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "策略格式与兼容",
+      "subject": "拒绝计数",
+      "state": "过载",
+      "invariant": "单次拒绝与传输结束分别观察",
+      "observable": "拒绝结果枚举升级：分类拒绝与容量决定对照",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "history"
+      ],
+      "source_anchors": [
+        "relay/delivery_log.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/delivery_log.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "reject"
+        ]
+      }
+    },
+    {
+      "id": "3-repeat",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "策略格式与兼容",
+      "subject": "变更事件",
+      "state": "重复提交",
+      "invariant": "重复内容不能造出新的变更记录",
+      "observable": "变更幂等的混合格式重试：客户端重做对应同一配置事实",
+      "primary_mechanism": "idempotency",
+      "workflow_ids": [
+        "apply"
+      ],
+      "source_anchors": [
+        "relay/coordinator.py",
+        "relay/server.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/coordinator.py",
+          "relay/server.py"
+        ],
+        "functions": [
+          "change"
+        ]
+      }
+    },
+    {
+      "id": "4-impact",
+      "task_type": "项目维护",
+      "capability_family": "值班交接与复核",
+      "subject": "活动租约",
+      "state": "变更前",
+      "invariant": "候选观察不改变接单政策",
+      "observable": "读流繁忙期见证记录规程：在途年龄与受影响范围",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "live"
+      ],
+      "source_anchors": [
+        "relay/coordinator.py",
+        "relay/server.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/coordinator.py",
+          "relay/server.py"
+        ],
+        "functions": [
+          "live"
+        ]
+      }
+    },
+    {
+      "id": "4-resume",
+      "task_type": "项目维护",
+      "capability_family": "值班交接与复核",
+      "subject": "传输凭证",
+      "state": "对端断开",
+      "invariant": "续作核对封存身份与实际实收范围",
+      "observable": "续读接手核对偏移的操作说明：重连后的完整对象",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "window"
+      ],
+      "source_anchors": [
+        "relay/transfer.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/transfer.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "transfer"
+        ]
+      }
+    },
+    {
+      "id": "4-quarantine",
+      "task_type": "项目维护",
+      "capability_family": "值班交接与复核",
+      "subject": "封存片段",
+      "state": "介质不符",
+      "invariant": "相邻片段继续按原通道交付",
+      "observable": "不同介质冲突等级的现场操作表：片段级生效与解除",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "inspect"
+      ],
+      "source_anchors": [
+        "relay/inspect_medium.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/inspect_medium.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "inspect"
+        ]
+      }
+    },
+    {
+      "id": "4-evidence",
+      "task_type": "项目维护",
+      "capability_family": "值班交接与复核",
+      "subject": "进程采样",
+      "state": "变更重叠",
+      "invariant": "进程身份与在途记录关联",
+      "observable": "进程计数取样口径手册：可验证的证据完整性",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "process"
+      ],
+      "source_anchors": [
+        "relay/process.py",
+        "relay/server.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/process.py",
+          "relay/server.py"
+        ],
+        "functions": [
+          "sample"
+        ]
+      }
+    },
+    {
+      "id": "4-slots",
+      "task_type": "项目维护",
+      "capability_family": "值班交接与复核",
+      "subject": "值班通道",
+      "state": "繁忙",
+      "invariant": "全局与分通道额度同时正确",
+      "observable": "缩减接单额度止损手册：短窗口等待结果",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "channel"
+      ],
+      "source_anchors": [
+        "relay/leases.py",
+        "relay/server.py",
+        "relay/window.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/leases.py",
+          "relay/server.py",
+          "relay/window.py"
+        ],
+        "functions": [
+          "acquire"
+        ]
+      }
+    },
+    {
+      "id": "4-scoped",
+      "task_type": "项目维护",
+      "capability_family": "值班交接与复核",
+      "subject": "通道代次",
+      "state": "全局与试行交错",
+      "invariant": "恢复时保留其他已生效值",
+      "observable": "变更重叠交班记录：分通道接单来源",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "apply"
+      ],
+      "source_anchors": [
+        "relay/revisions.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/revisions.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "change"
+        ]
+      }
+    },
+    {
+      "id": "4-budget",
+      "task_type": "项目维护",
+      "capability_family": "值班交接与复核",
+      "subject": "核验任务",
+      "state": "部分完成",
+      "invariant": "身份变化不能产生完整确认",
+      "observable": "核验期间卡顿交接说明：可复核的核验进度",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "inspect"
+      ],
+      "source_anchors": [
+        "relay/inspect_medium.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/inspect_medium.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "inspect"
+        ]
+      }
+    },
+    {
+      "id": "4-codec",
+      "task_type": "项目维护",
+      "capability_family": "值班交接与复核",
+      "subject": "策略文档",
+      "state": "新旧格式混用",
+      "invariant": "同含义策略得出同样接单结果",
+      "observable": "历史配置回收兼容说明：跨版本发布与回读",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "apply"
+      ],
+      "source_anchors": [
+        "relay/profile.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/profile.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "decode"
+        ]
+      }
+    },
+    {
+      "id": "4-recovery",
+      "task_type": "项目维护",
+      "capability_family": "值班交接与复核",
+      "subject": "旧策略",
+      "state": "并发回滚",
+      "invariant": "不能用新配置重述旧流",
+      "observable": "旧代次回滚处置流程：回滚前后归属",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "rollback"
+      ],
+      "source_anchors": [
+        "relay/revisions.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/revisions.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "change"
+        ]
+      }
+    },
+    {
+      "id": "4-delivered",
+      "task_type": "项目维护",
+      "capability_family": "值班交接与复核",
+      "subject": "交付记录",
+      "state": "有界历史缺口",
+      "invariant": "记录驱逐不产生虚假的实收成果",
+      "observable": "交付完成口径校对说明：审计能识别已驱逐记录",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "history"
+      ],
+      "source_anchors": [
+        "relay/delivery_log.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/delivery_log.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "finish"
+        ]
+      }
+    },
+    {
+      "id": "4-eof",
+      "task_type": "项目维护",
+      "capability_family": "值班交接与复核",
+      "subject": "读窗口",
+      "state": "封存末尾",
+      "invariant": "多个窗口不能混淆片段界限",
+      "observable": "末字节争议对照指南：独立分段完整性",
+      "primary_mechanism": "error_propagation",
+      "workflow_ids": [
+        "window"
+      ],
+      "source_anchors": [
+        "relay/window.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/window.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "select_window"
+        ]
+      }
+    },
+    {
+      "id": "4-medium",
+      "task_type": "项目维护",
+      "capability_family": "值班交接与复核",
+      "subject": "介质",
+      "state": "同长替换",
+      "invariant": "读取结果的封存身份可判定",
+      "observable": "介质重绑与消失处置：来源不同的实收归属",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "full"
+      ],
+      "source_anchors": [
+        "relay/medium.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/medium.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "open_seal"
+        ]
+      }
+    },
+    {
+      "id": "4-global",
+      "task_type": "项目维护",
+      "capability_family": "值班交接与复核",
+      "subject": "全局额度",
+      "state": "额度收紧",
+      "invariant": "存活旧租约计入新单判定",
+      "observable": "全局与通道额度争议操作记录：动态配额争用刻度",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "channel"
+      ],
+      "source_anchors": [
+        "relay/coordinator.py",
+        "relay/server.py",
+        "relay/window.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/coordinator.py",
+          "relay/server.py",
+          "relay/window.py"
+        ],
+        "functions": [
+          "admit"
+        ]
+      }
+    },
+    {
+      "id": "4-rejection",
+      "task_type": "项目维护",
+      "capability_family": "值班交接与复核",
+      "subject": "拒绝计数",
+      "state": "过载",
+      "invariant": "单次拒绝与传输结束分别观察",
+      "observable": "繁忙重试与前台影响手册：分类拒绝与容量决定对照",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "history"
+      ],
+      "source_anchors": [
+        "relay/delivery_log.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/delivery_log.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "reject"
+        ]
+      }
+    },
+    {
+      "id": "4-repeat",
+      "task_type": "项目维护",
+      "capability_family": "值班交接与复核",
+      "subject": "变更事件",
+      "state": "重复提交",
+      "invariant": "重复内容不能造出新的变更记录",
+      "observable": "重复发布例行复核说明：客户端重做对应同一配置事实",
+      "primary_mechanism": "idempotency",
+      "workflow_ids": [
+        "apply"
+      ],
+      "source_anchors": [
+        "relay/coordinator.py",
+        "relay/server.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/coordinator.py",
+          "relay/server.py"
+        ],
+        "functions": [
+          "change"
+        ]
+      }
+    },
+    {
+      "id": "5-impact",
+      "task_type": "问题排查与诊断",
+      "capability_family": "运行态观测与归因",
+      "subject": "活动租约",
+      "state": "变更前",
+      "invariant": "候选观察不改变接单政策",
+      "observable": "活跃读流采样偏差研判：在途年龄与受影响范围",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "live"
+      ],
+      "source_anchors": [
+        "relay/coordinator.py",
+        "relay/server.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/coordinator.py",
+          "relay/server.py"
+        ],
+        "functions": [
+          "live"
+        ]
+      }
+    },
+    {
+      "id": "5-resume",
+      "task_type": "问题排查与诊断",
+      "capability_family": "运行态观测与归因",
+      "subject": "传输凭证",
+      "state": "对端断开",
+      "invariant": "续作核对封存身份与实际实收范围",
+      "observable": "断线后实收断点归因：重连后的完整对象",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "window"
+      ],
+      "source_anchors": [
+        "relay/transfer.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/transfer.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "transfer"
+        ]
+      }
+    },
+    {
+      "id": "5-quarantine",
+      "task_type": "问题排查与诊断",
+      "capability_family": "运行态观测与归因",
+      "subject": "封存片段",
+      "state": "介质不符",
+      "invariant": "相邻片段继续按原通道交付",
+      "observable": "同长度介质差异定位：片段级生效与解除",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "inspect"
+      ],
+      "source_anchors": [
+        "relay/inspect_medium.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/inspect_medium.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "inspect"
+        ]
+      }
+    },
+    {
+      "id": "5-evidence",
+      "task_type": "问题排查与诊断",
+      "capability_family": "运行态观测与归因",
+      "subject": "进程采样",
+      "state": "变更重叠",
+      "invariant": "进程身份与在途记录关联",
+      "observable": "客户端慢读与服务端节奏分辨：可验证的证据完整性",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "process"
+      ],
+      "source_anchors": [
+        "relay/process.py",
+        "relay/server.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/process.py",
+          "relay/server.py"
+        ],
+        "functions": [
+          "sample"
+        ]
+      }
+    },
+    {
+      "id": "5-slots",
+      "task_type": "问题排查与诊断",
+      "capability_family": "运行态观测与归因",
+      "subject": "值班通道",
+      "state": "繁忙",
+      "invariant": "全局与分通道额度同时正确",
+      "observable": "全局/通道饱和归因：短窗口等待结果",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "channel"
+      ],
+      "source_anchors": [
+        "relay/leases.py",
+        "relay/server.py",
+        "relay/window.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/leases.py",
+          "relay/server.py",
+          "relay/window.py"
+        ],
+        "functions": [
+          "acquire"
+        ]
+      }
+    },
+    {
+      "id": "5-scoped",
+      "task_type": "问题排查与诊断",
+      "capability_family": "运行态观测与归因",
+      "subject": "通道代次",
+      "state": "全局与试行交错",
+      "invariant": "恢复时保留其他已生效值",
+      "observable": "同事件跨代次歧义排查：分通道接单来源",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "apply"
+      ],
+      "source_anchors": [
+        "relay/revisions.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/revisions.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "change"
+        ]
+      }
+    },
+    {
+      "id": "5-budget",
+      "task_type": "问题排查与诊断",
+      "capability_family": "运行态观测与归因",
+      "subject": "核验任务",
+      "state": "部分完成",
+      "invariant": "身份变化不能产生完整确认",
+      "observable": "核验与前台读量争用定位：可复核的核验进度",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "inspect"
+      ],
+      "source_anchors": [
+        "relay/inspect_medium.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/inspect_medium.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "inspect"
+        ]
+      }
+    },
+    {
+      "id": "5-codec",
+      "task_type": "问题排查与诊断",
+      "capability_family": "运行态观测与归因",
+      "subject": "策略文档",
+      "state": "新旧格式混用",
+      "invariant": "同含义策略得出同样接单结果",
+      "observable": "合法配置被拒的格式区别：跨版本发布与回读",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "apply"
+      ],
+      "source_anchors": [
+        "relay/profile.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/profile.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "decode"
+        ]
+      }
+    },
+    {
+      "id": "5-recovery",
+      "task_type": "问题排查与诊断",
+      "capability_family": "运行态观测与归因",
+      "subject": "旧策略",
+      "state": "并发回滚",
+      "invariant": "不能用新配置重述旧流",
+      "observable": "回滚后新旧行为混合归因：回滚前后归属",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "rollback"
+      ],
+      "source_anchors": [
+        "relay/revisions.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/revisions.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "change"
+        ]
+      }
+    },
+    {
+      "id": "5-delivered",
+      "task_type": "问题排查与诊断",
+      "capability_family": "运行态观测与归因",
+      "subject": "交付记录",
+      "state": "有界历史缺口",
+      "invariant": "记录驱逐不产生虚假的实收成果",
+      "observable": "完整发送与实收不一致研判：审计能识别已驱逐记录",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "history"
+      ],
+      "source_anchors": [
+        "relay/delivery_log.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/delivery_log.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "finish"
+        ]
+      }
+    },
+    {
+      "id": "5-eof",
+      "task_type": "问题排查与诊断",
+      "capability_family": "运行态观测与归因",
+      "subject": "读窗口",
+      "state": "封存末尾",
+      "invariant": "多个窗口不能混淆片段界限",
+      "observable": "最后窗口报错成因对照：独立分段完整性",
+      "primary_mechanism": "error_propagation",
+      "workflow_ids": [
+        "window"
+      ],
+      "source_anchors": [
+        "relay/window.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/window.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "select_window"
+        ]
+      }
+    },
+    {
+      "id": "5-medium",
+      "task_type": "问题排查与诊断",
+      "capability_family": "运行态观测与归因",
+      "subject": "介质",
+      "state": "同长替换",
+      "invariant": "读取结果的封存身份可判定",
+      "observable": "打开身份与封存目录错配定位：来源不同的实收归属",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "full"
+      ],
+      "source_anchors": [
+        "relay/medium.py",
+        "relay/server.py",
+        "relay/catalog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/medium.py",
+          "relay/server.py",
+          "relay/catalog.py"
+        ],
+        "functions": [
+          "open_seal"
+        ]
+      }
+    },
+    {
+      "id": "5-global",
+      "task_type": "问题排查与诊断",
+      "capability_family": "运行态观测与归因",
+      "subject": "全局额度",
+      "state": "额度收紧",
+      "invariant": "存活旧租约计入新单判定",
+      "observable": "在途旧流导致全局拒绝研判：动态配额争用刻度",
+      "primary_mechanism": "concurrency",
+      "workflow_ids": [
+        "channel"
+      ],
+      "source_anchors": [
+        "relay/coordinator.py",
+        "relay/server.py",
+        "relay/window.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/coordinator.py",
+          "relay/server.py",
+          "relay/window.py"
+        ],
+        "functions": [
+          "admit"
+        ]
+      }
+    },
+    {
+      "id": "5-rejection",
+      "task_type": "问题排查与诊断",
+      "capability_family": "运行态观测与归因",
+      "subject": "拒绝计数",
+      "state": "过载",
+      "invariant": "单次拒绝与传输结束分别观察",
+      "observable": "首次拒绝与有效吞吐的偏差分析：分类拒绝与容量决定对照",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "history"
+      ],
+      "source_anchors": [
+        "relay/delivery_log.py",
+        "relay/server.py",
+        "relay/coordinator.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/delivery_log.py",
+          "relay/server.py",
+          "relay/coordinator.py"
+        ],
+        "functions": [
+          "reject"
+        ]
+      }
+    },
+    {
+      "id": "5-repeat",
+      "task_type": "问题排查与诊断",
+      "capability_family": "运行态观测与归因",
+      "subject": "变更事件",
+      "state": "重复提交",
+      "invariant": "重复内容不能造出新的变更记录",
+      "observable": "重复发布与实际未生效分辨：客户端重做对应同一配置事实",
+      "primary_mechanism": "idempotency",
+      "workflow_ids": [
+        "apply"
+      ],
+      "source_anchors": [
+        "relay/coordinator.py",
+        "relay/server.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "relay/coordinator.py",
+          "relay/server.py"
+        ],
+        "functions": [
+          "change"
+        ]
+      }
+    }
+  ]
+}

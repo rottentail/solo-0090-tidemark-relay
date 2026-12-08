@@ -1,0 +1,343 @@
+{
+  "project_shape": "fullstack",
+  "modules": [
+    {
+      "id": "http",
+      "name": "HTTP 接线",
+      "responsibility": "连接上限、路由及响应头",
+      "paths": [
+        "relay/server.py",
+        "relay/httpwire.py",
+        "relay/routes.py"
+      ]
+    },
+    {
+      "id": "catalog",
+      "name": "封存目录",
+      "responsibility": "稳定片段身份、潮次、长度与承诺摘要",
+      "paths": [
+        "relay/catalog.py",
+        "relay/seed.py"
+      ]
+    },
+    {
+      "id": "medium",
+      "name": "归档介质",
+      "responsibility": "文件身份、打开时长度及实际内容",
+      "paths": [
+        "relay/medium.py",
+        "relay/inspect_medium.py"
+      ]
+    },
+    {
+      "id": "transfer",
+      "name": "字节交付",
+      "responsibility": "读窗口、已发送的流字节及读节奏",
+      "paths": [
+        "relay/window.py",
+        "relay/transfer.py"
+      ]
+    },
+    {
+      "id": "admission",
+      "name": "接单控制",
+      "responsibility": "通道资源和在途租约",
+      "paths": [
+        "relay/coordinator.py",
+        "relay/leases.py"
+      ]
+    },
+    {
+      "id": "policy",
+      "name": "策略切换",
+      "responsibility": "策略结构、当前及上一代策略",
+      "paths": [
+        "relay/profile.py",
+        "relay/revisions.py"
+      ]
+    },
+    {
+      "id": "history",
+      "name": "交付记录",
+      "responsibility": "有界结束记录和累计分类",
+      "paths": [
+        "relay/delivery_log.py"
+      ]
+    },
+    {
+      "id": "proc",
+      "name": "进程观测",
+      "responsibility": "系统采样状态、进程身份和计数",
+      "paths": [
+        "relay/process.py"
+      ]
+    },
+    {
+      "id": "client",
+      "name": "演练观测客户端",
+      "responsibility": "实收数据、摘要和客户端时标",
+      "paths": [
+        "relay/operator.py",
+        "relay/probe.py",
+        "relay/scenarios.py"
+      ]
+    },
+    {
+      "id": "console",
+      "name": "浏览器值班面板",
+      "responsibility": "操作上下文及可观察结果",
+      "paths": [
+        "web"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "catalog",
+      "name": "核对封存身份",
+      "entry": "GET /seals 与 /seals/{key}",
+      "success": "目录、片段和承诺摘要一致",
+      "failure": "未知片段 404",
+      "verification": "python3 -m relay.operator verify reads",
+      "steps": [
+        "连接上限、路由及响应头",
+        "稳定片段身份、潮次、长度与承诺摘要",
+        "实收数据、摘要和客户端时标",
+        "操作上下文及可观察结果"
+      ],
+      "module_ids": [
+        "http",
+        "catalog",
+        "client",
+        "console"
+      ]
+    },
+    {
+      "id": "window",
+      "name": "读窗口",
+      "entry": "GET /seals/{key}/bytes?start=…&end=…",
+      "success": "206 与半开区间对应，窗末可达封存末尾",
+      "failure": "越界 416",
+      "verification": "python3 -m relay.operator verify reads",
+      "steps": [
+        "连接上限、路由及响应头",
+        "稳定片段身份、潮次、长度与承诺摘要",
+        "文件身份、打开时长度及实际内容",
+        "读窗口、已发送的流字节及读节奏",
+        "通道资源和在途租约",
+        "实收数据、摘要和客户端时标"
+      ],
+      "module_ids": [
+        "http",
+        "catalog",
+        "medium",
+        "transfer",
+        "admission",
+        "client"
+      ]
+    },
+    {
+      "id": "full",
+      "name": "交付全片",
+      "entry": "GET /seals/{key}/bytes",
+      "success": "全长字节、摘要与代次清楚",
+      "failure": "介质长度漂移时报冲突",
+      "verification": "python3 -m relay.operator verify all",
+      "steps": [
+        "连接上限、路由及响应头",
+        "稳定片段身份、潮次、长度与承诺摘要",
+        "文件身份、打开时长度及实际内容",
+        "读窗口、已发送的流字节及读节奏",
+        "通道资源和在途租约",
+        "有界结束记录和累计分类",
+        "实收数据、摘要和客户端时标"
+      ],
+      "module_ids": [
+        "http",
+        "catalog",
+        "medium",
+        "transfer",
+        "admission",
+        "history",
+        "client"
+      ]
+    },
+    {
+      "id": "channel",
+      "name": "按通道接单",
+      "entry": "GET /seals/{key}/bytes?channel=…",
+      "success": "保护档阵列饱和时值班窗口仍能使用",
+      "failure": "超额度 429",
+      "verification": "python3 -m relay.operator verify transition",
+      "steps": [
+        "连接上限、路由及响应头",
+        "读窗口、已发送的流字节及读节奏",
+        "通道资源和在途租约",
+        "策略结构、当前及上一代策略",
+        "有界结束记录和累计分类",
+        "实收数据、摘要和客户端时标"
+      ],
+      "module_ids": [
+        "http",
+        "transfer",
+        "admission",
+        "policy",
+        "history",
+        "client"
+      ]
+    },
+    {
+      "id": "inspect",
+      "name": "核验介质",
+      "entry": "POST /seals/{key}/inspect",
+      "success": "计算实际介质和封存摘要",
+      "failure": "大小同但数据不同归为摘要不符",
+      "verification": "python3 -m relay.operator verify medium",
+      "steps": [
+        "连接上限、路由及响应头",
+        "稳定片段身份、潮次、长度与承诺摘要",
+        "文件身份、打开时长度及实际内容",
+        "实收数据、摘要和客户端时标",
+        "操作上下文及可观察结果"
+      ],
+      "module_ids": [
+        "http",
+        "catalog",
+        "medium",
+        "client",
+        "console"
+      ]
+    },
+    {
+      "id": "live",
+      "name": "浏览在途",
+      "entry": "GET /live",
+      "success": "在途进度和策略代次一致",
+      "failure": "无活动流返回空集合",
+      "verification": "python3 -m relay.operator verify transition",
+      "steps": [
+        "连接上限、路由及响应头",
+        "通道资源和在途租约",
+        "策略结构、当前及上一代策略",
+        "读窗口、已发送的流字节及读节奏",
+        "实收数据、摘要和客户端时标",
+        "操作上下文及可观察结果"
+      ],
+      "module_ids": [
+        "http",
+        "admission",
+        "policy",
+        "transfer",
+        "client",
+        "console"
+      ]
+    },
+    {
+      "id": "history",
+      "name": "浏览交付结果",
+      "entry": "GET /deliveries",
+      "success": "同期观察完整交付和中断分类",
+      "failure": "中断后额度释放",
+      "verification": "python3 -m relay.operator verify interruptions",
+      "steps": [
+        "连接上限、路由及响应头",
+        "通道资源和在途租约",
+        "有界结束记录和累计分类",
+        "读窗口、已发送的流字节及读节奏",
+        "实收数据、摘要和客户端时标",
+        "操作上下文及可观察结果"
+      ],
+      "module_ids": [
+        "http",
+        "admission",
+        "history",
+        "transfer",
+        "client",
+        "console"
+      ]
+    },
+    {
+      "id": "process",
+      "name": "采样进程",
+      "entry": "GET /process",
+      "success": "显示 PID、启动时刻、RSS 与读计数",
+      "failure": "无 procfs 时返回显式状态",
+      "verification": "python3 -m relay.operator verify transition",
+      "steps": [
+        "连接上限、路由及响应头",
+        "系统采样状态、进程身份和计数",
+        "实收数据、摘要和客户端时标",
+        "操作上下文及可观察结果"
+      ],
+      "module_ids": [
+        "http",
+        "proc",
+        "client",
+        "console"
+      ]
+    },
+    {
+      "id": "apply",
+      "name": "原地应用策略",
+      "entry": "POST /apply",
+      "success": "同 PID 内仅新流接单更新",
+      "failure": "过期代次或非法策略原地拒绝",
+      "verification": "python3 -m relay.operator verify transition",
+      "steps": [
+        "连接上限、路由及响应头",
+        "通道资源和在途租约",
+        "策略结构、当前及上一代策略",
+        "读窗口、已发送的流字节及读节奏",
+        "实收数据、摘要和客户端时标",
+        "操作上下文及可观察结果"
+      ],
+      "module_ids": [
+        "http",
+        "admission",
+        "policy",
+        "transfer",
+        "client",
+        "console"
+      ]
+    },
+    {
+      "id": "rollback",
+      "name": "原地回滚策略",
+      "entry": "POST /rollback",
+      "success": "上一配置重新成为新代次",
+      "failure": "从未切换时报冲突",
+      "verification": "python3 -m relay.operator verify transition",
+      "steps": [
+        "连接上限、路由及响应头",
+        "通道资源和在途租约",
+        "策略结构、当前及上一代策略",
+        "读窗口、已发送的流字节及读节奏",
+        "实收数据、摘要和客户端时标",
+        "操作上下文及可观察结果"
+      ],
+      "module_ids": [
+        "http",
+        "admission",
+        "policy",
+        "transfer",
+        "client",
+        "console"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "文件描述符固定读取对象",
+      "端点窗口独立计算",
+      "全局与分通道并发核算",
+      "接单策略代次固定",
+      "过期变更拒绝",
+      "上一策略原地回滚",
+      "实收和服务器发送分别计数",
+      "时标与系统启动身份结合",
+      "摘要和文件身份二次核验",
+      "有界运行记录",
+      "相同发布内容幂等"
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "language": "Python 3.12 + HTML/CSS/JavaScript",
+  "project_shape": "fullstack",
+  "source_extensions": [
+    ".py",
+    ".html",
+    ".css",
+    ".js"
+  ],
+  "testing": "deferred",
+  "build_command": "python3 -m compileall -q relay",
+  "workflow_checks": [
+    {
+      "workflow_id": "catalog",
+      "command": "python3 -m relay.operator verify reads"
+    },
+    {
+      "workflow_id": "window",
+      "command": "python3 -m relay.operator verify reads"
+    },
+    {
+      "workflow_id": "full",
+      "command": "python3 -m relay.operator verify all"
+    },
+    {
+      "workflow_id": "channel",
+      "command": "python3 -m relay.operator verify transition"
+    },
+    {
+      "workflow_id": "inspect",
+      "command": "python3 -m relay.operator verify medium"
+    },
+    {
+      "workflow_id": "live",
+      "command": "python3 -m relay.operator verify transition"
+    },
+    {
+      "workflow_id": "history",
+      "command": "python3 -m relay.operator verify interruptions"
+    },
+    {
+      "workflow_id": "process",
+      "command": "python3 -m relay.operator verify transition"
+    },
+    {
+      "workflow_id": "apply",
+      "command": "python3 -m relay.operator verify transition"
+    },
+    {
+      "workflow_id": "rollback",
+      "command": "python3 -m relay.operator verify transition"
+    }
+  ]
+}
