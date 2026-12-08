@@ -5,6 +5,7 @@ from time import monotonic_ns
 from .errors import RelayError
 from .leases import Leases
 from .delivery_log import DeliveryLog
+from .resume import ResumeRegistry
 from .revisions import Revisions
 
 
@@ -14,6 +15,7 @@ class Coordinator:
         self.leases = Leases()
         self.log = DeliveryLog()
         self.revisions = Revisions(profile)
+        self.resumes = ResumeRegistry()
 
     def admit(self, channel, seal, window):
         with self.lock:
@@ -26,6 +28,16 @@ class Coordinator:
     def progress(self, lease, amount):
         with self.lock:
             lease.sent += amount
+
+    def account_archive(self, lease, amount):
+        """本租约请求实际从归档文件读入的字节与读取次数（请求级归因口径）。"""
+        with self.lock:
+            lease.archive_read += amount
+            lease.archive_calls += 1
+
+    def deny(self, code):
+        with self.lock:
+            self.log.reject(code)
 
     def finish(self, lease, outcome):
         with self.lock:
@@ -45,3 +57,7 @@ class Coordinator:
     def deliveries(self):
         with self.lock:
             return self.log.snapshot()
+
+    def resume_catalog(self):
+        with self.lock:
+            return self.resumes.snapshot()

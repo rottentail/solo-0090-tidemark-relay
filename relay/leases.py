@@ -14,11 +14,17 @@ class Lease:
     expected: int
     admitted_ns: int
     sent: int = 0
+    archive_read: int = 0
+    archive_calls: int = 0
+    resume_token: str | None = None
+    resume_offset: int | None = None
 
     def snapshot(self):
         return {'serial': self.serial, 'channel': self.channel, 'key': self.key,
                 'generation': self.revision.generation, 'expected': self.expected,
-                'admitted_ns': self.admitted_ns, 'sent': self.sent}
+                'admitted_ns': self.admitted_ns, 'sent': self.sent,
+                'archive_read': self.archive_read, 'archive_calls': self.archive_calls,
+                'resume': self.resume_token, 'resume_offset': self.resume_offset}
 
 
 class Leases:

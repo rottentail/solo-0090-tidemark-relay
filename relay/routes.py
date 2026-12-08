@@ -5,9 +5,11 @@ from .errors import RelayError
 from .inspect_medium import inspect
 from .process import sample
 from .profile import decode
-from .transfer import transfer
+from .transfer import RESUME_PARAM_KEYS, transfer
 
 PREFIX = '/tide/v1'
+
+BYTE_QUERY_KEYS = {'start', 'end', 'channel'} | RESUME_PARAM_KEYS
 
 
 def route_request(handler):
@@ -25,6 +27,8 @@ def route_request(handler):
             return handler.json(relay.control.live())
         if path == f'{PREFIX}/deliveries':
             return handler.json(relay.control.deliveries())
+        if path == f'{PREFIX}/resumes':
+            return handler.json(relay.control.resume_catalog())
         if path == f'{PREFIX}/process':
             return handler.json(sample())
         parts = path.removeprefix(PREFIX + '/seals/').split('/')
@@ -34,11 +38,11 @@ def route_request(handler):
                 return handler.json(asdict(seal))
             if parts[1:] == ['bytes']:
                 try:
-                    pairs = parse_qsl(url.query, keep_blank_values=True, max_num_fields=3, strict_parsing=True)
+                    pairs = parse_qsl(url.query, keep_blank_values=True, max_num_fields=8, strict_parsing=True)
                 except ValueError as error:
                     raise RelayError(400, 'invalid_query', '读流查询参数有误') from error
                 query = dict(pairs)
-                if len(pairs) != len(query) or set(query) - {'start', 'end', 'channel'}:
+                if len(pairs) != len(query) or set(query) - BYTE_QUERY_KEYS:
                     raise RelayError(400, 'invalid_query', '读流查询参数有误')
                 return transfer(relay, handler, seal, query)
     if handler.command == 'POST' and path.startswith(PREFIX + '/seals/') and path.endswith('/inspect'):

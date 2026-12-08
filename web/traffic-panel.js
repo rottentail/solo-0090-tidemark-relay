@@ -2,7 +2,7 @@ import {element, node, size} from './format.js';
 
 let history = false;
 let state = {active: [], recent: []};
-const resultLabels = {complete: '完成', client_gone: '对端断开', io_error: '介质中断'};
+const resultLabels = {complete: '完成', client_gone: '对端断开', io_error: '介质中断', resume_prefix_mismatch: '续传前缀不符'};
 
 function paint() {
   for (const [name, selected] of [['live-tab', !history], ['history-tab', history]]) {

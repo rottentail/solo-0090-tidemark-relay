@@ -1,5 +1,6 @@
 import json
 import mimetypes
+import traceback
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 
@@ -30,6 +31,12 @@ class Handler(BaseHTTPRequestHandler):
             self.json({'error': error.code, 'detail': str(error)}, error.status)
         except OSError:
             self.close_connection = True
+        except Exception:
+            traceback.print_exc()
+            try:
+                self.json({'error': 'internal_error', 'detail': '服务内部错误'}, 500)
+            except OSError:
+                self.close_connection = True
 
     def reply(self, status, kind, headers):
         self.send_response(status)

@@ -89,6 +89,18 @@
       "paths": [
         "web"
       ]
+    },
+    {
+      "id": "resume",
+      "name": "续传凭证与跨连接复接",
+      "responsibility": "交付凭证签发、身份绑定、前缀核对与请求级归档读取归因",
+      "paths": [
+        "relay/resume.py",
+        "relay/transfer.py",
+        "relay/leases.py",
+        "relay/probe.py",
+        "relay/scenarios.py"
+      ]
     }
   ],
   "workflows": [
@@ -323,6 +335,34 @@
         "client",
         "console"
       ]
+    },
+    {
+      "id": "resume",
+      "name": "凭证跨连接续传",
+      "entry": "GET /seals/{key}/bytes?resume=…&offset=…",
+      "success": "中断后凭正式交付凭证按实际偏移续接，拼接得到同一封存对象，长度与摘要相符",
+      "failure": "未知凭证 401、同长异片或前缀不符 409、偏移越界 416、非法参数 400",
+      "verification": "python3 -m relay.operator verify resume",
+      "steps": [
+        "正式整片交付签发凭证",
+        "4 KiB 中断并原地切换策略",
+        "错误请求明确拒绝",
+        "按实际偏移精确续接",
+        "偏移到末尾完成证明",
+        "同长异片双向拒绝",
+        "重复提交一致",
+        "请求级归档读取 ≤ 剩余+64 KiB",
+        "独立 desk 旁路流完整完成",
+        "同一进程身份"
+      ],
+      "module_ids": [
+        "resume",
+        "transfer",
+        "admission",
+        "history",
+        "client",
+        "http"
+      ]
     }
   ],
   "complexity": {
@@ -337,7 +377,11 @@
       "时标与系统启动身份结合",
       "摘要和文件身份二次核验",
       "有界运行记录",
-      "相同发布内容幂等"
+      "相同发布内容幂等",
+      "续传凭证绑定封存身份",
+      "保留前缀摘要独立回读核对",
+      "请求级归档读取计量归因",
+      "凭证可重复提交与尝试序列"
     ]
   }
 }

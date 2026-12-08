@@ -49,6 +49,10 @@
     {
       "workflow_id": "rollback",
       "command": "python3 -m relay.operator verify transition"
+    },
+    {
+      "workflow_id": "resume",
+      "command": "python3 -m relay.operator verify resume"
     }
   ]
 }
