@@ -1,4 +1,3 @@
-from dataclasses import asdict
 from threading import Lock
 from time import monotonic_ns
 
@@ -38,7 +37,7 @@ class Coordinator:
 
     def live(self):
         with self.lock:
-            return {'captured_ns': monotonic_ns(), 'current': asdict(self.revisions.current),
+            return {'captured_ns': monotonic_ns(), 'current': self.revisions.snapshot(),
                     'active': [lease.snapshot() for lease in self.leases.active.values()],
                     'changes': list(reversed(self.revisions.events))}
 

@@ -37,9 +37,21 @@
       <aside class="panel policy" aria-labelledby="policy-title">
         <div class="section-head"><h2 id="policy-title">读流策略</h2><span id="edit-generation"></span></div>
         <form id="policy-form">
+          <label class="wide">策略格式
+            <select name="schema">
+              <option value="1">版本 1 · 历史格式（pause_ms）</option>
+              <option value="2">版本 2 · 可移植格式（capacity / delivery）</option>
+            </select>
+          </label>
           <label class="wide">策略名称<input name="name" required maxlength="48"></label>
           <label>块大小（字节）<input name="chunk_bytes" type="number" required min="4096" max="262144"></label>
-          <label>发送间隔（ms）<input name="pause_ms" type="number" required min="0" max="100"></label>
+          <label>发送间隔单位
+            <select name="pause_unit">
+              <option value="ms">毫秒（ms，仅整数）</option>
+              <option value="us">微秒（us，可表达亚毫秒）</option>
+            </select>
+          </label>
+          <label id="pause-value-label">发送间隔（ms）<input name="pause_value" type="number" required min="0" max="100"></label>
           <label>全局额度<input name="slots" type="number" required min="1" max="24"></label>
           <label>阵列通道额度<input name="beam" type="number" required min="1" max="24"></label>
           <label>值班通道额度<input name="desk" type="number" required min="1" max="24"></label>

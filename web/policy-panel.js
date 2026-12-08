@@ -1,13 +1,45 @@
 import {api} from './api.js';
 import {element, node} from './format.js';
 
-const keys = ['name', 'chunk_bytes', 'pause_ms', 'slots', 'beam', 'desk'];
 const form = element('policy-form');
 let loaded, current, dirty = false, busy = false, changes = [];
 
+function pauseBounds(unit) {
+  return unit === 'ms' ? [0, 100] : [0, 100000];
+}
+
+function syncPauseControl() {
+  const unit = form.elements.pause_unit.value;
+  const [lo, hi] = pauseBounds(unit);
+  const input = form.elements.pause_value;
+  input.min = String(lo);
+  input.max = String(hi);
+  element('pause-value-label').firstChild.textContent = `发送间隔（${unit}）`;
+}
+
 function load() {
   loaded = current.generation;
-  for (const key of keys) form.elements[key].value = current.profile[key];
+  const profile = current.profile;
+  const fields = form.elements;
+  if (profile.schema === 1) {
+    fields.schema.value = '1';
+    fields.pause_unit.value = 'ms';
+    fields.pause_value.value = profile.pause_ms;
+    fields.chunk_bytes.value = profile.chunk_bytes;
+    fields.slots.value = profile.slots;
+    fields.beam.value = profile.beam;
+    fields.desk.value = profile.desk;
+  } else {
+    fields.schema.value = '2';
+    fields.pause_unit.value = profile.delivery.pause.unit;
+    fields.pause_value.value = profile.delivery.pause.value;
+    fields.chunk_bytes.value = profile.delivery.chunk_bytes;
+    fields.slots.value = profile.capacity.slots;
+    fields.beam.value = profile.capacity.beam;
+    fields.desk.value = profile.capacity.desk;
+  }
+  fields.name.value = profile.name;
+  syncPauseControl();
   dirty = false;
   controls();
 }
@@ -34,10 +66,26 @@ async function change(action, body) {
   }
 }
 form.oninput = () => { dirty = true; };
+form.elements.schema.onchange = syncPauseControl;
+form.elements.pause_unit.onchange = syncPauseControl;
 form.onsubmit = event => {
   event.preventDefault();
-  const profile = {schema: 1};
-  for (const key of keys) profile[key] = key === 'name' ? form.elements[key].value : Number(form.elements[key].value);
+  const fields = form.elements;
+  const schema = Number(fields.schema.value);
+  const pauseUnit = fields.pause_unit.value;
+  const pauseValue = Number(fields.pause_value.value);
+  const common = {
+    name: fields.name.value,
+    chunk_bytes: Number(fields.chunk_bytes.value),
+    slots: Number(fields.slots.value),
+    beam: Number(fields.beam.value),
+    desk: Number(fields.desk.value),
+  };
+  const profile = schema === 1
+    ? {schema: 1, ...common, pause_ms: pauseValue}
+    : {schema: 2, name: common.name,
+       capacity: {slots: common.slots, beam: common.beam, desk: common.desk},
+       delivery: {chunk_bytes: common.chunk_bytes, pause: {unit: pauseUnit, value: pauseValue}}};
   change('apply', {expected: loaded, profile});
 };
 element('rollback').onclick = () => change('rollback', {expected: current.generation});

@@ -30,14 +30,20 @@ class Probe:
         self.port = address.port or 80
 
     def request(self, path, body=None):
+        status, data, _ = self.timed_request(path, body)
+        return status, data
+
+    def timed_request(self, path, body=None):
         connection = http.client.HTTPConnection(self.host, self.port, timeout=12)
+        start = monotonic_ns()
         try:
             connection.request('GET' if body is None else 'POST', '/tide/v1' + path,
                                body=None if body is None else json.dumps(body),
                                headers={} if body is None else {'Content-Type': 'application/json'})
             response = connection.getresponse()
             content = response.read()
-            return response.status, json.loads(content) if content else None
+            elapsed = round((monotonic_ns() - start) / 1_000_000, 3)
+            return response.status, json.loads(content) if content else None, elapsed
         finally:
             connection.close()
 

@@ -20,7 +20,9 @@ async function refresh() {
     connection.dataset.offline = 'false';
     element('pid').textContent = `PID ${process.pid}`;
     element('active-count').textContent = live.active.length;
-    element('ceiling').textContent = `新接单全局额度 ${live.current.profile.slots}`;
+    const profile = live.current.profile;
+    const slots = profile.schema === 2 ? profile.capacity.slots : profile.slots;
+    element('ceiling').textContent = `新接单全局额度 ${slots}`;
     element('profile-name').textContent = live.current.profile.name;
     element('generation').textContent = `G${live.current.generation}`;
     element('io-total').textContent = size(process.io?.rchar);

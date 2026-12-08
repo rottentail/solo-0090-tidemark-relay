@@ -12,6 +12,7 @@ from .profile import decode
 from .scenarios import BEAM, change, interruptions, medium, profile, reads, same_process, transition
 from .seed import seed
 from .server import RelayServer
+from . import drill
 
 
 def check(workflow):
@@ -32,6 +33,13 @@ def check(workflow):
                 thread.join()
 
 
+def portable_drill():
+    with TemporaryDirectory(prefix='tidemark-drill-') as location:
+        archive = Path(location) / 'archive'
+        seed(archive)
+        return drill.run(archive)
+
+
 def workload(probe, count, parallel, pace, window_bytes):
     before = probe.get('/process')
     seal = probe.get('/seals/' + BEAM)
@@ -50,6 +58,7 @@ def main():
     commands = parser.add_subparsers(dest='command', required=True)
     check_parser = commands.add_parser('verify')
     check_parser.add_argument('workflow', nargs='?', default='all', choices=['all', 'reads', 'transition', 'interruptions', 'medium'])
+    commands.add_parser('drill', help='可移植策略格式（schema 2）隔离演练')
     traffic = commands.add_parser('traffic')
     traffic.add_argument('url')
     traffic.add_argument('--count', type=int, choices=range(1, 121), default=12, metavar='1..120')
@@ -62,6 +71,8 @@ def main():
     args = parser.parse_args()
     if args.command == 'verify':
         result = check(args.workflow)
+    elif args.command == 'drill':
+        result = portable_drill()
     elif args.command == 'apply':
         result = {'generation': change(Probe(args.url), args.name)}
     else:

@@ -27,8 +27,8 @@ def transfer(relay, handler, seal, query):
                 handler.wfile.write(block)
                 relay.control.progress(lease, len(block))
                 remaining -= len(block)
-                if remaining and profile.pause_ms:
-                    sleep(profile.pause_ms / 1000)
+                if remaining and profile.pause_us:
+                    sleep(profile.pause_seconds)
             if not remaining:
                 outcome = 'complete'
         except OSError:

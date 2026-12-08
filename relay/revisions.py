@@ -1,5 +1,5 @@
 from collections import deque
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from time import monotonic_ns
 
 from .errors import RelayError
@@ -32,4 +32,8 @@ class Revisions:
             self.current = Revision(self.current.generation + 1, profile)
             self.events.append({'from': self.previous.generation, 'to': self.current.generation,
                                 'at_ns': monotonic_ns(), 'action': 'rollback' if rollback else 'apply'})
-        return asdict(self.current)
+        return self.snapshot()
+
+    def snapshot(self):
+        # profile 按接纳时的交换格式回显，回滚恢复的是上一份实际使用的文档。
+        return {'generation': self.current.generation, 'profile': self.current.profile.document()}

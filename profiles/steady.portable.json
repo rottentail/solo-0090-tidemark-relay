@@ -1,0 +1,1 @@
+{"schema":2,"name":"常态交付·便携","capacity":{"slots":8,"beam":6,"desk":4},"delivery":{"chunk_bytes":65536,"pause":{"unit":"us","value":1000}}}
