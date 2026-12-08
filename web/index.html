@@ -44,6 +44,12 @@
           <label>阵列通道额度<input name="beam" type="number" required min="1" max="24"></label>
           <label>值班通道额度<input name="desk" type="number" required min="1" max="24"></label>
           <div class="actions wide"><button type="submit" id="apply" class="primary" disabled>应用策略</button><button type="button" id="rollback" disabled>回滚</button><button type="button" id="sync" disabled>载入当前</button></div>
+          <div class="trial-row wide">
+            <label>试行通道<select id="trial-channel"><option value="beam">阵列 beam</option><option value="desk">值班 desk</option></select></label>
+            <button type="button" id="trial-apply" disabled>通道试行</button>
+            <button type="button" id="trial-rollback" disabled>撤销试行</button>
+          </div>
+          <output class="trial-state wide" id="trial-state">当前无分通道试行。</output>
           <output class="policy-result wide" id="policy-result" aria-live="polite">策略仅对接下来接单的读流生效。</output>
         </form>
         <div class="changes"><h3>最近变更</h3><ol id="changes"></ol></div>

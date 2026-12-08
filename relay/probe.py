@@ -5,7 +5,7 @@ import socket
 import struct
 from dataclasses import dataclass
 from time import monotonic_ns, sleep
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import urlencode, urlsplit, unquote
 
 
 @dataclass(frozen=True)
@@ -19,6 +19,8 @@ class Receipt:
     start_ns: int
     end_ns: int
     content_range: str
+    profile: str = ''
+    profile_source: str = ''
 
 
 class Probe:
@@ -78,6 +80,8 @@ class Probe:
             end = monotonic_ns()
             return Receipt(response.status, generation, serial, received, digest.hexdigest(),
                            round((end - start) / 1_000_000, 3), start, end,
-                           response.getheader('Content-Range', ''))
+                           response.getheader('Content-Range', ''),
+                           unquote(response.getheader('X-Tide-Profile', '')),
+                           response.getheader('X-Tide-Profile-Source', ''))
         finally:
             connection.close()

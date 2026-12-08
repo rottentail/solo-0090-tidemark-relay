@@ -9,7 +9,7 @@ from threading import Thread
 from .probe import Probe
 from .relay import Relay
 from .profile import decode
-from .scenarios import BEAM, change, interruptions, medium, profile, reads, same_process, transition
+from .scenarios import BEAM, change, interruptions, medium, profile, reads, revert, same_process, transition, trial
 from .seed import seed
 from .server import RelayServer
 
@@ -24,7 +24,8 @@ def check(workflow):
             probe = Probe(f'http://127.0.0.1:{service.server_port}')
             try:
                 checks = {'reads': lambda: reads(probe, archive), 'transition': lambda: transition(probe),
-                          'interruptions': lambda: interruptions(probe), 'medium': lambda: medium(probe, archive)}
+                          'trial': lambda: trial(probe, archive), 'interruptions': lambda: interruptions(probe),
+                          'medium': lambda: medium(probe, archive)}
                 chosen = checks if workflow == 'all' else (workflow,)
                 return {key: checks[key]() for key in chosen}
             finally:
@@ -49,7 +50,8 @@ def main():
     parser = argparse.ArgumentParser(description='对照隔离服务的实际归档交付')
     commands = parser.add_subparsers(dest='command', required=True)
     check_parser = commands.add_parser('verify')
-    check_parser.add_argument('workflow', nargs='?', default='all', choices=['all', 'reads', 'transition', 'interruptions', 'medium'])
+    check_parser.add_argument('workflow', nargs='?', default='all',
+                              choices=['all', 'reads', 'transition', 'trial', 'interruptions', 'medium'])
     traffic = commands.add_parser('traffic')
     traffic.add_argument('url')
     traffic.add_argument('--count', type=int, choices=range(1, 121), default=12, metavar='1..120')
@@ -59,11 +61,17 @@ def main():
     applying = commands.add_parser('apply')
     applying.add_argument('url')
     applying.add_argument('name', choices=['steady', 'conserve'])
+    applying.add_argument('--channel', choices=['beam', 'desk'])
+    rolling = commands.add_parser('rollback')
+    rolling.add_argument('url')
+    rolling.add_argument('--channel', choices=['beam', 'desk'])
     args = parser.parse_args()
     if args.command == 'verify':
         result = check(args.workflow)
     elif args.command == 'apply':
-        result = {'generation': change(Probe(args.url), args.name)}
+        result = {'generation': change(Probe(args.url), args.name, args.channel)}
+    elif args.command == 'rollback':
+        result = {'generation': revert(Probe(args.url), args.channel)}
     else:
         if not (0 <= args.pace <= 0.1 and 0 <= args.window_bytes <= 2**20):
             parser.error('读流参数超出可用范围')

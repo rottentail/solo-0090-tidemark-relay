@@ -41,7 +41,11 @@ td .button + button { margin-left: 5px; }
 .readout, .policy-result { color: var(--muted); min-height: 42px; padding: 11px 14px; font-size: .78rem; overflow-wrap: anywhere; }
 form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 15px 17px 4px; }
 label { font-size: .77rem; color: var(--muted); }
-input { display: block; margin-top: 5px; width: 100%; padding: 7px 8px; border: 1px solid #c8d5db; border-radius: 5px; color: #173541; background: #fbfdfe; }
+input, select { display: block; margin-top: 5px; width: 100%; padding: 7px 8px; border: 1px solid #c8d5db; border-radius: 5px; color: #173541; background: #fbfdfe; }
+select { font: inherit; }
+.trial-row { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; }
+.trial-row label { flex: 1 1 130px; }
+.trial-state { display: block; color: var(--muted); font-size: .78rem; min-height: 20px; overflow-wrap: anywhere; }
 .wide { grid-column: 1 / -1; }
 .actions { display: flex; gap: 6px; flex-wrap: wrap; }
 .primary { background: var(--teal); color: white; border-color: var(--teal); }

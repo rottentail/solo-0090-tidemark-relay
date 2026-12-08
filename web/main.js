@@ -22,7 +22,9 @@ async function refresh() {
     element('active-count').textContent = live.active.length;
     element('ceiling').textContent = `新接单全局额度 ${live.current.profile.slots}`;
     element('profile-name').textContent = live.current.profile.name;
-    element('generation').textContent = `G${live.current.generation}`;
+    element('generation').textContent = live.current.trial
+      ? `G${live.current.generation} · ${live.current.trial.channel === 'beam' ? '阵列' : '值班'}试行 ${live.current.trial.profile.name}`
+      : `G${live.current.generation}`;
     element('io-total').textContent = size(process.io?.rchar);
     element('rss').textContent = size(process.rss_bytes);
     element('threads').textContent = process.threads === undefined ? '进程指标未提供' : `${process.threads} 个线程`;

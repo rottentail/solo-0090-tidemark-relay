@@ -1,4 +1,5 @@
 from time import sleep
+from urllib.parse import quote
 
 from .medium import open_seal
 from .window import select_window
@@ -10,11 +11,12 @@ def transfer(relay, handler, seal, query):
     with open_seal(relay.catalog, seal) as medium:
         medium.seek(window.start)
         lease = relay.control.admit(channel, seal, window)
-        profile = lease.revision.profile
+        profile = lease.profile
         outcome = 'io_error'
         try:
             headers = {**window.headers(), 'X-Tide-Generation': str(lease.revision.generation),
-                       'X-Tide-Stream': str(lease.serial), 'ETag': f'"{seal.sha256}"'}
+                       'X-Tide-Stream': str(lease.serial), 'X-Tide-Profile': quote(profile.name),
+                       'X-Tide-Profile-Source': lease.profile_source, 'ETag': f'"{seal.sha256}"'}
             handler.reply(206 if window.partial else 200, 'application/octet-stream', headers)
             remaining = lease.expected
             while remaining:

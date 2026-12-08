@@ -32,9 +32,9 @@ class Coordinator:
             del self.leases.active[lease.serial]
             self.log.finish(lease, outcome)
 
-    def change(self, expected, profile=None):
+    def change(self, expected, profile=None, channel=None):
         with self.lock:
-            return self.revisions.change(expected, profile)
+            return self.revisions.change(expected, profile, channel)
 
     def live(self):
         with self.lock:

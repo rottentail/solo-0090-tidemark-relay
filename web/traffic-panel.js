@@ -8,7 +8,7 @@ function paint() {
   for (const [name, selected] of [['live-tab', !history], ['history-tab', history]]) {
     element(name).setAttribute('aria-pressed', String(selected));
   }
-  const headings = ['读流', '封存片段', '通道', '代次', '发送字节', ...(history ? ['结局'] : [])];
+  const headings = ['读流', '封存片段', '通道', '代次', '采用策略', '发送字节', ...(history ? ['结局'] : [])];
   const heading = node('tr');
   heading.append(...headings.map(text => {
     const cell = node('th', text);
@@ -20,7 +20,8 @@ function paint() {
   const rows = data.slice(0, 32).map(entry => {
     const row = node('tr');
     const text = [`#${entry.serial}`, entry.key, entry.channel === 'beam' ? '阵列' : '值班',
-      `G${entry.generation}`, `${size(entry.sent)} / ${size(entry.expected)}`];
+      `G${entry.generation}`, `${entry.profile ?? '—'}${entry.profile_source === 'trial' ? ' · 试行' : ''}`,
+      `${size(entry.sent)} / ${size(entry.expected)}`];
     if (history) text.push(`${resultLabels[entry.result] || entry.result} · ${entry.elapsed_ms} ms`);
     row.append(...text.map(value => node('td', value)));
     return row;

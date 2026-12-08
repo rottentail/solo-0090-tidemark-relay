@@ -47,9 +47,9 @@ def route_request(handler):
     if handler.command == 'POST' and path in (f'{PREFIX}/apply', f'{PREFIX}/rollback'):
         message = handler.body()
         applying = path.endswith('/apply')
-        expected_keys = {'expected', 'profile'} if applying else {'expected'}
-        if not isinstance(message, dict) or set(message) != expected_keys:
+        required = {'expected', 'profile'} if applying else {'expected'}
+        if not isinstance(message, dict) or not required <= set(message) <= required | {'channel'}:
             raise RelayError(422, 'invalid_change', '变更请求结构有误')
         profile = decode(message['profile']) if applying else None
-        return handler.json(relay.control.change(message['expected'], profile))
+        return handler.json(relay.control.change(message['expected'], profile, message.get('channel')))
     raise RelayError(404, 'unknown_route', '未知入口')
