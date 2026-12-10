@@ -47,12 +47,13 @@ class Probe:
             raise RuntimeError(f'{path}: {status} {data}')
         return data
 
-    def fetch(self, key, channel='beam', window=None, read_delay=0, abandon=False):
+    def fetch(self, key, channel='beam', window=None, read_delay=0, abandon=False, abandon_event=None,
+              timeout=12):
         fields = {'channel': channel}
         if window is not None:
             fields.update(zip(('start', 'end'), window))
         url = f'/tide/v1/seals/{key}/bytes?' + urlencode(fields)
-        connection = http.client.HTTPConnection(self.host, self.port, timeout=12)
+        connection = http.client.HTTPConnection(self.host, self.port, timeout=timeout)
         digest = hashlib.sha256()
         received = 0
         start = monotonic_ns()
@@ -63,6 +64,8 @@ class Probe:
             response = connection.getresponse()
             generation = int(response.getheader('X-Tide-Generation', '0'))
             serial = int(response.getheader('X-Tide-Stream', '0'))
+            if abandon_event is not None:
+                abandon_event.wait(timeout=timeout)
             if response.status in (200, 206) and abandon:
                 first = response.read(4096)
                 digest.update(first)

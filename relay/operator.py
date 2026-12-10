@@ -12,6 +12,8 @@ from .profile import decode
 from .scenarios import BEAM, change, interruptions, medium, profile, reads, same_process, transition
 from .seed import seed
 from .server import RelayServer
+from .evidence import run_bundle
+from .handover import verify_bundle
 
 
 def check(workflow):
@@ -59,11 +61,25 @@ def main():
     applying = commands.add_parser('apply')
     applying.add_argument('url')
     applying.add_argument('name', choices=['steady', 'conserve'])
+    evidence = commands.add_parser('evidence', help='执行两轮在线变更演练并导出可交接证据包')
+    evidence.add_argument('url')
+    evidence.add_argument('--out', default='handover-evidence', help='证据包输出根目录')
+    handover = commands.add_parser('handover', help='接班人复核已导出的证据包')
+    handover.add_argument('bundle', help='evidence-bundle-* 目录')
+    handover.add_argument('--report-dir', default=None, help='复核报告输出目录，默认写入证据包内')
     args = parser.parse_args()
     if args.command == 'verify':
         result = check(args.workflow)
     elif args.command == 'apply':
         result = {'generation': change(Probe(args.url), args.name)}
+    elif args.command == 'evidence':
+        bundle_dir, manifest = run_bundle(args.url, args.out)
+        result = {'bundle_dir': str(bundle_dir), **manifest,
+                  'next_step': f'python3 -m relay.operator handover {bundle_dir}'}
+    elif args.command == 'handover':
+        report_dir = args.report_dir or Path(args.bundle) / 'review'
+        result, json_path, md_path = verify_bundle(args.bundle, report_dir)
+        result = {'report_json': str(json_path), 'report_markdown': str(md_path), **result}
     else:
         if not (0 <= args.pace <= 0.1 and 0 <= args.window_bytes <= 2**20):
             parser.error('读流参数超出可用范围')
