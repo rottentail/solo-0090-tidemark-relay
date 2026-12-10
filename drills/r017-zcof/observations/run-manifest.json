@@ -1,0 +1,46 @@
+{
+  "task": "r017-run-zcof_v43",
+  "title": "潮痕 shelf-amulet 发布前后 2–3s 慢收据告警复现与归因",
+  "started_utc": "2026-12-10T01:45:43Z",
+  "python": "3.11.2",
+  "python_executable": "/usr/bin/python3",
+  "platform": "Linux-7.2.12-orbstack-00394-gbecdd6130068-aarch64-with-glibc2.36",
+  "repo_root": "/workspace",
+  "git_head": "c422cefc9c5287c984e73dea6887b879a62fbd3f",
+  "command_line": [
+    "/workspace/drills/r017-zcof/r017.py",
+    "run",
+    "--out",
+    "/workspace/drills/r017-zcof/runs/run-20261210-014543",
+    "--publish",
+    "/workspace/drills/r017-zcof/observations"
+  ],
+  "port": 35823,
+  "url": "http://127.0.0.1:35823",
+  "initial_profile": "profiles/conserve.json (generation 1)",
+  "sample_archive": {
+    "seeds": [
+      "shelf-amulet(8MiB)",
+      "shelf-beacon(8MiB)",
+      "ridge-echo(2MiB)"
+    ],
+    "generator": "relay/seed.py fixed Random(key)"
+  },
+  "thresholds": {
+    "slow_band_ms": [
+      1900.0,
+      4500.0
+    ],
+    "final_p95_budget_ms": 900.0,
+    "paced_reader_delay_s": 0.02
+  },
+  "out_dir": "/workspace/drills/r017-zcof/runs/run-20261210-014543",
+  "server_pid": 3541,
+  "finished_utc": "2026-12-10T01:46:02Z",
+  "checks": {
+    "total": 69,
+    "passed": 69,
+    "failed": 0
+  },
+  "final_generation": 4
+}

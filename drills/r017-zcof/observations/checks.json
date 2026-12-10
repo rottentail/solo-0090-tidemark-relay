@@ -1,0 +1,715 @@
+{
+  "generated_utc": "2026-12-10T01:46:02Z",
+  "total": 69,
+  "passed": 69,
+  "failed": 0,
+  "rows": [
+    {
+      "id": "ENV-linux-procfs",
+      "desc": "Linux procfs 进程观测可用且拿到 boot_id/start_ticks",
+      "ok": true,
+      "pid": 3541,
+      "boot_id": "4e715f9c-4c03-47c5-b054-c1c5ecfe122d",
+      "start_ticks": 16236415,
+      "clock_offset_median_ns": 14104
+    },
+    {
+      "id": "SEAL-amulet",
+      "desc": "样本目录中 shelf-amulet 为 8MiB 且摘要与固定种子一致",
+      "ok": true,
+      "seal": {
+        "key": "shelf-amulet",
+        "cruise": "南坡 04",
+        "label": "远场阵列 · 低频段",
+        "size": 8388608,
+        "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f"
+      }
+    },
+    {
+      "id": "SEAL-file-rehash",
+      "desc": "归档文件全量重算 SHA-256 与目录承诺一致",
+      "ok": true,
+      "file_bytes": 8388608,
+      "file_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f"
+    },
+    {
+      "id": "T0-rc",
+      "desc": "stock traffic 两笔并发命令退出码为 0",
+      "ok": true,
+      "returncode": 0,
+      "stderr_tail": ""
+    },
+    {
+      "id": "T0-count",
+      "desc": "traffic 产出 2 笔收据",
+      "ok": true,
+      "count": 2
+    },
+    {
+      "id": "T0-r0-gen",
+      "desc": "T0 第 1 笔接单代次为 1（conserve）",
+      "ok": true,
+      "generation": 1
+    },
+    {
+      "id": "T0-r0-slow",
+      "desc": "T0 第 1 笔耗时落在 2–3 秒告警带",
+      "ok": true,
+      "elapsed_ms": 2240.444
+    },
+    {
+      "id": "T0-r0-full",
+      "desc": "T0 第 1 笔完整实收且摘要匹配",
+      "ok": true,
+      "length": 8388608,
+      "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f"
+    },
+    {
+      "id": "T0-r1-gen",
+      "desc": "T0 第 2 笔接单代次为 1（conserve）",
+      "ok": true,
+      "generation": 1
+    },
+    {
+      "id": "T0-r1-slow",
+      "desc": "T0 第 2 笔耗时落在 2–3 秒告警带",
+      "ok": true,
+      "elapsed_ms": 2275.543
+    },
+    {
+      "id": "T0-r1-full",
+      "desc": "T0 第 2 笔完整实收且摘要匹配",
+      "ok": true,
+      "length": 8388608,
+      "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f"
+    },
+    {
+      "id": "T0-same-process",
+      "desc": "traffic 前后进程身份一致（pid/boot_id/start_ticks）",
+      "ok": true,
+      "before_pid": 3541,
+      "after_pid": 3541,
+      "before_start": 16236415,
+      "after_start": 16236415
+    },
+    {
+      "id": "W-A1-midflight",
+      "desc": "发布前 A1 已接单且已交付 >=2 MiB（发布跨过在途流）",
+      "ok": true,
+      "serial": 3,
+      "sent_at_gate": 2097152,
+      "admitted_ns": 162366621770453
+    },
+    {
+      "id": "W-publish",
+      "desc": "窗口内发布 steady 成功且生成新代次",
+      "ok": true,
+      "apply": {
+        "tag": "P1-publish-steady-inside-window",
+        "profile_name": "steady",
+        "request_expected": 1,
+        "http_status": 200,
+        "response": {
+          "generation": 2,
+          "profile": {
+            "schema": 1,
+            "name": "常态交付",
+            "chunk_bytes": 65536,
+            "pause_ms": 1,
+            "slots": 8,
+            "beam": 6,
+            "desk": 4
+          }
+        },
+        "client_call_mid_ns": 162367198628057,
+        "change_event": {
+          "from": 1,
+          "to": 2,
+          "at_ns": 162367198729141,
+          "action": "apply"
+        },
+        "live_current_after": {
+          "generation": 2,
+          "profile": {
+            "schema": 1,
+            "name": "常态交付",
+            "chunk_bytes": 65536,
+            "pause_ms": 1,
+            "slots": 8,
+            "beam": 6,
+            "desk": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "W-A1-gen",
+      "desc": "A1 响应头/交付簿接单代次=1（发布前旧策略）",
+      "ok": true,
+      "receipt_gen": 1,
+      "server_gen": 1
+    },
+    {
+      "id": "W-A1-crossed",
+      "desc": "A1 实际跨过发布（接单早于变更、结束晚于变更）",
+      "ok": true,
+      "crossed": [
+        "gen1->gen2@162367198729141"
+      ]
+    },
+    {
+      "id": "W-A1-slow",
+      "desc": "A1 完整下载耗时在 2–3 秒告警带（conserve 服务端节奏）",
+      "ok": true,
+      "elapsed_ms": 2309.236
+    },
+    {
+      "id": "W-A1-complete",
+      "desc": "A1 8MiB 完整实收、摘要与归档文件一致、服务端 complete",
+      "ok": true,
+      "classification": "slow_server_pinned_old_generation"
+    },
+    {
+      "id": "W-B1-gen",
+      "desc": "B1 接单代次=发布后的新代次 2（steady）",
+      "ok": true,
+      "receipt_gen": 2,
+      "p_gen": 2
+    },
+    {
+      "id": "W-B1-post",
+      "desc": "B1 在发布之后接单（未跨过发布）",
+      "ok": true,
+      "crossed": []
+    },
+    {
+      "id": "W-B1-slow",
+      "desc": "B1 耗时同样落在 2–3 秒告警带（但读法是客户端慢停顿）",
+      "ok": true,
+      "elapsed_ms": 2727.556,
+      "pace_s": 0.02
+    },
+    {
+      "id": "W-B1-complete",
+      "desc": "B1 虽慢但 8MiB 完整实收、摘要一致、服务端 complete",
+      "ok": true,
+      "classification": "slow_receiver_read_pacing"
+    },
+    {
+      "id": "W-overlap",
+      "desc": "A1 与 B1 耗时区间真实重叠 >=0.5s",
+      "ok": true,
+      "overlap_s": 1.73
+    },
+    {
+      "id": "W-trace-old-lease",
+      "desc": "采样轨迹记录到 current=gen2 而 A1 仍为 gen1 在途且 sent 增长",
+      "ok": true,
+      "trace_points": 63
+    },
+    {
+      "id": "W-C1-post-budget-budget",
+      "desc": "C1-post-budget 接入 gen2、完整收完且客户端耗时 <=900ms 预算",
+      "ok": true,
+      "elapsed_ms": 317.001,
+      "classification": "fast_budget_complete"
+    },
+    {
+      "id": "W-C2-post-budget-budget",
+      "desc": "C2-post-budget 接入 gen2、完整收完且客户端耗时 <=900ms 预算",
+      "ok": true,
+      "elapsed_ms": 286.154,
+      "classification": "fast_budget_complete"
+    },
+    {
+      "id": "W-C3-post-budget-budget",
+      "desc": "C3-post-budget 接入 gen2、完整收完且客户端耗时 <=900ms 预算",
+      "ok": true,
+      "elapsed_ms": 324.938,
+      "classification": "fast_budget_complete"
+    },
+    {
+      "id": "W-D1-abort",
+      "desc": "D1 只收 4096 字节、客户端主动断开，服务端记 client_gone 且 sent<expected",
+      "ok": true,
+      "receipt_len": 4096,
+      "server_sent": 65536,
+      "classification": "receiver_disconnect_after_few_bytes"
+    },
+    {
+      "id": "W-W1-desk",
+      "desc": "W1 独立 desk 窗口 206/精确区间/代次2/切片摘要一致/服务端 complete",
+      "ok": true,
+      "content_range": "bytes 251-12776/8388608",
+      "classification": "desk_or_window_complete_verified"
+    },
+    {
+      "id": "W-drain",
+      "desc": "窗口结束后 /live 无在途租约",
+      "ok": true,
+      "leftover": []
+    },
+    {
+      "id": "K-apply-conserve",
+      "desc": "对照需要：原地发布 conserve 生成 gen3",
+      "ok": true,
+      "apply": {
+        "tag": "C1-contrast-apply-conserve",
+        "profile_name": "conserve",
+        "request_expected": 2,
+        "http_status": 200,
+        "response": {
+          "generation": 3,
+          "profile": {
+            "schema": 1,
+            "name": "介质保护",
+            "chunk_bytes": 32768,
+            "pause_ms": 8,
+            "slots": 4,
+            "beam": 2,
+            "desk": 2
+          }
+        },
+        "client_call_mid_ns": 162372656125798,
+        "change_event": {
+          "from": 2,
+          "to": 3,
+          "at_ns": 162372656612509,
+          "action": "apply"
+        },
+        "live_current_after": {
+          "generation": 3,
+          "profile": {
+            "schema": 1,
+            "name": "介质保护",
+            "chunk_bytes": 32768,
+            "pause_ms": 8,
+            "slots": 4,
+            "beam": 2,
+            "desk": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "R-cli-apply-steady",
+      "desc": "原地处置：operator apply steady 退出 0 且产生新代次",
+      "ok": true,
+      "cli": {
+        "tag": "R-remediation-operator-apply-steady",
+        "command": "python3 -m relay.operator apply http://127.0.0.1:35823 steady",
+        "returncode": 0,
+        "stdout": "{\n  \"generation\": 4\n}",
+        "parsed": {
+          "generation": 4
+        },
+        "stderr_tail": ""
+      },
+      "live_current": {
+        "generation": 4,
+        "profile": {
+          "schema": 1,
+          "name": "常态交付",
+          "chunk_bytes": 65536,
+          "pause_ms": 1,
+          "slots": 8,
+          "beam": 6,
+          "desk": 4
+        }
+      },
+      "event": {
+        "from": 3,
+        "to": 4,
+        "at_ns": 162374999067405,
+        "action": "apply"
+      }
+    },
+    {
+      "id": "K1-fast-budget",
+      "desc": "K1 gen2 steady+快读：<=900ms 完整摘要一致",
+      "ok": true,
+      "elapsed_ms": 340.024
+    },
+    {
+      "id": "K2-receiver-cause",
+      "desc": "K2 同代次 steady 仅改接收读法即进入 2–3s 带，且完整",
+      "ok": true,
+      "elapsed_ms": 2683.398
+    },
+    {
+      "id": "K3-policy-cause",
+      "desc": "K3 同快接收仅把服务策略换成 conserve 即进入 2–3s 带，且完整",
+      "ok": true,
+      "elapsed_ms": 2293.044
+    },
+    {
+      "id": "K-axis-separation",
+      "desc": "两个单变量对照各自独立复现慢带（倍数均 >=5）",
+      "ok": true,
+      "policy_axis_ratio_conserve_vs_steady_fast": 6.74,
+      "receiver_axis_ratio_paced_vs_fast_same_gen": 7.89
+    },
+    {
+      "id": "SWAP-a-labels",
+      "desc": "顺序 A（慢读先发起）分类计数符合预期",
+      "ok": true,
+      "label_counts": {
+        "slow_receiver_read_pacing": 2,
+        "fast_budget_complete": 2,
+        "receiver_disconnect_after_few_bytes": 1,
+        "desk_or_window_complete_verified": 1
+      }
+    },
+    {
+      "id": "SWAP-b-labels",
+      "desc": "顺序 B（发起顺序调换后）分类计数仍符合预期",
+      "ok": true,
+      "label_counts": {
+        "fast_budget_complete": 2,
+        "slow_receiver_read_pacing": 2,
+        "desk_or_window_complete_verified": 1,
+        "receiver_disconnect_after_few_bytes": 1
+      }
+    },
+    {
+      "id": "SWAP-A-SWAPA-P1-paced",
+      "desc": "调换轮 A SWAPA-P1：gen4 慢读且完整",
+      "ok": true,
+      "elapsed_ms": 2708.057,
+      "classification": "slow_receiver_read_pacing"
+    },
+    {
+      "id": "SWAP-A-SWAPA-F1-fast",
+      "desc": "调换轮 A SWAPA-F1：gen4 快读 <=900ms",
+      "ok": true,
+      "elapsed_ms": 317.051
+    },
+    {
+      "id": "SWAP-A-SWAPA-D1-drop",
+      "desc": "调换轮 A SWAPA-D1：少量字节断开被双方记录",
+      "ok": true
+    },
+    {
+      "id": "SWAP-A-SWAPA-W1-desk",
+      "desc": "调换轮 A SWAPA-W1：desk 窗口摘要核对一致",
+      "ok": true
+    },
+    {
+      "id": "SWAP-A-SWAPA-F2-fast",
+      "desc": "调换轮 A SWAPA-F2：gen4 快读 <=900ms",
+      "ok": true,
+      "elapsed_ms": 306.692
+    },
+    {
+      "id": "SWAP-A-SWAPA-P2-paced",
+      "desc": "调换轮 A SWAPA-P2：gen4 慢读且完整",
+      "ok": true,
+      "elapsed_ms": 2775.991,
+      "classification": "slow_receiver_read_pacing"
+    },
+    {
+      "id": "SWAP-B-SWAPB-F1-fast",
+      "desc": "调换轮 B SWAPB-F1：gen4 快读 <=900ms",
+      "ok": true,
+      "elapsed_ms": 361.098
+    },
+    {
+      "id": "SWAP-B-SWAPB-P1-paced",
+      "desc": "调换轮 B SWAPB-P1：gen4 慢读且完整",
+      "ok": true,
+      "elapsed_ms": 2701.814,
+      "classification": "slow_receiver_read_pacing"
+    },
+    {
+      "id": "SWAP-B-SWAPB-W1-desk",
+      "desc": "调换轮 B SWAPB-W1：desk 窗口摘要核对一致",
+      "ok": true
+    },
+    {
+      "id": "SWAP-B-SWAPB-D1-drop",
+      "desc": "调换轮 B SWAPB-D1：少量字节断开被双方记录",
+      "ok": true
+    },
+    {
+      "id": "SWAP-B-SWAPB-P2-paced",
+      "desc": "调换轮 B SWAPB-P2：gen4 慢读且完整",
+      "ok": true,
+      "elapsed_ms": 2728.12,
+      "classification": "slow_receiver_read_pacing"
+    },
+    {
+      "id": "SWAP-B-SWAPB-F2-fast",
+      "desc": "调换轮 B SWAPB-F2：gen4 快读 <=900ms",
+      "ok": true,
+      "elapsed_ms": 328.749
+    },
+    {
+      "id": "F8-traffic-rc",
+      "desc": "traffic --count 8 --parallel 4 退出码 0",
+      "ok": true,
+      "returncode": 0,
+      "stderr_tail": ""
+    },
+    {
+      "id": "F8-traffic-count",
+      "desc": "traffic 复核产出 8 笔收据且全部 200",
+      "ok": true,
+      "count": 8,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ]
+    },
+    {
+      "id": "F8-traffic-gen",
+      "desc": "8 笔 traffic 全部确认接入最终新代次",
+      "ok": true,
+      "generations": [
+        4
+      ],
+      "required_gen": 4
+    },
+    {
+      "id": "F8-traffic-digest",
+      "desc": "8 笔 traffic 实收 SHA-256 全部等于封存摘要",
+      "ok": true
+    },
+    {
+      "id": "F8-traffic-p95",
+      "desc": "traffic 客户端 p95（最近秩）<= 900 ms",
+      "ok": true,
+      "p95_nearest_rank_ms": 343.666,
+      "p95_linear_ms": 334.393,
+      "elapsed_ms_sorted": [
+        248.115,
+        260.351,
+        261.443,
+        277.821,
+        287.935,
+        312.411,
+        317.171,
+        343.666
+      ],
+      "threshold_ms": 900.0
+    },
+    {
+      "id": "F8-traffic-same-process",
+      "desc": "最终复核 traffic 前后进程身份一致",
+      "ok": true
+    },
+    {
+      "id": "F8-tracked-F8-01",
+      "desc": "F8-01：接入 gen4、完整实收摘要一致、服务端 complete、无中途断开/停滞",
+      "ok": true,
+      "elapsed_ms": 312.255,
+      "read_wait_max_ms": 4.6062,
+      "chunks": 128,
+      "crossed": [],
+      "classification": "fast_budget_complete"
+    },
+    {
+      "id": "F8-tracked-F8-02",
+      "desc": "F8-02：接入 gen4、完整实收摘要一致、服务端 complete、无中途断开/停滞",
+      "ok": true,
+      "elapsed_ms": 321.484,
+      "read_wait_max_ms": 4.4553,
+      "chunks": 128,
+      "crossed": [],
+      "classification": "fast_budget_complete"
+    },
+    {
+      "id": "F8-tracked-F8-03",
+      "desc": "F8-03：接入 gen4、完整实收摘要一致、服务端 complete、无中途断开/停滞",
+      "ok": true,
+      "elapsed_ms": 322.224,
+      "read_wait_max_ms": 4.4565,
+      "chunks": 128,
+      "crossed": [],
+      "classification": "fast_budget_complete"
+    },
+    {
+      "id": "F8-tracked-F8-04",
+      "desc": "F8-04：接入 gen4、完整实收摘要一致、服务端 complete、无中途断开/停滞",
+      "ok": true,
+      "elapsed_ms": 309.694,
+      "read_wait_max_ms": 3.6426,
+      "chunks": 128,
+      "crossed": [],
+      "classification": "fast_budget_complete"
+    },
+    {
+      "id": "F8-tracked-F8-05",
+      "desc": "F8-05：接入 gen4、完整实收摘要一致、服务端 complete、无中途断开/停滞",
+      "ok": true,
+      "elapsed_ms": 386.092,
+      "read_wait_max_ms": 9.779,
+      "chunks": 128,
+      "crossed": [],
+      "classification": "fast_budget_complete"
+    },
+    {
+      "id": "F8-tracked-F8-06",
+      "desc": "F8-06：接入 gen4、完整实收摘要一致、服务端 complete、无中途断开/停滞",
+      "ok": true,
+      "elapsed_ms": 387.313,
+      "read_wait_max_ms": 9.8066,
+      "chunks": 128,
+      "crossed": [],
+      "classification": "fast_budget_complete"
+    },
+    {
+      "id": "F8-tracked-F8-07",
+      "desc": "F8-07：接入 gen4、完整实收摘要一致、服务端 complete、无中途断开/停滞",
+      "ok": true,
+      "elapsed_ms": 389.894,
+      "read_wait_max_ms": 9.0699,
+      "chunks": 128,
+      "crossed": [],
+      "classification": "fast_budget_complete"
+    },
+    {
+      "id": "F8-tracked-F8-08",
+      "desc": "F8-08：接入 gen4、完整实收摘要一致、服务端 complete、无中途断开/停滞",
+      "ok": true,
+      "elapsed_ms": 382.23,
+      "read_wait_max_ms": 7.6382,
+      "chunks": 128,
+      "crossed": [],
+      "classification": "fast_budget_complete"
+    },
+    {
+      "id": "F8-tracked-p95",
+      "desc": "仪器化 8 次下载客户端 p95（最近秩）<= 900 ms",
+      "ok": true,
+      "p95_nearest_rank_ms": 389.894,
+      "p95_linear_ms": 388.991,
+      "elapsed_ms_sorted": [
+        309.694,
+        312.255,
+        321.484,
+        322.224,
+        382.23,
+        386.092,
+        387.313,
+        389.894
+      ],
+      "threshold_ms": 900.0
+    },
+    {
+      "id": "F8-continuity",
+      "desc": "8 次读取逐块等待最大值 <500ms（持续读取无停滞）",
+      "ok": true,
+      "max_read_wait_ms": 9.8066,
+      "max_read_wait_p95_ms": 3.73
+    },
+    {
+      "id": "F8-all-per-leg",
+      "desc": "8 笔逐笔核对全部通过（代次/跨发布/完整/断开）",
+      "ok": true,
+      "per_leg": [
+        {
+          "leg_id": "F8-01",
+          "elapsed_ms": 312.255,
+          "generation": 4,
+          "serial": 34,
+          "chunk_count": 128,
+          "read_wait_max_ms": 4.6062,
+          "sha256_match": true,
+          "server_result": "complete"
+        },
+        {
+          "leg_id": "F8-02",
+          "elapsed_ms": 321.484,
+          "generation": 4,
+          "serial": 33,
+          "chunk_count": 128,
+          "read_wait_max_ms": 4.4553,
+          "sha256_match": true,
+          "server_result": "complete"
+        },
+        {
+          "leg_id": "F8-03",
+          "elapsed_ms": 322.224,
+          "generation": 4,
+          "serial": 35,
+          "chunk_count": 128,
+          "read_wait_max_ms": 4.4565,
+          "sha256_match": true,
+          "server_result": "complete"
+        },
+        {
+          "leg_id": "F8-04",
+          "elapsed_ms": 309.694,
+          "generation": 4,
+          "serial": 36,
+          "chunk_count": 128,
+          "read_wait_max_ms": 3.6426,
+          "sha256_match": true,
+          "server_result": "complete"
+        },
+        {
+          "leg_id": "F8-05",
+          "elapsed_ms": 386.092,
+          "generation": 4,
+          "serial": 37,
+          "chunk_count": 128,
+          "read_wait_max_ms": 9.779,
+          "sha256_match": true,
+          "server_result": "complete"
+        },
+        {
+          "leg_id": "F8-06",
+          "elapsed_ms": 387.313,
+          "generation": 4,
+          "serial": 38,
+          "chunk_count": 128,
+          "read_wait_max_ms": 9.8066,
+          "sha256_match": true,
+          "server_result": "complete"
+        },
+        {
+          "leg_id": "F8-07",
+          "elapsed_ms": 389.894,
+          "generation": 4,
+          "serial": 39,
+          "chunk_count": 128,
+          "read_wait_max_ms": 9.0699,
+          "sha256_match": true,
+          "server_result": "complete"
+        },
+        {
+          "leg_id": "F8-08",
+          "elapsed_ms": 382.23,
+          "generation": 4,
+          "serial": 40,
+          "chunk_count": 128,
+          "read_wait_max_ms": 7.6382,
+          "sha256_match": true,
+          "server_result": "complete"
+        }
+      ]
+    },
+    {
+      "id": "F-W-desk",
+      "desc": "处置后 desk 1MiB 窗口 206/代次4/文件切片摘要一致/服务端 complete",
+      "ok": true,
+      "content_range": "bytes 0-1048575/8388608",
+      "digest": "0210d7aa7bc091c528eca8bdbfcdfbb1718158d84a5f8f691a55c23e3cc8bea6"
+    },
+    {
+      "id": "PROC-identity",
+      "desc": "演练全程服务进程启动身份一致（同一 PID/boot_id/start_ticks）",
+      "ok": true,
+      "pid": 3541,
+      "start_start_ticks": 16236415,
+      "end_start_ticks": 16236415,
+      "boot_id": "4e715f9c-4c03-47c5-b054-c1c5ecfe122d"
+    }
+  ]
+}

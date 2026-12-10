@@ -39,3 +39,12 @@ python3 -m relay.operator verify
 ```
 
 复核通过实际 HTTP 服务与临时归档运行，输出可读的观测数据，结束后释放临时资源。可单独运行 `reads`、`transition`、`medium` 或 `interruptions`。自动化测试延期。
+
+## 诊断演练 r017-zcof：发布后 2–3 秒慢收据归因
+
+`drills/r017-zcof/` 留存一次完整的黑盒诊断演练：用样本归档与 `profiles/` 两份策略复现“策略发布成功后同一窗口仍有两笔约 2–3 秒下载收据”，以逐请求证据和“服务策略 / 接收方式”单变量对照区分旧代次在途租约与接收端慢读两种不同成因，并在同进程原地应用 `steady` 后以 8 次完整下载复核（客户端 p95 ≤ 900 ms，实测约 344–390 ms）。
+
+- 诊断结论与当班行动清单：[`drills/r017-zcof/DIAGNOSIS.md`](drills/r017-zcof/DIAGNOSIS.md)
+- 可复测编排与证据索引：[`drills/r017-zcof/README.md`](drills/r017-zcof/README.md)
+- 一键复跑：`bash drills/r017-zcof/run_drill.sh`（规范化观测写入 `drills/r017-zcof/observations/`）
+

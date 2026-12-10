@@ -1,0 +1,1935 @@
+{
+  "interval_s": 0.05,
+  "errors": 0,
+  "rows": [
+    {
+      "client_ns": 162366620537613,
+      "server_captured_ns": 162366621262826,
+      "current_generation": 1,
+      "current_profile": {
+        "schema": 1,
+        "name": "介质保护",
+        "chunk_bytes": 32768,
+        "pause_ms": 8,
+        "slots": 4,
+        "beam": 2,
+        "desk": 2
+      },
+      "active": []
+    },
+    {
+      "client_ns": 162366672522601,
+      "server_captured_ns": 162366672712811,
+      "current_generation": 1,
+      "current_profile": {
+        "schema": 1,
+        "name": "介质保护",
+        "chunk_bytes": 32768,
+        "pause_ms": 8,
+        "slots": 4,
+        "beam": 2,
+        "desk": 2
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 196608
+        }
+      ]
+    },
+    {
+      "client_ns": 162366725930805,
+      "server_captured_ns": 162366726345558,
+      "current_generation": 1,
+      "current_profile": {
+        "schema": 1,
+        "name": "介质保护",
+        "chunk_bytes": 32768,
+        "pause_ms": 8,
+        "slots": 4,
+        "beam": 2,
+        "desk": 2
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 393216
+        }
+      ]
+    },
+    {
+      "client_ns": 162366776630537,
+      "server_captured_ns": 162366777138706,
+      "current_generation": 1,
+      "current_profile": {
+        "schema": 1,
+        "name": "介质保护",
+        "chunk_bytes": 32768,
+        "pause_ms": 8,
+        "slots": 4,
+        "beam": 2,
+        "desk": 2
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 589824
+        }
+      ]
+    },
+    {
+      "client_ns": 162366827515602,
+      "server_captured_ns": 162366827848104,
+      "current_generation": 1,
+      "current_profile": {
+        "schema": 1,
+        "name": "介质保护",
+        "chunk_bytes": 32768,
+        "pause_ms": 8,
+        "slots": 4,
+        "beam": 2,
+        "desk": 2
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 753664
+        }
+      ]
+    },
+    {
+      "client_ns": 162366879040463,
+      "server_captured_ns": 162366879461173,
+      "current_generation": 1,
+      "current_profile": {
+        "schema": 1,
+        "name": "介质保护",
+        "chunk_bytes": 32768,
+        "pause_ms": 8,
+        "slots": 4,
+        "beam": 2,
+        "desk": 2
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 950272
+        }
+      ]
+    },
+    {
+      "client_ns": 162366931052117,
+      "server_captured_ns": 162366931754455,
+      "current_generation": 1,
+      "current_profile": {
+        "schema": 1,
+        "name": "介质保护",
+        "chunk_bytes": 32768,
+        "pause_ms": 8,
+        "slots": 4,
+        "beam": 2,
+        "desk": 2
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 1146880
+        }
+      ]
+    },
+    {
+      "client_ns": 162366983501983,
+      "server_captured_ns": 162366983947110,
+      "current_generation": 1,
+      "current_profile": {
+        "schema": 1,
+        "name": "介质保护",
+        "chunk_bytes": 32768,
+        "pause_ms": 8,
+        "slots": 4,
+        "beam": 2,
+        "desk": 2
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 1310720
+        }
+      ]
+    },
+    {
+      "client_ns": 162367035533888,
+      "server_captured_ns": 162367036030807,
+      "current_generation": 1,
+      "current_profile": {
+        "schema": 1,
+        "name": "介质保护",
+        "chunk_bytes": 32768,
+        "pause_ms": 8,
+        "slots": 4,
+        "beam": 2,
+        "desk": 2
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 1507328
+        }
+      ]
+    },
+    {
+      "client_ns": 162367087092374,
+      "server_captured_ns": 162367087309542,
+      "current_generation": 1,
+      "current_profile": {
+        "schema": 1,
+        "name": "介质保护",
+        "chunk_bytes": 32768,
+        "pause_ms": 8,
+        "slots": 4,
+        "beam": 2,
+        "desk": 2
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 1703936
+        }
+      ]
+    },
+    {
+      "client_ns": 162367138869236,
+      "server_captured_ns": 162367139078279,
+      "current_generation": 1,
+      "current_profile": {
+        "schema": 1,
+        "name": "介质保护",
+        "chunk_bytes": 32768,
+        "pause_ms": 8,
+        "slots": 4,
+        "beam": 2,
+        "desk": 2
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 1900544
+        }
+      ]
+    },
+    {
+      "client_ns": 162367189769010,
+      "server_captured_ns": 162367190258512,
+      "current_generation": 1,
+      "current_profile": {
+        "schema": 1,
+        "name": "介质保护",
+        "chunk_bytes": 32768,
+        "pause_ms": 8,
+        "slots": 4,
+        "beam": 2,
+        "desk": 2
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 2064384
+        }
+      ]
+    },
+    {
+      "client_ns": 162367241257162,
+      "server_captured_ns": 162367241601789,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 2260992
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 983040
+        }
+      ]
+    },
+    {
+      "client_ns": 162367291921476,
+      "server_captured_ns": 162367292568521,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 2424832
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 2162688
+        }
+      ]
+    },
+    {
+      "client_ns": 162367342942667,
+      "server_captured_ns": 162367343642546,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 2621440
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 2293760
+        },
+        {
+          "serial": 5,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367303267245,
+          "sent": 1114112
+        }
+      ]
+    },
+    {
+      "client_ns": 162367394735946,
+      "server_captured_ns": 162367395115448,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 2818048
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 2490368
+        },
+        {
+          "serial": 5,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367303267245,
+          "sent": 2686976
+        }
+      ]
+    },
+    {
+      "client_ns": 162367446983310,
+      "server_captured_ns": 162367447445146,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 2981888
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 2752512
+        },
+        {
+          "serial": 5,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367303267245,
+          "sent": 3801088
+        }
+      ]
+    },
+    {
+      "client_ns": 162367497973085,
+      "server_captured_ns": 162367498416545,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 3178496
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 2818048
+        },
+        {
+          "serial": 5,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367303267245,
+          "sent": 5177344
+        }
+      ]
+    },
+    {
+      "client_ns": 162367550704493,
+      "server_captured_ns": 162367551016828,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 3375104
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 3014656
+        },
+        {
+          "serial": 5,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367303267245,
+          "sent": 6553600
+        }
+      ]
+    },
+    {
+      "client_ns": 162367604083864,
+      "server_captured_ns": 162367604459824,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 3571712
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 3276800
+        },
+        {
+          "serial": 5,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367303267245,
+          "sent": 7995392
+        }
+      ]
+    },
+    {
+      "client_ns": 162367655050013,
+      "server_captured_ns": 162367655257098,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 3768320
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 3276800
+        }
+      ]
+    },
+    {
+      "client_ns": 162367706165788,
+      "server_captured_ns": 162367706496082,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 3932160
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 3538944
+        }
+      ]
+    },
+    {
+      "client_ns": 162367758628654,
+      "server_captured_ns": 162367759020031,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 4128768
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 3670016
+        }
+      ]
+    },
+    {
+      "client_ns": 162367811705106,
+      "server_captured_ns": 162367812269109,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 4325376
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 3866624
+        }
+      ]
+    },
+    {
+      "client_ns": 162367863132091,
+      "server_captured_ns": 162367863490718,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 4521984
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 4063232
+        }
+      ]
+    },
+    {
+      "client_ns": 162367914918453,
+      "server_captured_ns": 162367915474915,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 4685824
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 4128768
+        },
+        {
+          "serial": 8,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367902223718,
+          "sent": 262144
+        }
+      ]
+    },
+    {
+      "client_ns": 162367965900853,
+      "server_captured_ns": 162367966780941,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 4882432
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 4390912
+        },
+        {
+          "serial": 8,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367902223718,
+          "sent": 1835008
+        }
+      ]
+    },
+    {
+      "client_ns": 162368017924674,
+      "server_captured_ns": 162368018261801,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 5079040
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 4456448
+        },
+        {
+          "serial": 8,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367902223718,
+          "sent": 3473408
+        }
+      ]
+    },
+    {
+      "client_ns": 162368068939865,
+      "server_captured_ns": 162368069449826,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 5275648
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 4653056
+        },
+        {
+          "serial": 8,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367902223718,
+          "sent": 4653056
+        }
+      ]
+    },
+    {
+      "client_ns": 162368122994656,
+      "server_captured_ns": 162368123390158,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 5472256
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 4718592
+        },
+        {
+          "serial": 8,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367902223718,
+          "sent": 5832704
+        }
+      ]
+    },
+    {
+      "client_ns": 162368176705237,
+      "server_captured_ns": 162368177339782,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 5668864
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 4915200
+        },
+        {
+          "serial": 8,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367902223718,
+          "sent": 7864320
+        }
+      ]
+    },
+    {
+      "client_ns": 162368228884809,
+      "server_captured_ns": 162368229271811,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 5832704
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 5177344
+        },
+        {
+          "serial": 9,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162368201898997,
+          "sent": 655360
+        }
+      ]
+    },
+    {
+      "client_ns": 162368280461712,
+      "server_captured_ns": 162368281090340,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 6029312
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 5242880
+        },
+        {
+          "serial": 9,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162368201898997,
+          "sent": 1835008
+        }
+      ]
+    },
+    {
+      "client_ns": 162368333135162,
+      "server_captured_ns": 162368333605331,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 6258688
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 5439488
+        },
+        {
+          "serial": 9,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162368201898997,
+          "sent": 3473408
+        }
+      ]
+    },
+    {
+      "client_ns": 162368384198770,
+      "server_captured_ns": 162368384635772,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 6455296
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 5636096
+        },
+        {
+          "serial": 9,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162368201898997,
+          "sent": 4980736
+        }
+      ]
+    },
+    {
+      "client_ns": 162368437326806,
+      "server_captured_ns": 162368437679099,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 6619136
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 5701632
+        },
+        {
+          "serial": 9,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162368201898997,
+          "sent": 6160384
+        }
+      ]
+    },
+    {
+      "client_ns": 162368490324341,
+      "server_captured_ns": 162368490869177,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 6815744
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 5963776
+        },
+        {
+          "serial": 9,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162368201898997,
+          "sent": 7471104
+        }
+      ]
+    },
+    {
+      "client_ns": 162368541810285,
+      "server_captured_ns": 162368542308162,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 7012352
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 6094848
+        }
+      ]
+    },
+    {
+      "client_ns": 162368592662600,
+      "server_captured_ns": 162368593096894,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 7176192
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 6225920
+        }
+      ]
+    },
+    {
+      "client_ns": 162368643398540,
+      "server_captured_ns": 162368643894876,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 7372800
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 6553600
+        }
+      ]
+    },
+    {
+      "client_ns": 162368694738441,
+      "server_captured_ns": 162368695043234,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 7536640
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 6619136
+        }
+      ]
+    },
+    {
+      "client_ns": 162368746315427,
+      "server_captured_ns": 162368746700429,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 7733248
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 6815744
+        }
+      ]
+    },
+    {
+      "client_ns": 162368800792428,
+      "server_captured_ns": 162368801213597,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 7929856
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 6881280
+        }
+      ]
+    },
+    {
+      "client_ns": 162368852760458,
+      "server_captured_ns": 162368853188294,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 8093696
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 7077888
+        }
+      ]
+    },
+    {
+      "client_ns": 162368904074026,
+      "server_captured_ns": 162368904556820,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 3,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 1,
+          "expected": 8388608,
+          "admitted_ns": 162366621770453,
+          "sent": 8290304
+        },
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 7340032
+        }
+      ]
+    },
+    {
+      "client_ns": 162368955248468,
+      "server_captured_ns": 162368955662637,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 7340032
+        }
+      ]
+    },
+    {
+      "client_ns": 162369008305753,
+      "server_captured_ns": 162369008657130,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 7602176
+        }
+      ]
+    },
+    {
+      "client_ns": 162369059037735,
+      "server_captured_ns": 162369060353867,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 7602176
+        }
+      ]
+    },
+    {
+      "client_ns": 162369111461558,
+      "server_captured_ns": 162369112241687,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 8060928
+        }
+      ]
+    },
+    {
+      "client_ns": 162369163775840,
+      "server_captured_ns": 162369164172967,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 8060928
+        }
+      ]
+    },
+    {
+      "client_ns": 162369214582405,
+      "server_captured_ns": 162369215108574,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 8323072
+        }
+      ]
+    },
+    {
+      "client_ns": 162369268779613,
+      "server_captured_ns": 162369269207157,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": [
+        {
+          "serial": 4,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 2,
+          "expected": 8388608,
+          "admitted_ns": 162367200636401,
+          "sent": 8323072
+        }
+      ]
+    },
+    {
+      "client_ns": 162369321738273,
+      "server_captured_ns": 162369322178317,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": []
+    },
+    {
+      "client_ns": 162369373817678,
+      "server_captured_ns": 162369374269931,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": []
+    },
+    {
+      "client_ns": 162369429565437,
+      "server_captured_ns": 162369429937480,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": []
+    },
+    {
+      "client_ns": 162369480482919,
+      "server_captured_ns": 162369480910255,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": []
+    },
+    {
+      "client_ns": 162369532730492,
+      "server_captured_ns": 162369533321745,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": []
+    },
+    {
+      "client_ns": 162369583860350,
+      "server_captured_ns": 162369584365186,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": []
+    },
+    {
+      "client_ns": 162369636872010,
+      "server_captured_ns": 162369637309388,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": []
+    },
+    {
+      "client_ns": 162369688695873,
+      "server_captured_ns": 162369689244084,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": []
+    },
+    {
+      "client_ns": 162369739659105,
+      "server_captured_ns": 162369740115149,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": []
+    },
+    {
+      "client_ns": 162369792511390,
+      "server_captured_ns": 162369792916975,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": []
+    },
+    {
+      "client_ns": 162369844139626,
+      "server_captured_ns": 162369844512669,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": []
+    },
+    {
+      "client_ns": 162369898165416,
+      "server_captured_ns": 162369898605002,
+      "current_generation": 2,
+      "current_profile": {
+        "schema": 1,
+        "name": "常态交付",
+        "chunk_bytes": 65536,
+        "pause_ms": 1,
+        "slots": 8,
+        "beam": 6,
+        "desk": 4
+      },
+      "active": []
+    }
+  ]
+}

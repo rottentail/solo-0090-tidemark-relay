@@ -1,0 +1,49 @@
+{
+  "naive_observation_window": "同一次 P1(gen1 conserve -> gen2 steady) 发布前后",
+  "two_slow_receipts": [
+    {
+      "leg_id": "A1-old-pinned",
+      "client_elapsed_ms": 2309.236,
+      "receipt_generation_header_available_but_not_used_by_shift": 1
+    },
+    {
+      "leg_id": "B1-client-paced",
+      "client_elapsed_ms": 2727.556,
+      "receipt_generation_header_available_but_not_used_by_shift": 2
+    }
+  ],
+  "aggregate": {
+    "count": 2,
+    "min_elapsed_ms": 2309.236,
+    "max_elapsed_ms": 2727.556,
+    "mean_elapsed_ms": 2518.396,
+    "overlap_s": 1.73,
+    "span_s": 3.307
+  },
+  "live_current_after_publish": {
+    "generation": 2,
+    "profile_name": "常态交付",
+    "chunk_bytes": 65536,
+    "pause_ms": 1,
+    "slots": 8,
+    "beam": 6,
+    "desk": 4
+  },
+  "publish_confirmation": {
+    "http_status": 200,
+    "response_generation": 2,
+    "change_event": {
+      "from": 1,
+      "to": 2,
+      "at_ns": 162367198729141,
+      "action": "apply"
+    }
+  },
+  "cannot_judge_from_these_two_measurements_only": [
+    "无法判断每笔慢收据的接单代次：聚合耗时不含代次归属，而 /live 当前代次只描述新接单，不回溯已在途租约（A1 接单于 gen1 却在 gen2 生效后才结束）。",
+    "无法区分慢在服务端交付节奏还是接收端读取方式：conserve 的 8ms/32KiB 节奏与客户端 20ms/64KiB 慢读都能产生 2–3 秒的完整收据。",
+    "无法确认实收完整性：耗时与当前代次都不包含字节数与 SHA-256；慢收据也可能是截断或断开。",
+    "无法判断是否存在接收端中途断开及其释放情况。",
+    "因此无法决定该不该再改服务策略：再发一次 steady 是幂等空操作，改回 conserve 则会把服务端节奏性慢流重新强加给所有新接单。"
+  ]
+}

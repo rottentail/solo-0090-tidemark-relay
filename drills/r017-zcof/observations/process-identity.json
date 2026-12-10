@@ -1,0 +1,75 @@
+{
+  "start": {
+    "endpoint_sample": {
+      "pid": 3541,
+      "captured_ns": 162364262321591,
+      "cpu_ns": 37557584,
+      "start_ticks": 16236415,
+      "threads": 2,
+      "rss_bytes": 21323776,
+      "io": {
+        "rchar": 2638892,
+        "wchar": 30,
+        "syscr": 250,
+        "syscw": 1,
+        "read_bytes": 0,
+        "write_bytes": 30,
+        "cancelled_write_bytes": 0
+      },
+      "boot_id": "4e715f9c-4c03-47c5-b054-c1c5ecfe122d",
+      "status": "available"
+    },
+    "proc_stat": {
+      "state": "S",
+      "threads": 2,
+      "start_ticks": 16236415
+    },
+    "proc_io": {
+      "rchar": 2638992,
+      "wchar": 30,
+      "syscr": 252,
+      "syscw": 1,
+      "read_bytes": 0,
+      "write_bytes": 30,
+      "cancelled_write_bytes": 0
+    },
+    "boot_id": "4e715f9c-4c03-47c5-b054-c1c5ecfe122d"
+  },
+  "end": {
+    "endpoint_sample": {
+      "pid": 3541,
+      "captured_ns": 162383352715147,
+      "cpu_ns": 408357531,
+      "start_ticks": 16236415,
+      "threads": 2,
+      "rss_bytes": 22122496,
+      "io": {
+        "rchar": 289511365,
+        "wchar": 30,
+        "syscr": 5219,
+        "syscw": 1,
+        "read_bytes": 0,
+        "write_bytes": 30,
+        "cancelled_write_bytes": 0
+      },
+      "boot_id": "4e715f9c-4c03-47c5-b054-c1c5ecfe122d",
+      "status": "available"
+    },
+    "proc_stat": {
+      "state": "S",
+      "threads": 2,
+      "start_ticks": 16236415
+    },
+    "proc_io": {
+      "rchar": 289511468,
+      "wchar": 30,
+      "syscr": 5221,
+      "syscw": 1,
+      "read_bytes": 0,
+      "write_bytes": 30,
+      "cancelled_write_bytes": 0
+    },
+    "boot_id": "4e715f9c-4c03-47c5-b054-c1c5ecfe122d"
+  },
+  "consistent": true
+}

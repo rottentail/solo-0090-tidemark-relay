@@ -1,0 +1,230 @@
+{
+  "K1_steady_fast": {
+    "spec": {
+      "id": "K1-steady-fast",
+      "phase": "contrast-axis",
+      "role": "对照基线：gen2 steady + 快接收",
+      "key": "shelf-amulet",
+      "channel": "beam",
+      "window": null,
+      "pace_s": 0.0,
+      "abandon": false,
+      "delay_s": 0.0,
+      "reader_method": "Probe.fetch 默认连续快读"
+    },
+    "receipt": {
+      "status": 200,
+      "generation": 2,
+      "serial": 10,
+      "length": 8388608,
+      "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+      "elapsed_ms": 340.024,
+      "start_ns": 162369957924988,
+      "end_ns": 162370297948609,
+      "content_range": "",
+      "dispatch_ns": 162369957897696,
+      "error": null
+    },
+    "server_record": {
+      "serial": 10,
+      "channel": "beam",
+      "key": "shelf-amulet",
+      "generation": 2,
+      "expected": 8388608,
+      "admitted_ns": 162369958375074,
+      "sent": 8388608,
+      "result": "complete",
+      "finished_ns": 162370297725400,
+      "elapsed_ms": 339.35
+    },
+    "file_verification": {
+      "archive_file": "shelf-amulet.capture",
+      "file_bytes_read": 8388608,
+      "file_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+      "expected_length": 8388608,
+      "receipt_length": 8388608,
+      "catalog_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+      "digest_match": true,
+      "note": "整片按归档文件全量重算摘要"
+    },
+    "crossed_publish_events": [],
+    "classification": "fast_budget_complete"
+  },
+  "K2_steady_paced": {
+    "spec": {
+      "id": "K2-steady-paced",
+      "phase": "contrast-axis",
+      "role": "接收方式轴：同 gen2 steady，仅把客户端读块停顿改为 20ms",
+      "key": "shelf-amulet",
+      "channel": "beam",
+      "window": null,
+      "pace_s": 0.02,
+      "abandon": false,
+      "delay_s": 0.0,
+      "reader_method": "Probe.fetch 每 64KiB sleep 20ms"
+    },
+    "receipt": {
+      "status": 200,
+      "generation": 2,
+      "serial": 11,
+      "length": 8388608,
+      "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+      "elapsed_ms": 2683.398,
+      "start_ns": 162369958159406,
+      "end_ns": 162372641557012,
+      "content_range": "",
+      "dispatch_ns": 162369958148323,
+      "error": null
+    },
+    "server_record": {
+      "serial": 11,
+      "channel": "beam",
+      "key": "shelf-amulet",
+      "generation": 2,
+      "expected": 8388608,
+      "admitted_ns": 162369958691992,
+      "sent": 8388608,
+      "result": "complete",
+      "finished_ns": 162371922721435,
+      "elapsed_ms": 1964.029
+    },
+    "file_verification": {
+      "archive_file": "shelf-amulet.capture",
+      "file_bytes_read": 8388608,
+      "file_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+      "expected_length": 8388608,
+      "receipt_length": 8388608,
+      "catalog_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+      "digest_match": true,
+      "note": "整片按归档文件全量重算摘要"
+    },
+    "crossed_publish_events": [],
+    "classification": "slow_receiver_read_pacing"
+  },
+  "apply_conserve": {
+    "tag": "C1-contrast-apply-conserve",
+    "profile_name": "conserve",
+    "request_expected": 2,
+    "http_status": 200,
+    "response": {
+      "generation": 3,
+      "profile": {
+        "schema": 1,
+        "name": "介质保护",
+        "chunk_bytes": 32768,
+        "pause_ms": 8,
+        "slots": 4,
+        "beam": 2,
+        "desk": 2
+      }
+    },
+    "client_call_mid_ns": 162372656125798,
+    "change_event": {
+      "from": 2,
+      "to": 3,
+      "at_ns": 162372656612509,
+      "action": "apply"
+    },
+    "live_current_after": {
+      "generation": 3,
+      "profile": {
+        "schema": 1,
+        "name": "介质保护",
+        "chunk_bytes": 32768,
+        "pause_ms": 8,
+        "slots": 4,
+        "beam": 2,
+        "desk": 2
+      }
+    }
+  },
+  "K3_conserve_fast": {
+    "spec": {
+      "id": "K3-conserve-fast",
+      "phase": "contrast-axis",
+      "role": "服务策略轴：gen3 conserve + 同一快接收（只改服务策略）",
+      "key": "shelf-amulet",
+      "channel": "beam",
+      "window": null,
+      "pace_s": 0.0,
+      "abandon": false,
+      "delay_s": 0.0,
+      "reader_method": "Probe.fetch 默认连续快读（与 K1 完全相同的接收端）"
+    },
+    "receipt": {
+      "status": 200,
+      "generation": 3,
+      "serial": 12,
+      "length": 8388608,
+      "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+      "elapsed_ms": 2293.044,
+      "start_ns": 162372658874438,
+      "end_ns": 162374951918402,
+      "content_range": "",
+      "dispatch_ns": 162372658853313,
+      "error": null
+    },
+    "server_record": {
+      "serial": 12,
+      "channel": "beam",
+      "key": "shelf-amulet",
+      "generation": 3,
+      "expected": 8388608,
+      "admitted_ns": 162372659257940,
+      "sent": 8388608,
+      "result": "complete",
+      "finished_ns": 162374951689650,
+      "elapsed_ms": 2292.432
+    },
+    "file_verification": {
+      "archive_file": "shelf-amulet.capture",
+      "file_bytes_read": 8388608,
+      "file_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+      "expected_length": 8388608,
+      "receipt_length": 8388608,
+      "catalog_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+      "digest_match": true,
+      "note": "整片按归档文件全量重算摘要"
+    },
+    "crossed_publish_events": [],
+    "classification": "slow_server_pinned_old_generation"
+  },
+  "remediation_cli": {
+    "tag": "R-remediation-operator-apply-steady",
+    "command": "python3 -m relay.operator apply http://127.0.0.1:35823 steady",
+    "returncode": 0,
+    "stdout": "{\n  \"generation\": 4\n}",
+    "parsed": {
+      "generation": 4
+    },
+    "stderr_tail": ""
+  },
+  "remediation_live_current": {
+    "generation": 4,
+    "profile": {
+      "schema": 1,
+      "name": "常态交付",
+      "chunk_bytes": 65536,
+      "pause_ms": 1,
+      "slots": 8,
+      "beam": 6,
+      "desk": 4
+    }
+  },
+  "remediation_event": {
+    "from": 3,
+    "to": 4,
+    "at_ns": 162374999067405,
+    "action": "apply"
+  },
+  "axis_ratios": {
+    "policy_axis_conserve_fast_over_steady_fast": 6.74,
+    "receiver_axis_steady_paced_over_steady_fast": 7.89
+  },
+  "policy_by_generation": {
+    "1": "conserve",
+    "2": "steady",
+    "3": "conserve",
+    "4": "steady"
+  }
+}

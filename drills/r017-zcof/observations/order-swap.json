@@ -1,0 +1,745 @@
+{
+  "final_generation": 4,
+  "round_a": {
+    "order": "a-paced-first",
+    "specs": [
+      {
+        "id": "SWAPA-P1",
+        "role": "调换轮：慢读完整 1（最先发起）",
+        "key": "shelf-amulet",
+        "channel": "beam",
+        "window": null,
+        "pace_s": 0.02,
+        "delay_s": 0.0,
+        "reader_method": "Probe.fetch pace=20ms"
+      },
+      {
+        "id": "SWAPA-F1",
+        "role": "调换轮：快读完整 1",
+        "key": "shelf-amulet",
+        "channel": "beam",
+        "window": null,
+        "pace_s": 0.0,
+        "delay_s": 0.1,
+        "reader_method": "Probe.fetch 快读"
+      },
+      {
+        "id": "SWAPA-D1",
+        "role": "调换轮：少量字节断开",
+        "key": "shelf-amulet",
+        "channel": "beam",
+        "window": null,
+        "abandon": true,
+        "delay_s": 0.2,
+        "reader_method": "abandon 4096 + RST"
+      },
+      {
+        "id": "SWAPA-W1",
+        "role": "调换轮：desk 窗口（0..100000）",
+        "key": "shelf-beacon",
+        "channel": "desk",
+        "window": [
+          0,
+          100000
+        ],
+        "delay_s": 0.35,
+        "reader_method": "Probe.fetch 窗口快读"
+      },
+      {
+        "id": "SWAPA-F2",
+        "role": "调换轮：快读完整 2",
+        "key": "shelf-amulet",
+        "channel": "beam",
+        "window": null,
+        "pace_s": 0.0,
+        "delay_s": 0.5,
+        "reader_method": "Probe.fetch 快读"
+      },
+      {
+        "id": "SWAPA-P2",
+        "role": "调换轮：慢读完整 2（最后发起）",
+        "key": "shelf-amulet",
+        "channel": "beam",
+        "window": null,
+        "pace_s": 0.02,
+        "delay_s": 0.65,
+        "reader_method": "Probe.fetch pace=20ms"
+      }
+    ],
+    "legs": {
+      "SWAPA-P1": {
+        "spec": {
+          "id": "SWAPA-P1",
+          "role": "调换轮：慢读完整 1（最先发起）",
+          "key": "shelf-amulet",
+          "channel": "beam",
+          "window": null,
+          "pace_s": 0.02,
+          "delay_s": 0.0,
+          "reader_method": "Probe.fetch pace=20ms"
+        },
+        "receipt": {
+          "status": 200,
+          "generation": 4,
+          "serial": 13,
+          "length": 8388608,
+          "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "elapsed_ms": 2708.057,
+          "start_ns": 162375160513316,
+          "end_ns": 162377868570429,
+          "content_range": "",
+          "dispatch_ns": 162375160492982,
+          "error": null
+        },
+        "server_record": {
+          "serial": 13,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 4,
+          "expected": 8388608,
+          "admitted_ns": 162375160816234,
+          "sent": 8388608,
+          "result": "complete",
+          "finished_ns": 162377200900670,
+          "elapsed_ms": 2040.084
+        },
+        "file_verification": {
+          "archive_file": "shelf-amulet.capture",
+          "file_bytes_read": 8388608,
+          "file_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "expected_length": 8388608,
+          "receipt_length": 8388608,
+          "catalog_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "digest_match": true,
+          "note": "整片按归档文件全量重算摘要"
+        },
+        "crossed_publish_events": [],
+        "classification": "slow_receiver_read_pacing"
+      },
+      "SWAPA-F1": {
+        "spec": {
+          "id": "SWAPA-F1",
+          "role": "调换轮：快读完整 1",
+          "key": "shelf-amulet",
+          "channel": "beam",
+          "window": null,
+          "pace_s": 0.0,
+          "delay_s": 0.1,
+          "reader_method": "Probe.fetch 快读"
+        },
+        "receipt": {
+          "status": 200,
+          "generation": 4,
+          "serial": 14,
+          "length": 8388608,
+          "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "elapsed_ms": 317.051,
+          "start_ns": 162375261040565,
+          "end_ns": 162375578091396,
+          "content_range": "",
+          "dispatch_ns": 162375260987273,
+          "error": null
+        },
+        "server_record": {
+          "serial": 14,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 4,
+          "expected": 8388608,
+          "admitted_ns": 162375261617485,
+          "sent": 8388608,
+          "result": "complete",
+          "finished_ns": 162375577847311,
+          "elapsed_ms": 316.23
+        },
+        "file_verification": {
+          "archive_file": "shelf-amulet.capture",
+          "file_bytes_read": 8388608,
+          "file_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "expected_length": 8388608,
+          "receipt_length": 8388608,
+          "catalog_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "digest_match": true,
+          "note": "整片按归档文件全量重算摘要"
+        },
+        "crossed_publish_events": [],
+        "classification": "fast_budget_complete"
+      },
+      "SWAPA-D1": {
+        "spec": {
+          "id": "SWAPA-D1",
+          "role": "调换轮：少量字节断开",
+          "key": "shelf-amulet",
+          "channel": "beam",
+          "window": null,
+          "abandon": true,
+          "delay_s": 0.2,
+          "reader_method": "abandon 4096 + RST"
+        },
+        "receipt": {
+          "status": 200,
+          "generation": 4,
+          "serial": 15,
+          "length": 4096,
+          "sha256": "d4dea473b157a956623af1aba0065b008fb143a4caa458c72a38d647e2a6f453",
+          "elapsed_ms": 0.786,
+          "start_ns": 162375361080770,
+          "end_ns": 162375361866691,
+          "content_range": "",
+          "dispatch_ns": 162375361038186,
+          "error": null
+        },
+        "server_record": {
+          "serial": 15,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 4,
+          "expected": 8388608,
+          "admitted_ns": 162375361677606,
+          "sent": 65536,
+          "result": "client_gone",
+          "finished_ns": 162375363178406,
+          "elapsed_ms": 1.501
+        },
+        "file_verification": {
+          "archive_file": "shelf-amulet.capture",
+          "file_bytes_read": 4096,
+          "file_sha256": "d4dea473b157a956623af1aba0065b008fb143a4caa458c72a38d647e2a6f453",
+          "expected_length": 4096,
+          "receipt_length": 4096,
+          "catalog_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "digest_match": true,
+          "note": "abandon 腿只核对客户端实际收下前缀的摘要"
+        },
+        "crossed_publish_events": [],
+        "classification": "receiver_disconnect_after_few_bytes"
+      },
+      "SWAPA-W1": {
+        "spec": {
+          "id": "SWAPA-W1",
+          "role": "调换轮：desk 窗口（0..100000）",
+          "key": "shelf-beacon",
+          "channel": "desk",
+          "window": [
+            0,
+            100000
+          ],
+          "delay_s": 0.35,
+          "reader_method": "Probe.fetch 窗口快读"
+        },
+        "receipt": {
+          "status": 206,
+          "generation": 4,
+          "serial": 16,
+          "length": 100000,
+          "sha256": "7ad28ac880fb9160402e45fb7bf752622e04b09c429f5c0b98243d82ed7f7b6d",
+          "elapsed_ms": 5.58,
+          "start_ns": 162375511168286,
+          "end_ns": 162375516748149,
+          "content_range": "bytes 0-99999/8388608",
+          "dispatch_ns": 162375511118702,
+          "error": null
+        },
+        "server_record": {
+          "serial": 16,
+          "channel": "desk",
+          "key": "shelf-beacon",
+          "generation": 4,
+          "expected": 100000,
+          "admitted_ns": 162375511859081,
+          "sent": 100000,
+          "result": "complete",
+          "finished_ns": 162375516585815,
+          "elapsed_ms": 4.727
+        },
+        "file_verification": {
+          "archive_file": "shelf-beacon.capture",
+          "file_bytes_read": 100000,
+          "file_sha256": "7ad28ac880fb9160402e45fb7bf752622e04b09c429f5c0b98243d82ed7f7b6d",
+          "expected_length": 100000,
+          "receipt_length": 100000,
+          "catalog_sha256": null,
+          "digest_match": true,
+          "note": "窗口按文件切片独立计算摘要"
+        },
+        "crossed_publish_events": [],
+        "classification": "desk_or_window_complete_verified"
+      },
+      "SWAPA-F2": {
+        "spec": {
+          "id": "SWAPA-F2",
+          "role": "调换轮：快读完整 2",
+          "key": "shelf-amulet",
+          "channel": "beam",
+          "window": null,
+          "pace_s": 0.0,
+          "delay_s": 0.5,
+          "reader_method": "Probe.fetch 快读"
+        },
+        "receipt": {
+          "status": 200,
+          "generation": 4,
+          "serial": 17,
+          "length": 8388608,
+          "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "elapsed_ms": 306.692,
+          "start_ns": 162375661112759,
+          "end_ns": 162375967804576,
+          "content_range": "",
+          "dispatch_ns": 162375661061176,
+          "error": null
+        },
+        "server_record": {
+          "serial": 17,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 4,
+          "expected": 8388608,
+          "admitted_ns": 162375661874805,
+          "sent": 8388608,
+          "result": "complete",
+          "finished_ns": 162375967628909,
+          "elapsed_ms": 305.754
+        },
+        "file_verification": {
+          "archive_file": "shelf-amulet.capture",
+          "file_bytes_read": 8388608,
+          "file_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "expected_length": 8388608,
+          "receipt_length": 8388608,
+          "catalog_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "digest_match": true,
+          "note": "整片按归档文件全量重算摘要"
+        },
+        "crossed_publish_events": [],
+        "classification": "fast_budget_complete"
+      },
+      "SWAPA-P2": {
+        "spec": {
+          "id": "SWAPA-P2",
+          "role": "调换轮：慢读完整 2（最后发起）",
+          "key": "shelf-amulet",
+          "channel": "beam",
+          "window": null,
+          "pace_s": 0.02,
+          "delay_s": 0.65,
+          "reader_method": "Probe.fetch pace=20ms"
+        },
+        "receipt": {
+          "status": 200,
+          "generation": 4,
+          "serial": 18,
+          "length": 8388608,
+          "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "elapsed_ms": 2775.991,
+          "start_ns": 162375812055197,
+          "end_ns": 162378588046092,
+          "content_range": "",
+          "dispatch_ns": 162375812017821,
+          "error": null
+        },
+        "server_record": {
+          "serial": 18,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 4,
+          "expected": 8388608,
+          "admitted_ns": 162375812605241,
+          "sent": 8388608,
+          "result": "complete",
+          "finished_ns": 162377923865060,
+          "elapsed_ms": 2111.26
+        },
+        "file_verification": {
+          "archive_file": "shelf-amulet.capture",
+          "file_bytes_read": 8388608,
+          "file_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "expected_length": 8388608,
+          "receipt_length": 8388608,
+          "catalog_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "digest_match": true,
+          "note": "整片按归档文件全量重算摘要"
+        },
+        "crossed_publish_events": [],
+        "classification": "slow_receiver_read_pacing"
+      }
+    },
+    "label_counts": {
+      "slow_receiver_read_pacing": 2,
+      "fast_budget_complete": 2,
+      "receiver_disconnect_after_few_bytes": 1,
+      "desk_or_window_complete_verified": 1
+    }
+  },
+  "round_b": {
+    "order": "b-order-swapped",
+    "specs": [
+      {
+        "id": "SWAPB-F1",
+        "role": "调换轮（换序）：快读完整 1（最先发起）",
+        "key": "shelf-amulet",
+        "channel": "beam",
+        "window": null,
+        "pace_s": 0.0,
+        "delay_s": 0.0,
+        "reader_method": "Probe.fetch 快读"
+      },
+      {
+        "id": "SWAPB-P1",
+        "role": "调换轮（换序）：慢读完整 1",
+        "key": "shelf-amulet",
+        "channel": "beam",
+        "window": null,
+        "pace_s": 0.02,
+        "delay_s": 0.1,
+        "reader_method": "Probe.fetch pace=20ms"
+      },
+      {
+        "id": "SWAPB-W1",
+        "role": "调换轮（换序）：desk 窗口（0..100000）",
+        "key": "shelf-beacon",
+        "channel": "desk",
+        "window": [
+          0,
+          100000
+        ],
+        "delay_s": 0.2,
+        "reader_method": "Probe.fetch 窗口快读"
+      },
+      {
+        "id": "SWAPB-D1",
+        "role": "调换轮（换序）：少量字节断开",
+        "key": "shelf-amulet",
+        "channel": "beam",
+        "window": null,
+        "abandon": true,
+        "delay_s": 0.3,
+        "reader_method": "abandon 4096 + RST"
+      },
+      {
+        "id": "SWAPB-P2",
+        "role": "调换轮（换序）：慢读完整 2",
+        "key": "shelf-amulet",
+        "channel": "beam",
+        "window": null,
+        "pace_s": 0.02,
+        "delay_s": 0.45,
+        "reader_method": "Probe.fetch pace=20ms"
+      },
+      {
+        "id": "SWAPB-F2",
+        "role": "调换轮（换序）：快读完整 2（最后发起）",
+        "key": "shelf-amulet",
+        "channel": "beam",
+        "window": null,
+        "pace_s": 0.0,
+        "delay_s": 0.6,
+        "reader_method": "Probe.fetch 快读"
+      }
+    ],
+    "legs": {
+      "SWAPB-F1": {
+        "spec": {
+          "id": "SWAPB-F1",
+          "role": "调换轮（换序）：快读完整 1（最先发起）",
+          "key": "shelf-amulet",
+          "channel": "beam",
+          "window": null,
+          "pace_s": 0.0,
+          "delay_s": 0.0,
+          "reader_method": "Probe.fetch 快读"
+        },
+        "receipt": {
+          "status": 200,
+          "generation": 4,
+          "serial": 19,
+          "length": 8388608,
+          "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "elapsed_ms": 361.098,
+          "start_ns": 162378641143086,
+          "end_ns": 162379002241071,
+          "content_range": "",
+          "dispatch_ns": 162378641082711,
+          "error": null
+        },
+        "server_record": {
+          "serial": 19,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 4,
+          "expected": 8388608,
+          "admitted_ns": 162378641828381,
+          "sent": 8388608,
+          "result": "complete",
+          "finished_ns": 162379001585567,
+          "elapsed_ms": 359.757
+        },
+        "file_verification": {
+          "archive_file": "shelf-amulet.capture",
+          "file_bytes_read": 8388608,
+          "file_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "expected_length": 8388608,
+          "receipt_length": 8388608,
+          "catalog_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "digest_match": true,
+          "note": "整片按归档文件全量重算摘要"
+        },
+        "crossed_publish_events": [],
+        "classification": "fast_budget_complete"
+      },
+      "SWAPB-P1": {
+        "spec": {
+          "id": "SWAPB-P1",
+          "role": "调换轮（换序）：慢读完整 1",
+          "key": "shelf-amulet",
+          "channel": "beam",
+          "window": null,
+          "pace_s": 0.02,
+          "delay_s": 0.1,
+          "reader_method": "Probe.fetch pace=20ms"
+        },
+        "receipt": {
+          "status": 200,
+          "generation": 4,
+          "serial": 20,
+          "length": 8388608,
+          "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "elapsed_ms": 2701.814,
+          "start_ns": 162378743565471,
+          "end_ns": 162381445379092,
+          "content_range": "",
+          "dispatch_ns": 162378743516679,
+          "error": null
+        },
+        "server_record": {
+          "serial": 20,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 4,
+          "expected": 8388608,
+          "admitted_ns": 162378744262808,
+          "sent": 8388608,
+          "result": "complete",
+          "finished_ns": 162380845362488,
+          "elapsed_ms": 2101.1
+        },
+        "file_verification": {
+          "archive_file": "shelf-amulet.capture",
+          "file_bytes_read": 8388608,
+          "file_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "expected_length": 8388608,
+          "receipt_length": 8388608,
+          "catalog_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "digest_match": true,
+          "note": "整片按归档文件全量重算摘要"
+        },
+        "crossed_publish_events": [],
+        "classification": "slow_receiver_read_pacing"
+      },
+      "SWAPB-W1": {
+        "spec": {
+          "id": "SWAPB-W1",
+          "role": "调换轮（换序）：desk 窗口（0..100000）",
+          "key": "shelf-beacon",
+          "channel": "desk",
+          "window": [
+            0,
+            100000
+          ],
+          "delay_s": 0.2,
+          "reader_method": "Probe.fetch 窗口快读"
+        },
+        "receipt": {
+          "status": 206,
+          "generation": 4,
+          "serial": 21,
+          "length": 100000,
+          "sha256": "7ad28ac880fb9160402e45fb7bf752622e04b09c429f5c0b98243d82ed7f7b6d",
+          "elapsed_ms": 5.33,
+          "start_ns": 162378846578650,
+          "end_ns": 162378851908470,
+          "content_range": "bytes 0-99999/8388608",
+          "dispatch_ns": 162378846526066,
+          "error": null
+        },
+        "server_record": {
+          "serial": 21,
+          "channel": "desk",
+          "key": "shelf-beacon",
+          "generation": 4,
+          "expected": 100000,
+          "admitted_ns": 162378847286487,
+          "sent": 100000,
+          "result": "complete",
+          "finished_ns": 162378851754886,
+          "elapsed_ms": 4.468
+        },
+        "file_verification": {
+          "archive_file": "shelf-beacon.capture",
+          "file_bytes_read": 100000,
+          "file_sha256": "7ad28ac880fb9160402e45fb7bf752622e04b09c429f5c0b98243d82ed7f7b6d",
+          "expected_length": 100000,
+          "receipt_length": 100000,
+          "catalog_sha256": null,
+          "digest_match": true,
+          "note": "窗口按文件切片独立计算摘要"
+        },
+        "crossed_publish_events": [],
+        "classification": "desk_or_window_complete_verified"
+      },
+      "SWAPB-D1": {
+        "spec": {
+          "id": "SWAPB-D1",
+          "role": "调换轮（换序）：少量字节断开",
+          "key": "shelf-amulet",
+          "channel": "beam",
+          "window": null,
+          "abandon": true,
+          "delay_s": 0.3,
+          "reader_method": "abandon 4096 + RST"
+        },
+        "receipt": {
+          "status": 200,
+          "generation": 4,
+          "serial": 22,
+          "length": 4096,
+          "sha256": "d4dea473b157a956623af1aba0065b008fb143a4caa458c72a38d647e2a6f453",
+          "elapsed_ms": 0.983,
+          "start_ns": 162378942903460,
+          "end_ns": 162378943886382,
+          "content_range": "",
+          "dispatch_ns": 162378942848459,
+          "error": null
+        },
+        "server_record": {
+          "serial": 22,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 4,
+          "expected": 8388608,
+          "admitted_ns": 162378943652922,
+          "sent": 65536,
+          "result": "client_gone",
+          "finished_ns": 162378947805903,
+          "elapsed_ms": 4.153
+        },
+        "file_verification": {
+          "archive_file": "shelf-amulet.capture",
+          "file_bytes_read": 4096,
+          "file_sha256": "d4dea473b157a956623af1aba0065b008fb143a4caa458c72a38d647e2a6f453",
+          "expected_length": 4096,
+          "receipt_length": 4096,
+          "catalog_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "digest_match": true,
+          "note": "abandon 腿只核对客户端实际收下前缀的摘要"
+        },
+        "crossed_publish_events": [],
+        "classification": "receiver_disconnect_after_few_bytes"
+      },
+      "SWAPB-P2": {
+        "spec": {
+          "id": "SWAPB-P2",
+          "role": "调换轮（换序）：慢读完整 2",
+          "key": "shelf-amulet",
+          "channel": "beam",
+          "window": null,
+          "pace_s": 0.02,
+          "delay_s": 0.45,
+          "reader_method": "Probe.fetch pace=20ms"
+        },
+        "receipt": {
+          "status": 200,
+          "generation": 4,
+          "serial": 23,
+          "length": 8388608,
+          "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "elapsed_ms": 2728.12,
+          "start_ns": 162379094262399,
+          "end_ns": 162381822381954,
+          "content_range": "",
+          "dispatch_ns": 162379094224357,
+          "error": null
+        },
+        "server_record": {
+          "serial": 23,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 4,
+          "expected": 8388608,
+          "admitted_ns": 162379094833736,
+          "sent": 8388608,
+          "result": "complete",
+          "finished_ns": 162381204845756,
+          "elapsed_ms": 2110.012
+        },
+        "file_verification": {
+          "archive_file": "shelf-amulet.capture",
+          "file_bytes_read": 8388608,
+          "file_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "expected_length": 8388608,
+          "receipt_length": 8388608,
+          "catalog_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "digest_match": true,
+          "note": "整片按归档文件全量重算摘要"
+        },
+        "crossed_publish_events": [],
+        "classification": "slow_receiver_read_pacing"
+      },
+      "SWAPB-F2": {
+        "spec": {
+          "id": "SWAPB-F2",
+          "role": "调换轮（换序）：快读完整 2（最后发起）",
+          "key": "shelf-amulet",
+          "channel": "beam",
+          "window": null,
+          "pace_s": 0.0,
+          "delay_s": 0.6,
+          "reader_method": "Probe.fetch 快读"
+        },
+        "receipt": {
+          "status": 200,
+          "generation": 4,
+          "serial": 24,
+          "length": 8388608,
+          "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "elapsed_ms": 328.749,
+          "start_ns": 162379242218487,
+          "end_ns": 162379570967048,
+          "content_range": "",
+          "dispatch_ns": 162379242160945,
+          "error": null
+        },
+        "server_record": {
+          "serial": 24,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "generation": 4,
+          "expected": 8388608,
+          "admitted_ns": 162379242950324,
+          "sent": 8388608,
+          "result": "complete",
+          "finished_ns": 162379570826089,
+          "elapsed_ms": 327.876
+        },
+        "file_verification": {
+          "archive_file": "shelf-amulet.capture",
+          "file_bytes_read": 8388608,
+          "file_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "expected_length": 8388608,
+          "receipt_length": 8388608,
+          "catalog_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+          "digest_match": true,
+          "note": "整片按归档文件全量重算摘要"
+        },
+        "crossed_publish_events": [],
+        "classification": "fast_budget_complete"
+      }
+    },
+    "label_counts": {
+      "fast_budget_complete": 2,
+      "slow_receiver_read_pacing": 2,
+      "desk_or_window_complete_verified": 1,
+      "receiver_disconnect_after_few_bytes": 1
+    }
+  }
+}

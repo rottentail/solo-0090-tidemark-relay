@@ -1,0 +1,9 @@
+{
+  "out_dir": "/workspace/drills/r017-zcof/runs/run-20261210-014543",
+  "published_utc": "2026-12-10T01:46:02Z",
+  "checks": {
+    "total": 69,
+    "passed": 69,
+    "failed": 0
+  }
+}

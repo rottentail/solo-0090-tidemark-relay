@@ -1,0 +1,41 @@
+{
+  "median_offset_ns": 14104,
+  "samples": [
+    {
+      "client_before_ns": 162364263113845,
+      "client_after_ns": 162364263942933,
+      "server_captured_ns": 162364263624723,
+      "offset_ns": 96334
+    },
+    {
+      "client_before_ns": 162364263945475,
+      "client_after_ns": 162364264545019,
+      "server_captured_ns": 162364264251226,
+      "offset_ns": 5979
+    },
+    {
+      "client_before_ns": 162364264546561,
+      "client_after_ns": 162364264976397,
+      "server_captured_ns": 162364264782812,
+      "offset_ns": 21333
+    },
+    {
+      "client_before_ns": 162364264977563,
+      "client_after_ns": 162364265398066,
+      "server_captured_ns": 162364265149939,
+      "offset_ns": -37875
+    },
+    {
+      "client_before_ns": 162364265399649,
+      "client_after_ns": 162364265777693,
+      "server_captured_ns": 162364265602775,
+      "offset_ns": 14104
+    },
+    {
+      "client_before_ns": 162364265779068,
+      "client_after_ns": 162364266344821,
+      "server_captured_ns": 162364265997277,
+      "offset_ns": -64667
+    }
+  ]
+}

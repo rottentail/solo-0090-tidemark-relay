@@ -1,0 +1,73 @@
+{
+  "tag": "traffic-conserve-pair",
+  "command": "python3 -m relay.operator relay.operator traffic http://127.0.0.1:35823 --count 2 --parallel 2",
+  "returncode": 0,
+  "wall_ms": 2329.586,
+  "stdout_json": {
+    "before": {
+      "pid": 3541,
+      "captured_ns": 162364319362356,
+      "cpu_ns": 40577792,
+      "start_ticks": 16236415,
+      "threads": 2,
+      "rss_bytes": 21323776,
+      "io": {
+        "rchar": 2641832,
+        "wchar": 30,
+        "syscr": 292,
+        "syscw": 1,
+        "read_bytes": 0,
+        "write_bytes": 30,
+        "cancelled_write_bytes": 0
+      },
+      "boot_id": "4e715f9c-4c03-47c5-b054-c1c5ecfe122d",
+      "status": "available"
+    },
+    "after": {
+      "pid": 3541,
+      "captured_ns": 162366596803569,
+      "cpu_ns": 78880587,
+      "start_ticks": 16236415,
+      "threads": 2,
+      "rss_bytes": 21454848,
+      "io": {
+        "rchar": 19419468,
+        "wchar": 30,
+        "syscr": 810,
+        "syscw": 1,
+        "read_bytes": 0,
+        "write_bytes": 30,
+        "cancelled_write_bytes": 0
+      },
+      "boot_id": "4e715f9c-4c03-47c5-b054-c1c5ecfe122d",
+      "status": "available"
+    },
+    "receipts": [
+      {
+        "status": 200,
+        "generation": 1,
+        "serial": 1,
+        "length": 8388608,
+        "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "elapsed_ms": 2240.444,
+        "start_ns": 162364320346986,
+        "end_ns": 162366560790709,
+        "content_range": ""
+      },
+      {
+        "status": 200,
+        "generation": 1,
+        "serial": 2,
+        "length": 8388608,
+        "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "elapsed_ms": 2275.543,
+        "start_ns": 162364320531696,
+        "end_ns": 162366596075148,
+        "content_range": ""
+      }
+    ]
+  },
+  "stdout_raw": "{\n  \"before\": {\n    \"pid\": 3541,\n    \"captured_ns\": 162364319362356,\n    \"cpu_ns\": 40577792,\n    \"start_ticks\": 16236415,\n    \"threads\": 2,\n    \"rss_bytes\": 21323776,\n    \"io\": {\n      \"rchar\": 2641832,\n      \"wchar\": 30,\n      \"syscr\": 292,\n      \"syscw\": 1,\n      \"read_bytes\": 0,\n      \"write_bytes\": 30,\n      \"cancelled_write_bytes\": 0\n    },\n    \"boot_id\": \"4e715f9c-4c03-47c5-b054-c1c5ecfe122d\",\n    \"status\": \"available\"\n  },\n  \"after\": {\n    \"pid\": 3541,\n    \"captured_ns\": 162366596803569,\n    \"cpu_ns\": 78880587,\n    \"start_ticks\": 16236415,\n    \"threads\": 2,\n    \"rss_bytes\": 21454848,\n    \"io\": {\n      \"rchar\": 19419468,\n      \"wchar\": 30,\n      \"syscr\": 810,\n      \"syscw\": 1,\n      \"read_bytes\": 0,\n      \"write_bytes\": 30,\n      \"cancelled_write_bytes\": 0\n    },\n    \"boot_id\": \"4e715f9c-4c03-47c5-b054-c1c5ecfe122d\",\n    \"status\": \"available\"\n  },\n  \"receipts\": [\n    {\n      \"status\": 200,\n      \"generation\": 1,\n      \"serial\": 1,\n      \"length\": 8388608,\n      \"sha256\": \"79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f\",\n      \"elapsed_ms\": 2240.444,\n      \"start_ns\": 162364320346986,\n      \"end_ns\": 162366560790709,\n      \"content_range\": \"\"\n    },\n    {\n      \"status\": 200,\n      \"generation\": 1,\n      \"serial\": 2,\n      \"length\": 8388608,\n      \"sha256\": \"79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f\",\n      \"elapsed_ms\": 2275.543,\n      \"start_ns\": 162364320531696,\n      \"end_ns\": 162366596075148,\n      \"content_range\": \"\"\n    }\n  ]\n}\n",
+  "stderr_tail": "",
+  "parse_error": null
+}

@@ -1,3 +1,5 @@
 __pycache__/
 .tidemark-archive/
 .DS_Store
+drills/r017-zcof/runs/
+drills/r017-zcof/runtime/
