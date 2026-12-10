@@ -52,5 +52,26 @@ input { display: block; margin-top: 5px; width: 100%; padding: 7px 8px; border: 
 .changes li { margin-bottom: 4px; }
 .segments { display: flex; gap: 4px; }
 .segments button[aria-pressed="true"] { background: #e4f2ed; color: #005a4b; border-color: #b0d2c7; }
+.preflight-controls { display: flex; align-items: end; justify-content: space-between; gap: 12px; padding: 13px 17px; background: #f7fafb; border-bottom: 1px solid var(--line); }
+.preflight-controls label { font-size: .77rem; color: var(--muted); }
+.preflight-controls input { width: 110px; margin-top: 5px; }
+.preflight-hint { color: var(--muted); font-size: .8rem; padding: 14px 17px; margin: 0; }
+#preflight-body { padding: 13px 17px 16px; }
+#preflight-body table { margin-bottom: 12px; }
+#preflight-body td, #preflight-body th { padding: 9px 10px; }
+.admit-yes { color: #0a6b4c; font-weight: 650; }
+.admit-no { color: #9a3b23; font-weight: 650; }
+.forecast-block { border-top: 1px solid var(--line); padding-top: 10px; }
+.forecast-block h3 { font-size: .88rem; margin-bottom: 6px; }
+.verdict { font-weight: 650; font-size: .85rem; margin: 4px 0; }
+.verdict-release_expected { color: #0a6b4c; }
+.verdict-no_release_expected { color: #8a5a12; }
+.verdict-unknown { color: #9a3b23; }
+.basis { font-size: .78rem; color: var(--muted); margin: 0 0 10px; }
+.basis small { display: block; margin-top: 3px; }
+.forecast-block ol { margin: 6px 0; padding-left: 20px; font-size: .82rem; }
+.forecast-block li small { display: block; color: var(--muted); margin-top: 2px; }
+.forecast-block details { margin-top: 8px; font-size: .8rem; }
+.forecast-block summary { cursor: pointer; color: var(--muted); margin-bottom: 6px; }
 @media (max-width: 900px) { .bench { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 570px) { main { padding-top: 23px; } .gauges { grid-template-columns: repeat(2, 1fr); } .gauges div:nth-child(3) { border-left: 0; } .gauges div:nth-child(n+3) { border-top: 1px solid var(--line); } .intro p { font-size: .78rem; } }

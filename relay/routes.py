@@ -1,13 +1,25 @@
+import json
 from dataclasses import asdict
+from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit
 
 from .errors import RelayError
+from .forecast import HORIZON_LIMIT_MS, MAX_CANDIDATES
 from .inspect_medium import inspect
 from .process import sample
 from .profile import decode
 from .transfer import transfer
 
 PREFIX = '/tide/v1'
+PROFILE_DIR = Path(__file__).resolve().parents[1] / 'profiles'
+
+
+def list_profiles():
+    rows = []
+    for path in sorted(PROFILE_DIR.glob('*.json')):
+        profile_obj = decode(json.loads(path.read_text(encoding='utf-8')))
+        rows.append({'file': path.name, **asdict(profile_obj)})
+    return rows
 
 
 def route_request(handler):
@@ -21,6 +33,8 @@ def route_request(handler):
             return handler.asset(path.removeprefix('/assets/'))
         if path == f'{PREFIX}/seals':
             return handler.json([asdict(seal) for seal in relay.catalog.seals.values()])
+        if path == f'{PREFIX}/profiles':
+            return handler.json(list_profiles())
         if path == f'{PREFIX}/live':
             return handler.json(relay.control.live())
         if path == f'{PREFIX}/deliveries':
@@ -52,4 +66,16 @@ def route_request(handler):
             raise RelayError(422, 'invalid_change', '变更请求结构有误')
         profile = decode(message['profile']) if applying else None
         return handler.json(relay.control.change(message['expected'], profile))
+    if handler.command == 'POST' and path == f'{PREFIX}/preflight':
+        message = handler.body()
+        if not isinstance(message, dict) or not set(message) <= {'candidates', 'horizon_ms', 'basis'}:
+            raise RelayError(422, 'invalid_preflight', '预演请求结构有误')
+        horizon = message.get('horizon_ms', 500)
+        if type(horizon) is not int or not 1 <= horizon <= HORIZON_LIMIT_MS:
+            raise RelayError(422, 'invalid_preflight', '预演时间窗超出允许范围')
+        raw_candidates = message.get('candidates', [])
+        if not isinstance(raw_candidates, list) or not 1 <= len(raw_candidates) <= MAX_CANDIDATES:
+            raise RelayError(422, 'invalid_preflight', '候选策略数量超出允许范围')
+        candidate_profiles = [decode(item) for item in raw_candidates]
+        return handler.json(relay.control.preflight(candidate_profiles, horizon, message.get('basis')))
     raise RelayError(404, 'unknown_route', '未知入口')

@@ -2,6 +2,7 @@ import {api} from './api.js';
 import {archivePanel} from './archive-panel.js';
 import {element, size} from './format.js';
 import {policyPanel} from './policy-panel.js';
+import {preflightPanel} from './preflight-panel.js';
 import {trafficPanel} from './traffic-panel.js';
 
 let archiveReady = false;
@@ -28,6 +29,7 @@ async function refresh() {
     element('threads').textContent = process.threads === undefined ? '进程指标未提供' : `${process.threads} 个线程`;
     policyPanel(live);
     trafficPanel(live, deliveries);
+    preflightPanel();
     if (!archiveReady) {
       await archivePanel();
       archiveReady = true;

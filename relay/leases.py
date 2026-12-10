@@ -1,8 +1,12 @@
-from dataclasses import dataclass
+from collections import deque
+from dataclasses import dataclass, field
 from time import monotonic_ns
 
 from .errors import RelayError
 from .profile import CHANNELS
+
+# 保留最近若干个完整分块节奏，既足够估计释放区间，又避免长流快照膨胀。
+RHYTHM_WINDOW = 32
 
 
 @dataclass
@@ -14,11 +18,27 @@ class Lease:
     expected: int
     admitted_ns: int
     sent: int = 0
+    last_progress_ns: int = field(init=False)
+    chunk_count: int = field(init=False, default=0)
+    chunk_cycles_ns: deque = field(init=False, default_factory=lambda: deque(maxlen=RHYTHM_WINDOW))
+
+    def __post_init__(self):
+        self.last_progress_ns = self.admitted_ns
+
+    def record_progress(self, now_ns, amount):
+        if self.chunk_count:
+            self.chunk_cycles_ns.append(now_ns - self.last_progress_ns)
+        self.last_progress_ns = now_ns
+        self.chunk_count += 1
+        self.sent += amount
 
     def snapshot(self):
         return {'serial': self.serial, 'channel': self.channel, 'key': self.key,
                 'generation': self.revision.generation, 'expected': self.expected,
-                'admitted_ns': self.admitted_ns, 'sent': self.sent}
+                'admitted_ns': self.admitted_ns, 'sent': self.sent,
+                'chunk_count': self.chunk_count,
+                'chunk_cycles_ns': list(self.chunk_cycles_ns),
+                'last_progress_ns': self.last_progress_ns}
 
 
 class Leases:

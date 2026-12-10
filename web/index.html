@@ -29,6 +29,14 @@
           <div class="scroll"><table><thead><tr><th scope="col">观测片段</th><th scope="col">潮次</th><th scope="col">长度</th><th scope="col">操作</th></tr></thead><tbody id="seals"></tbody></table></div>
           <div class="readout" id="seal-result" aria-live="polite">选择片段可核对介质摘要。</div>
         </section>
+        <section class="panel" aria-labelledby="preflight-title">
+          <div class="section-head"><h2 id="preflight-title">发布预演</h2><span id="preflight-meta">只读评估，不改策略代次</span></div>
+          <div class="preflight-controls">
+            <label>时间窗（ms）<input id="preflight-horizon" type="number" value="500" min="1" max="5000"></label>
+            <button type="button" id="preflight-run" class="primary">按当前在途预演仓内候选档</button>
+          </div>
+          <div class="scroll" id="preflight-body"><p class="preflight-hint">基于「在途」当前观测时点，逐档判断 beam / desk 现在能否接单，并预测时间窗内先释放额度的在途流。</p></div>
+        </section>
         <section class="panel" aria-labelledby="traffic-title">
           <div class="section-head"><h2 id="traffic-title">运行记录</h2><div class="segments" aria-label="记录范围"><button type="button" id="live-tab" aria-pressed="true">在途</button><button type="button" id="history-tab" aria-pressed="false">交付簿</button></div></div>
           <div class="scroll"><table><thead id="traffic-head"></thead><tbody id="traffic-rows"></tbody></table></div>

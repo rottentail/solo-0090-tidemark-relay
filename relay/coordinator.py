@@ -3,6 +3,7 @@ from threading import Lock
 from time import monotonic_ns
 
 from .errors import RelayError
+from .forecast import build_preflight
 from .leases import Leases
 from .delivery_log import DeliveryLog
 from .revisions import Revisions
@@ -25,7 +26,7 @@ class Coordinator:
 
     def progress(self, lease, amount):
         with self.lock:
-            lease.sent += amount
+            lease.record_progress(monotonic_ns(), amount)
 
     def finish(self, lease, outcome):
         with self.lock:
@@ -35,6 +36,10 @@ class Coordinator:
     def change(self, expected, profile=None):
         with self.lock:
             return self.revisions.change(expected, profile)
+
+    def preflight(self, candidates, horizon_ms, basis=None):
+        with self.lock:
+            return build_preflight(self.revisions.current, self.leases.active, candidates, horizon_ms, basis)
 
     def live(self):
         with self.lock:

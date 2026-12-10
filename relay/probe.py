@@ -21,6 +21,15 @@ class Receipt:
     content_range: str
 
 
+@dataclass(frozen=True)
+class PreflightReceipt:
+    status: int
+    elapsed_ms: float
+    start_ns: int
+    end_ns: int
+    body: object
+
+
 class Probe:
     def __init__(self, url):
         address = urlsplit(url)
@@ -81,3 +90,12 @@ class Probe:
                            response.getheader('Content-Range', ''))
         finally:
             connection.close()
+
+    def preflight(self, candidates, horizon_ms=500, basis=None):
+        payload = {'candidates': candidates, 'horizon_ms': horizon_ms}
+        if basis is not None:
+            payload['basis'] = basis
+        start = monotonic_ns()
+        status, body = self.request('/preflight', payload)
+        end = monotonic_ns()
+        return PreflightReceipt(status, round((end - start) / 1_000_000, 3), start, end, body)
