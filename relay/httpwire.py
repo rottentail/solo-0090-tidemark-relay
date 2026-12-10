@@ -27,7 +27,14 @@ class Handler(BaseHTTPRequestHandler):
         try:
             route_request(self)
         except RelayError as error:
-            self.json({'error': error.code, 'detail': str(error)}, error.status)
+            payload = {'error': error.code, 'detail': str(error)}
+            if error.extra:
+                payload.update(error.extra)
+            try:
+                self.json(payload, error.status)
+            except OSError:
+                # Client already gone (e.g. disconnected while queued): nothing to reply to.
+                self.close_connection = True
         except OSError:
             self.close_connection = True
 

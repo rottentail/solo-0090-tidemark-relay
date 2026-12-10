@@ -1,0 +1,2707 @@
+{
+  "task": "r013-run-wc73ruta",
+  "generated_at": "2026-12-10T01:45:12+00:00",
+  "label": "r013-self",
+  "mode": "self",
+  "server": {
+    "base_url": "http://127.0.0.1:34927",
+    "archive": "/workspace/evidence/runs/r013-self-20261210-014512/archive",
+    "profile_start": "profiles/conserve.json (介质保护)",
+    "run_dir": "/workspace/evidence/runs/r013-self-20261210-014512"
+  },
+  "catalog_seal": {
+    "key": "shelf-amulet",
+    "cruise": "南坡 04",
+    "label": "远场阵列 · 低频段",
+    "size": 8388608,
+    "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f"
+  },
+  "start_normalize_conserve": {
+    "status": 200,
+    "generation_before": 1,
+    "generation_after": 1,
+    "profile_name": "介质保护",
+    "apply_send_ns": 162333316063365,
+    "apply_confirmed_ns": 162333316447867,
+    "apply_rtt_ms": 0.385
+  },
+  "round1": {
+    "round": "round1_natural_release",
+    "title": "自然释放轮",
+    "started_profile": "介质保护档 / conserve (beam=2, slots=4)",
+    "process_before": {
+      "pid": 9817,
+      "boot_id": "4e715f9c-4c03-47c5-b054-c1c5ecfe122d",
+      "start_ticks": 16233321,
+      "status": "available",
+      "threads": 3,
+      "rss_bytes": 22511616,
+      "io_rchar": 2984757,
+      "captured_ns": 162333316631285
+    },
+    "process_after": {
+      "pid": 9817,
+      "boot_id": "4e715f9c-4c03-47c5-b054-c1c5ecfe122d",
+      "start_ticks": 16233321,
+      "status": "available",
+      "threads": 3,
+      "rss_bytes": 24334336,
+      "io_rchar": 20024562,
+      "captured_ns": 162335675871313
+    },
+    "process_identity_same": true,
+    "os_crosscheck_before": {
+      "checked": true,
+      "os_pid": 9817,
+      "os_start_ticks": 16233321,
+      "cmdline": "python3 -m relay.drill --label r013-self --out /workspace/evidence/r013-drill-report.json",
+      "start_ticks_matches": true
+    },
+    "trigger": {
+      "captured_ns": 162335427929687,
+      "threshold_ratio": 0.9,
+      "leases": [
+        {
+          "serial": 1,
+          "generation": 1,
+          "sent": 7569408,
+          "ratio": 0.9023
+        },
+        {
+          "serial": 2,
+          "generation": 1,
+          "sent": 7471104,
+          "ratio": 0.8906
+        }
+      ]
+    },
+    "window_submit_ns": 162335428165730,
+    "windows_done_ns": 162335658283468,
+    "window_set": [
+      {
+        "tag": "r1-w00",
+        "start": 0,
+        "end": 16384,
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r1-w01",
+        "start": 558148,
+        "end": 574532,
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r1-w02",
+        "start": 1116296,
+        "end": 1132680,
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r1-w03",
+        "start": 1674444,
+        "end": 1690828,
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r1-w04",
+        "start": 2232593,
+        "end": 2248977,
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r1-w05",
+        "start": 2790741,
+        "end": 2807125,
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r1-w06",
+        "start": 3348889,
+        "end": 3365273,
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r1-w07",
+        "start": 3907037,
+        "end": 3923421,
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r1-w08",
+        "start": 4465186,
+        "end": 4481570,
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r1-w09",
+        "start": 5023334,
+        "end": 5039718,
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r1-w10",
+        "start": 5581482,
+        "end": 5597866,
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r1-w11",
+        "start": 6139630,
+        "end": 6156014,
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r1-w12",
+        "start": 6697779,
+        "end": 6714163,
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r1-w13",
+        "start": 7255927,
+        "end": 7272311,
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r1-w14",
+        "start": 7814075,
+        "end": 7830459,
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r1-w15",
+        "start": 8372224,
+        "end": 8388608,
+        "is_sealed_tail": true
+      }
+    ],
+    "full_slices": [
+      {
+        "tag": "r1-full-1",
+        "kind": "full",
+        "start": null,
+        "end": null,
+        "t_call_ns": 162333316921745,
+        "t_connect_ns": 162333317026829,
+        "t_send_ns": 162333317026995,
+        "t_headers_ns": 162333317654041,
+        "t_last_ns": 162335651980768,
+        "status": 200,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 1,
+        "serial": 1,
+        "content_range": "",
+        "length": 8388608,
+        "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "client_error": null,
+        "admit_ms": 0.627,
+        "total_ms": 2334.954,
+        "catalog_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "archive_file_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "summary_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r1-full-2",
+        "kind": "full",
+        "start": null,
+        "end": null,
+        "t_call_ns": 162333352064559,
+        "t_connect_ns": 162333352249477,
+        "t_send_ns": 162333352249810,
+        "t_headers_ns": 162333353119440,
+        "t_last_ns": 162335674214262,
+        "status": 200,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 1,
+        "serial": 2,
+        "content_range": "",
+        "length": 8388608,
+        "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "client_error": null,
+        "admit_ms": 0.87,
+        "total_ms": 2321.964,
+        "catalog_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "archive_file_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "summary_match": true,
+        "classification": "complete"
+      }
+    ],
+    "server_full_crosscheck": [
+      {
+        "tag": "r1-full-1",
+        "serial": 1,
+        "server_result": "complete",
+        "server_generation": 1,
+        "server_sent": 8388608,
+        "server_expected": 8388608,
+        "client_summary_match": true
+      },
+      {
+        "tag": "r1-full-2",
+        "serial": 2,
+        "server_result": "complete",
+        "server_generation": 1,
+        "server_sent": 8388608,
+        "server_expected": 8388608,
+        "client_summary_match": true
+      }
+    ],
+    "windows": [
+      {
+        "tag": "r1-w00",
+        "kind": "window",
+        "start": 0,
+        "end": 16384,
+        "t_call_ns": 162335428293106,
+        "t_connect_ns": 162335428345648,
+        "t_send_ns": 162335428345940,
+        "t_headers_ns": 162335658108509,
+        "t_last_ns": 162335658252302,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 1,
+        "serial": 14,
+        "content_range": "bytes 0-16383/8388608",
+        "length": 16384,
+        "sha256": "4c0fa951853201ab4475a5d6d90fbcd43c0f94080378c8b09dd3ec4f1885a1cf",
+        "client_error": null,
+        "admit_ms": 229.763,
+        "total_ms": 229.906,
+        "expected_range_sha256": "4c0fa951853201ab4475a5d6d90fbcd43c0f94080378c8b09dd3ec4f1885a1cf",
+        "expected_content_range": "bytes 0-16383/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r1-w01",
+        "kind": "window",
+        "start": 558148,
+        "end": 574532,
+        "t_call_ns": 162335428564941,
+        "t_connect_ns": 162335428795192,
+        "t_send_ns": 162335428795484,
+        "t_headers_ns": 162335654976159,
+        "t_last_ns": 162335655021909,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 1,
+        "serial": 7,
+        "content_range": "bytes 558148-574531/8388608",
+        "length": 16384,
+        "sha256": "3d3157d791229e282f5abc3881e3372201ddccba595f68a05d6a25c4714fcd8c",
+        "client_error": null,
+        "admit_ms": 226.181,
+        "total_ms": 226.226,
+        "expected_range_sha256": "3d3157d791229e282f5abc3881e3372201ddccba595f68a05d6a25c4714fcd8c",
+        "expected_content_range": "bytes 558148-574531/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r1-w02",
+        "kind": "window",
+        "start": 1116296,
+        "end": 1132680,
+        "t_call_ns": 162335430317825,
+        "t_connect_ns": 162335430389617,
+        "t_send_ns": 162335430389742,
+        "t_headers_ns": 162335655331203,
+        "t_last_ns": 162335655384745,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 1,
+        "serial": 9,
+        "content_range": "bytes 1116296-1132679/8388608",
+        "length": 16384,
+        "sha256": "e1554434cbe1cf0fd0225c9d6edbcff3ada5a38221416edcedc14ffde41cb701",
+        "client_error": null,
+        "admit_ms": 224.941,
+        "total_ms": 224.995,
+        "expected_range_sha256": "e1554434cbe1cf0fd0225c9d6edbcff3ada5a38221416edcedc14ffde41cb701",
+        "expected_content_range": "bytes 1116296-1132679/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r1-w03",
+        "kind": "window",
+        "start": 1674444,
+        "end": 1690828,
+        "t_call_ns": 162335430618702,
+        "t_connect_ns": 162335430680744,
+        "t_send_ns": 162335430680910,
+        "t_headers_ns": 162335656133332,
+        "t_last_ns": 162335656155790,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 1,
+        "serial": 11,
+        "content_range": "bytes 1674444-1690827/8388608",
+        "length": 16384,
+        "sha256": "80d8d7f0a4869814e102fc72a1e3435337bd0f5fc037568f7eca828b54c8efe9",
+        "client_error": null,
+        "admit_ms": 225.452,
+        "total_ms": 225.475,
+        "expected_range_sha256": "80d8d7f0a4869814e102fc72a1e3435337bd0f5fc037568f7eca828b54c8efe9",
+        "expected_content_range": "bytes 1674444-1690827/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r1-w04",
+        "kind": "window",
+        "start": 2232593,
+        "end": 2248977,
+        "t_call_ns": 162335430967870,
+        "t_connect_ns": 162335431394539,
+        "t_send_ns": 162335431394748,
+        "t_headers_ns": 162335652565729,
+        "t_last_ns": 162335653172441,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 1,
+        "serial": 4,
+        "content_range": "bytes 2232593-2248976/8388608",
+        "length": 16384,
+        "sha256": "ca6b5d7110c5bc460ee3bf00a7b8c23fe018f684e8220ac11a62e1bdda6e5d6e",
+        "client_error": null,
+        "admit_ms": 221.171,
+        "total_ms": 221.778,
+        "expected_range_sha256": "ca6b5d7110c5bc460ee3bf00a7b8c23fe018f684e8220ac11a62e1bdda6e5d6e",
+        "expected_content_range": "bytes 2232593-2248976/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r1-w05",
+        "kind": "window",
+        "start": 2790741,
+        "end": 2807125,
+        "t_call_ns": 162335431467581,
+        "t_connect_ns": 162335431505207,
+        "t_send_ns": 162335431505332,
+        "t_headers_ns": 162335658158218,
+        "t_last_ns": 162335658211926,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 1,
+        "serial": 13,
+        "content_range": "bytes 2790741-2807124/8388608",
+        "length": 16384,
+        "sha256": "1866c8c7e5b578808fee94d8172e979b997289b8ebe1f5544d222a7eb724aef9",
+        "client_error": null,
+        "admit_ms": 226.653,
+        "total_ms": 226.707,
+        "expected_range_sha256": "1866c8c7e5b578808fee94d8172e979b997289b8ebe1f5544d222a7eb724aef9",
+        "expected_content_range": "bytes 2790741-2807124/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r1-w06",
+        "kind": "window",
+        "start": 3348889,
+        "end": 3365273,
+        "t_call_ns": 162335431850375,
+        "t_connect_ns": 162335432020834,
+        "t_send_ns": 162335432021126,
+        "t_headers_ns": 162335656045415,
+        "t_last_ns": 162335656714627,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 1,
+        "serial": 12,
+        "content_range": "bytes 3348889-3365272/8388608",
+        "length": 16384,
+        "sha256": "72c0fba12c5ae0d5e338b44f9bf5833d2fec3b991850784a1929ec057a18af10",
+        "client_error": null,
+        "admit_ms": 224.024,
+        "total_ms": 224.694,
+        "expected_range_sha256": "72c0fba12c5ae0d5e338b44f9bf5833d2fec3b991850784a1929ec057a18af10",
+        "expected_content_range": "bytes 3348889-3365272/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r1-w07",
+        "kind": "window",
+        "start": 3907037,
+        "end": 3923421,
+        "t_call_ns": 162335432163835,
+        "t_connect_ns": 162335432186377,
+        "t_send_ns": 162335432186502,
+        "t_headers_ns": 162335656778085,
+        "t_last_ns": 162335656804294,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 1,
+        "serial": 16,
+        "content_range": "bytes 3907037-3923420/8388608",
+        "length": 16384,
+        "sha256": "7d32a00e9088eca4fd0bf3c034f481f48b062faac97ed1803aedf7cae11c0fe5",
+        "client_error": null,
+        "admit_ms": 224.592,
+        "total_ms": 224.618,
+        "expected_range_sha256": "7d32a00e9088eca4fd0bf3c034f481f48b062faac97ed1803aedf7cae11c0fe5",
+        "expected_content_range": "bytes 3907037-3923420/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r1-w08",
+        "kind": "window",
+        "start": 4465186,
+        "end": 4481570,
+        "t_call_ns": 162335432433587,
+        "t_connect_ns": 162335432733296,
+        "t_send_ns": 162335432733463,
+        "t_headers_ns": 162335653887486,
+        "t_last_ns": 162335655157285,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 1,
+        "serial": 6,
+        "content_range": "bytes 4465186-4481569/8388608",
+        "length": 16384,
+        "sha256": "b26e317e412d16eb89de0e4cd908102b426899e16c9a8e64736e5aaac91f7df2",
+        "client_error": null,
+        "admit_ms": 221.154,
+        "total_ms": 222.424,
+        "expected_range_sha256": "b26e317e412d16eb89de0e4cd908102b426899e16c9a8e64736e5aaac91f7df2",
+        "expected_content_range": "bytes 4465186-4481569/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r1-w09",
+        "kind": "window",
+        "start": 5023334,
+        "end": 5039718,
+        "t_call_ns": 162335432816339,
+        "t_connect_ns": 162335432978714,
+        "t_send_ns": 162335432978839,
+        "t_headers_ns": 162335655752788,
+        "t_last_ns": 162335656091332,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 1,
+        "serial": 10,
+        "content_range": "bytes 5023334-5039717/8388608",
+        "length": 16384,
+        "sha256": "48cf3f24b5faeee97022544d01a05ab89d7063a164e6f1eb77cce745a0d529b4",
+        "client_error": null,
+        "admit_ms": 222.774,
+        "total_ms": 223.112,
+        "expected_range_sha256": "48cf3f24b5faeee97022544d01a05ab89d7063a164e6f1eb77cce745a0d529b4",
+        "expected_content_range": "bytes 5023334-5039717/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r1-w10",
+        "kind": "window",
+        "start": 5581482,
+        "end": 5597866,
+        "t_call_ns": 162335433424967,
+        "t_connect_ns": 162335433690885,
+        "t_send_ns": 162335433691135,
+        "t_headers_ns": 162335653800111,
+        "t_last_ns": 162335654863033,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 1,
+        "serial": 5,
+        "content_range": "bytes 5581482-5597865/8388608",
+        "length": 16384,
+        "sha256": "68056c21502ad7e396b88d32d297a4a59eecd239ca35a9614756a7007a6a3b41",
+        "client_error": null,
+        "admit_ms": 220.109,
+        "total_ms": 221.172,
+        "expected_range_sha256": "68056c21502ad7e396b88d32d297a4a59eecd239ca35a9614756a7007a6a3b41",
+        "expected_content_range": "bytes 5581482-5597865/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r1-w11",
+        "kind": "window",
+        "start": 6139630,
+        "end": 6156014,
+        "t_call_ns": 162335433751594,
+        "t_connect_ns": 162335434444681,
+        "t_send_ns": 162335434445014,
+        "t_headers_ns": 162335656849294,
+        "t_last_ns": 162335656962711,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 1,
+        "serial": 17,
+        "content_range": "bytes 6139630-6156013/8388608",
+        "length": 16384,
+        "sha256": "e8e927015bc1e6a99d243dd36863409f3952b816d334fc5267d4df22f5e61071",
+        "client_error": null,
+        "admit_ms": 222.404,
+        "total_ms": 222.518,
+        "expected_range_sha256": "e8e927015bc1e6a99d243dd36863409f3952b816d334fc5267d4df22f5e61071",
+        "expected_content_range": "bytes 6139630-6156013/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r1-w12",
+        "kind": "window",
+        "start": 6697779,
+        "end": 6714163,
+        "t_call_ns": 162335434284638,
+        "t_connect_ns": 162335434397389,
+        "t_send_ns": 162335434397514,
+        "t_headers_ns": 162335655515079,
+        "t_last_ns": 162335655558204,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 1,
+        "serial": 8,
+        "content_range": "bytes 6697779-6714162/8388608",
+        "length": 16384,
+        "sha256": "e3ec3c2761c2aefc6f39a7fce209a2cb40dba157d7546d280a23792c8d0e3c46",
+        "client_error": null,
+        "admit_ms": 221.118,
+        "total_ms": 221.161,
+        "expected_range_sha256": "e3ec3c2761c2aefc6f39a7fce209a2cb40dba157d7546d280a23792c8d0e3c46",
+        "expected_content_range": "bytes 6697779-6714162/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r1-w13",
+        "kind": "window",
+        "start": 7255927,
+        "end": 7272311,
+        "t_call_ns": 162335434546848,
+        "t_connect_ns": 162335434770057,
+        "t_send_ns": 162335434770349,
+        "t_headers_ns": 162335651690141,
+        "t_last_ns": 162335652063852,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 1,
+        "serial": 3,
+        "content_range": "bytes 7255927-7272310/8388608",
+        "length": 16384,
+        "sha256": "4042b3b4cfd71d8ed649db15dc5dc5f99dd3406abbcc5ee5793ea0ee36b70b3e",
+        "client_error": null,
+        "admit_ms": 216.92,
+        "total_ms": 217.294,
+        "expected_range_sha256": "4042b3b4cfd71d8ed649db15dc5dc5f99dd3406abbcc5ee5793ea0ee36b70b3e",
+        "expected_content_range": "bytes 7255927-7272310/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r1-w14",
+        "kind": "window",
+        "start": 7814075,
+        "end": 7830459,
+        "t_call_ns": 162335434962267,
+        "t_connect_ns": 162335435264268,
+        "t_send_ns": 162335435264435,
+        "t_headers_ns": 162335656902003,
+        "t_last_ns": 162335656926211,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 1,
+        "serial": 18,
+        "content_range": "bytes 7814075-7830458/8388608",
+        "length": 16384,
+        "sha256": "39bbf3c2e940eb600850d2ab04cf830aba221a336da4ea365587767630d021b0",
+        "client_error": null,
+        "admit_ms": 221.638,
+        "total_ms": 221.662,
+        "expected_range_sha256": "39bbf3c2e940eb600850d2ab04cf830aba221a336da4ea365587767630d021b0",
+        "expected_content_range": "bytes 7814075-7830458/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r1-w15",
+        "kind": "window",
+        "start": 8372224,
+        "end": 8388608,
+        "t_call_ns": 162335435526020,
+        "t_connect_ns": 162335435562062,
+        "t_send_ns": 162335435562187,
+        "t_headers_ns": 162335657040670,
+        "t_last_ns": 162335657078129,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 1,
+        "serial": 15,
+        "content_range": "bytes 8372224-8388607/8388608",
+        "length": 16384,
+        "sha256": "b8356e314766f73ae3f26e9b5915fa3d5d6c90a1beecdb6db7ebe1e88dba85df",
+        "client_error": null,
+        "admit_ms": 221.478,
+        "total_ms": 221.516,
+        "expected_range_sha256": "b8356e314766f73ae3f26e9b5915fa3d5d6c90a1beecdb6db7ebe1e88dba85df",
+        "expected_content_range": "bytes 8372224-8388607/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      }
+    ],
+    "window_queue_crosscheck": [
+      {
+        "tag": "r1-w00",
+        "client_serial": 14,
+        "queue_admit_events": [
+          {
+            "wid": 1,
+            "serial": 14,
+            "generation": 1,
+            "wait_ms": 226.801
+          }
+        ]
+      },
+      {
+        "tag": "r1-w01",
+        "client_serial": 7,
+        "queue_admit_events": [
+          {
+            "wid": 2,
+            "serial": 7,
+            "generation": 1,
+            "wait_ms": 223.795
+          }
+        ]
+      },
+      {
+        "tag": "r1-w02",
+        "client_serial": 9,
+        "queue_admit_events": [
+          {
+            "wid": 3,
+            "serial": 9,
+            "generation": 1,
+            "wait_ms": 224.117
+          }
+        ]
+      },
+      {
+        "tag": "r1-w03",
+        "client_serial": 11,
+        "queue_admit_events": [
+          {
+            "wid": 4,
+            "serial": 11,
+            "generation": 1,
+            "wait_ms": 224.186
+          }
+        ]
+      },
+      {
+        "tag": "r1-w04",
+        "client_serial": 4,
+        "queue_admit_events": [
+          {
+            "wid": 5,
+            "serial": 4,
+            "generation": 1,
+            "wait_ms": 220.173
+          }
+        ]
+      },
+      {
+        "tag": "r1-w05",
+        "client_serial": 13,
+        "queue_admit_events": [
+          {
+            "wid": 6,
+            "serial": 13,
+            "generation": 1,
+            "wait_ms": 223.669
+          }
+        ]
+      },
+      {
+        "tag": "r1-w06",
+        "client_serial": 12,
+        "queue_admit_events": [
+          {
+            "wid": 7,
+            "serial": 12,
+            "generation": 1,
+            "wait_ms": 223.243
+          }
+        ]
+      },
+      {
+        "tag": "r1-w07",
+        "client_serial": 16,
+        "queue_admit_events": [
+          {
+            "wid": 9,
+            "serial": 16,
+            "generation": 1,
+            "wait_ms": 222.945
+          }
+        ]
+      },
+      {
+        "tag": "r1-w08",
+        "client_serial": 6,
+        "queue_admit_events": [
+          {
+            "wid": 8,
+            "serial": 6,
+            "generation": 1,
+            "wait_ms": 220.044
+          }
+        ]
+      },
+      {
+        "tag": "r1-w09",
+        "client_serial": 10,
+        "queue_admit_events": [
+          {
+            "wid": 10,
+            "serial": 10,
+            "generation": 1,
+            "wait_ms": 221.439
+          }
+        ]
+      },
+      {
+        "tag": "r1-w10",
+        "client_serial": 5,
+        "queue_admit_events": [
+          {
+            "wid": 11,
+            "serial": 5,
+            "generation": 1,
+            "wait_ms": 218.218
+          }
+        ]
+      },
+      {
+        "tag": "r1-w11",
+        "client_serial": 17,
+        "queue_admit_events": [
+          {
+            "wid": 12,
+            "serial": 17,
+            "generation": 1,
+            "wait_ms": 221.731
+          }
+        ]
+      },
+      {
+        "tag": "r1-w12",
+        "client_serial": 8,
+        "queue_admit_events": [
+          {
+            "wid": 13,
+            "serial": 8,
+            "generation": 1,
+            "wait_ms": 219.483
+          }
+        ]
+      },
+      {
+        "tag": "r1-w13",
+        "client_serial": 3,
+        "queue_admit_events": [
+          {
+            "wid": 14,
+            "serial": 3,
+            "generation": 1,
+            "wait_ms": 215.997
+          }
+        ]
+      },
+      {
+        "tag": "r1-w14",
+        "client_serial": 18,
+        "queue_admit_events": [
+          {
+            "wid": 15,
+            "serial": 18,
+            "generation": 1,
+            "wait_ms": 220.903
+          }
+        ]
+      },
+      {
+        "tag": "r1-w15",
+        "client_serial": 15,
+        "queue_admit_events": [
+          {
+            "wid": 16,
+            "serial": 15,
+            "generation": 1,
+            "wait_ms": 220.428
+          }
+        ]
+      }
+    ],
+    "delivery_totals_at_end": {
+      "complete": 18
+    },
+    "metrics": {
+      "submitted": 16,
+      "complete": 16,
+      "timeout": 0,
+      "disconnected": 0,
+      "other": 0,
+      "p95_send_to_last_ms": 227.507,
+      "max_send_to_last_ms": 229.906,
+      "p95_send_to_headers_ms": 227.43,
+      "max_send_to_headers_ms": 229.763
+    },
+    "gates": {
+      "at_least_15_complete": true,
+      "p95_send_to_last_le_500_ms": true,
+      "all_complete_within_500_ms": true,
+      "two_full_summaries_verified": true,
+      "tail_window_correct": true,
+      "process_identity_unchanged": true,
+      "passed": true
+    }
+  },
+  "round2": {
+    "round": "round2_expansion",
+    "title": "原地扩容轮",
+    "process_before": {
+      "pid": 9817,
+      "boot_id": "4e715f9c-4c03-47c5-b054-c1c5ecfe122d",
+      "start_ticks": 16233321,
+      "status": "available",
+      "threads": 3,
+      "rss_bytes": 24346624,
+      "io_rchar": 37064835,
+      "captured_ns": 162335691380022
+    },
+    "process_after": {
+      "pid": 9817,
+      "boot_id": "4e715f9c-4c03-47c5-b054-c1c5ecfe122d",
+      "start_ticks": 16233321,
+      "status": "available",
+      "threads": 3,
+      "rss_bytes": 25141248,
+      "io_rchar": 62493341,
+      "captured_ns": 162338111418835
+    },
+    "process_identity_same": true,
+    "os_crosscheck_before": {
+      "checked": true,
+      "os_pid": 9817,
+      "os_start_ticks": 16233321,
+      "cmdline": "python3 -m relay.drill --label r013-self --out /workspace/evidence/r013-drill-report.json",
+      "start_ticks_matches": true
+    },
+    "start_generation": 1,
+    "normalize_conserve": {
+      "status": 200,
+      "generation_before": 1,
+      "generation_after": 1,
+      "profile_name": "介质保护",
+      "apply_send_ns": 162335692109775,
+      "apply_confirmed_ns": 162335692482069,
+      "apply_rtt_ms": 0.372
+    },
+    "pair_snapshot_at_admission": [
+      {
+        "serial": 19,
+        "generation": 1,
+        "sent": 32768
+      },
+      {
+        "serial": 20,
+        "generation": 1,
+        "sent": 32768
+      }
+    ],
+    "publish": {
+      "status": 200,
+      "generation_before": 1,
+      "generation_after": 2,
+      "profile_name": "常态交付",
+      "apply_send_ns": 162335712344384,
+      "apply_confirmed_ns": 162335713628016,
+      "apply_rtt_ms": 1.284
+    },
+    "waiting_before_publish": [
+      {
+        "wid": 17,
+        "position": 0,
+        "channel": "beam",
+        "key": "shelf-amulet",
+        "expected": 8388608,
+        "tag": "r2-third-full",
+        "enqueued_ns": 162335701177616
+      },
+      {
+        "wid": 18,
+        "position": 1,
+        "channel": "beam",
+        "key": "shelf-amulet",
+        "expected": 16384,
+        "tag": "r2-w01",
+        "enqueued_ns": 162335702273413
+      },
+      {
+        "wid": 19,
+        "position": 2,
+        "channel": "beam",
+        "key": "shelf-amulet",
+        "expected": 16384,
+        "tag": "r2-w02",
+        "enqueued_ns": 162335702520915
+      },
+      {
+        "wid": 20,
+        "position": 3,
+        "channel": "beam",
+        "key": "shelf-amulet",
+        "expected": 16384,
+        "tag": "r2-w05",
+        "enqueued_ns": 162335703763546
+      },
+      {
+        "wid": 21,
+        "position": 4,
+        "channel": "beam",
+        "key": "shelf-amulet",
+        "expected": 16384,
+        "tag": "r2-w00",
+        "enqueued_ns": 162335703812630
+      },
+      {
+        "wid": 22,
+        "position": 5,
+        "channel": "beam",
+        "key": "shelf-amulet",
+        "expected": 16384,
+        "tag": "r2-w04",
+        "enqueued_ns": 162335703834964
+      },
+      {
+        "wid": 23,
+        "position": 6,
+        "channel": "beam",
+        "key": "shelf-amulet",
+        "expected": 16384,
+        "tag": "r2-w06",
+        "enqueued_ns": 162335704343050
+      },
+      {
+        "wid": 24,
+        "position": 7,
+        "channel": "beam",
+        "key": "shelf-amulet",
+        "expected": 16384,
+        "tag": "r2-w03",
+        "enqueued_ns": 162335704535134
+      },
+      {
+        "wid": 25,
+        "position": 8,
+        "channel": "beam",
+        "key": "shelf-amulet",
+        "expected": 16384,
+        "tag": "r2-w07",
+        "enqueued_ns": 162335704984928
+      }
+    ],
+    "disconnect_probe": {
+      "tag": "r2-disconnect-probe",
+      "t_send_ns": 162335711405129,
+      "t_disconnect_ns": 162335712343009,
+      "queued_queue_entry": {
+        "wid": 26,
+        "position": 9,
+        "channel": "beam",
+        "key": "shelf-amulet",
+        "expected": 8388608,
+        "tag": "r2-disconnect-probe",
+        "enqueued_ns": 162335711831340
+      },
+      "response_bytes_before_disconnect": false,
+      "client_initiated_active_disconnect": true,
+      "server_queue_events": [
+        {
+          "at_ns": 162335713458640,
+          "kind": "disconnect",
+          "wid": 26,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "expected": 8388608,
+          "tag": "r2-disconnect-probe"
+        },
+        {
+          "at_ns": 162335711832882,
+          "kind": "enqueue",
+          "wid": 26,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "expected": 8388608,
+          "tag": "r2-disconnect-probe"
+        }
+      ],
+      "server_admitted_events": [],
+      "still_in_waiting_after_publish": [],
+      "delivery_book_rows_with_probe_tag": [],
+      "did_not_become_delivery": true,
+      "consumed_serial": null
+    },
+    "publish_confirmed_to_third_headers_ms": 1.228,
+    "publish_send_to_third_headers_ms": 2.512,
+    "publish_to_third_headers_ms": 1.228,
+    "window_set": [
+      {
+        "tag": "r2-w00",
+        "start": 0,
+        "end": 16384,
+        "batch": "A_before_publish",
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r2-w01",
+        "start": 558148,
+        "end": 574532,
+        "batch": "A_before_publish",
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r2-w02",
+        "start": 1116296,
+        "end": 1132680,
+        "batch": "A_before_publish",
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r2-w03",
+        "start": 1674444,
+        "end": 1690828,
+        "batch": "A_before_publish",
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r2-w04",
+        "start": 2232593,
+        "end": 2248977,
+        "batch": "A_before_publish",
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r2-w05",
+        "start": 2790741,
+        "end": 2807125,
+        "batch": "A_before_publish",
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r2-w06",
+        "start": 3348889,
+        "end": 3365273,
+        "batch": "A_before_publish",
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r2-w07",
+        "start": 3907037,
+        "end": 3923421,
+        "batch": "A_before_publish",
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r2-w08",
+        "start": 4465186,
+        "end": 4481570,
+        "batch": "B_after_publish",
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r2-w09",
+        "start": 5023334,
+        "end": 5039718,
+        "batch": "B_after_publish",
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r2-w10",
+        "start": 5581482,
+        "end": 5597866,
+        "batch": "B_after_publish",
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r2-w11",
+        "start": 6139630,
+        "end": 6156014,
+        "batch": "B_after_publish",
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r2-w12",
+        "start": 6697779,
+        "end": 6714163,
+        "batch": "B_after_publish",
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r2-w13",
+        "start": 7255927,
+        "end": 7272311,
+        "batch": "B_after_publish",
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r2-w14",
+        "start": 7814075,
+        "end": 7830459,
+        "batch": "B_after_publish",
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "r2-w15",
+        "start": 8372224,
+        "end": 8388608,
+        "batch": "B_after_publish",
+        "is_sealed_tail": true
+      }
+    ],
+    "full_slices": [
+      {
+        "tag": "r2-pair-a",
+        "kind": "full",
+        "start": null,
+        "end": null,
+        "t_call_ns": 162335692565153,
+        "t_connect_ns": 162335692671320,
+        "t_send_ns": 162335692671487,
+        "t_headers_ns": 162335693036739,
+        "t_last_ns": 162337959798811,
+        "status": 200,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 1,
+        "serial": 19,
+        "content_range": "",
+        "length": 8388608,
+        "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "client_error": null,
+        "admit_ms": 0.365,
+        "total_ms": 2267.127,
+        "catalog_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "archive_file_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "summary_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r2-pair-b",
+        "kind": "full",
+        "start": null,
+        "end": null,
+        "t_call_ns": 162335692911196,
+        "t_connect_ns": 162335692937613,
+        "t_send_ns": 162335692937697,
+        "t_headers_ns": 162335693969369,
+        "t_last_ns": 162337933869005,
+        "status": 200,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 1,
+        "serial": 20,
+        "content_range": "",
+        "length": 8388608,
+        "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "client_error": null,
+        "admit_ms": 1.032,
+        "total_ms": 2240.931,
+        "catalog_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "archive_file_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "summary_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r2-third-full",
+        "kind": "full",
+        "start": null,
+        "end": null,
+        "t_call_ns": 162335700079235,
+        "t_connect_ns": 162335700315945,
+        "t_send_ns": 162335700316153,
+        "t_headers_ns": 162335714855898,
+        "t_last_ns": 162336065037907,
+        "status": 200,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 2,
+        "serial": 23,
+        "content_range": "",
+        "length": 8388608,
+        "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "client_error": null,
+        "admit_ms": 14.54,
+        "total_ms": 364.722,
+        "catalog_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "archive_file_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "summary_match": true,
+        "classification": "complete"
+      }
+    ],
+    "server_full_crosscheck": [
+      {
+        "tag": "r2-pair-a",
+        "serial": 19,
+        "client_generation": 1,
+        "server_result": "complete",
+        "server_generation": 1,
+        "server_sent": 8388608,
+        "summary_match": true
+      },
+      {
+        "tag": "r2-pair-b",
+        "serial": 20,
+        "client_generation": 1,
+        "server_result": "complete",
+        "server_generation": 1,
+        "server_sent": 8388608,
+        "summary_match": true
+      },
+      {
+        "tag": "r2-third-full",
+        "serial": 23,
+        "client_generation": 2,
+        "server_result": "complete",
+        "server_generation": 2,
+        "server_sent": 8388608,
+        "summary_match": true
+      }
+    ],
+    "windows": [
+      {
+        "tag": "r2-w00",
+        "kind": "window",
+        "start": 0,
+        "end": 16384,
+        "t_call_ns": 162335700221361,
+        "t_connect_ns": 162335702051037,
+        "t_send_ns": 162335702051287,
+        "t_headers_ns": 162335719596048,
+        "t_last_ns": 162335719879467,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 2,
+        "serial": 33,
+        "content_range": "bytes 0-16383/8388608",
+        "length": 16384,
+        "sha256": "4c0fa951853201ab4475a5d6d90fbcd43c0f94080378c8b09dd3ec4f1885a1cf",
+        "client_error": null,
+        "admit_ms": 17.545,
+        "total_ms": 17.828,
+        "expected_range_sha256": "4c0fa951853201ab4475a5d6d90fbcd43c0f94080378c8b09dd3ec4f1885a1cf",
+        "expected_content_range": "bytes 0-16383/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r2-w01",
+        "kind": "window",
+        "start": 558148,
+        "end": 574532,
+        "t_call_ns": 162335700562321,
+        "t_connect_ns": 162335700989115,
+        "t_send_ns": 162335700989407,
+        "t_headers_ns": 162335717571204,
+        "t_last_ns": 162335717602829,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 2,
+        "serial": 25,
+        "content_range": "bytes 558148-574531/8388608",
+        "length": 16384,
+        "sha256": "3d3157d791229e282f5abc3881e3372201ddccba595f68a05d6a25c4714fcd8c",
+        "client_error": null,
+        "admit_ms": 16.582,
+        "total_ms": 16.613,
+        "expected_range_sha256": "3d3157d791229e282f5abc3881e3372201ddccba595f68a05d6a25c4714fcd8c",
+        "expected_content_range": "bytes 558148-574531/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r2-w02",
+        "kind": "window",
+        "start": 1116296,
+        "end": 1132680,
+        "t_call_ns": 162335700782989,
+        "t_connect_ns": 162335701098365,
+        "t_send_ns": 162335701098532,
+        "t_headers_ns": 162335718347125,
+        "t_last_ns": 162335718560668,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 2,
+        "serial": 28,
+        "content_range": "bytes 1116296-1132679/8388608",
+        "length": 16384,
+        "sha256": "e1554434cbe1cf0fd0225c9d6edbcff3ada5a38221416edcedc14ffde41cb701",
+        "client_error": null,
+        "admit_ms": 17.249,
+        "total_ms": 17.462,
+        "expected_range_sha256": "e1554434cbe1cf0fd0225c9d6edbcff3ada5a38221416edcedc14ffde41cb701",
+        "expected_content_range": "bytes 1116296-1132679/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r2-w03",
+        "kind": "window",
+        "start": 1674444,
+        "end": 1690828,
+        "t_call_ns": 162335701403242,
+        "t_connect_ns": 162335702747791,
+        "t_send_ns": 162335702747999,
+        "t_headers_ns": 162335718199416,
+        "t_last_ns": 162335718230291,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 2,
+        "serial": 27,
+        "content_range": "bytes 1674444-1690827/8388608",
+        "length": 16384,
+        "sha256": "80d8d7f0a4869814e102fc72a1e3435337bd0f5fc037568f7eca828b54c8efe9",
+        "client_error": null,
+        "admit_ms": 15.451,
+        "total_ms": 15.482,
+        "expected_range_sha256": "80d8d7f0a4869814e102fc72a1e3435337bd0f5fc037568f7eca828b54c8efe9",
+        "expected_content_range": "bytes 1674444-1690827/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r2-w04",
+        "kind": "window",
+        "start": 2232593,
+        "end": 2248977,
+        "t_call_ns": 162335701731161,
+        "t_connect_ns": 162335701874453,
+        "t_send_ns": 162335701874703,
+        "t_headers_ns": 162335718499084,
+        "t_last_ns": 162335718618626,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 2,
+        "serial": 29,
+        "content_range": "bytes 2232593-2248976/8388608",
+        "length": 16384,
+        "sha256": "ca6b5d7110c5bc460ee3bf00a7b8c23fe018f684e8220ac11a62e1bdda6e5d6e",
+        "client_error": null,
+        "admit_ms": 16.624,
+        "total_ms": 16.744,
+        "expected_range_sha256": "ca6b5d7110c5bc460ee3bf00a7b8c23fe018f684e8220ac11a62e1bdda6e5d6e",
+        "expected_content_range": "bytes 2232593-2248976/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r2-w05",
+        "kind": "window",
+        "start": 2790741,
+        "end": 2807125,
+        "t_call_ns": 162335702563790,
+        "t_connect_ns": 162335702602165,
+        "t_send_ns": 162335702602249,
+        "t_headers_ns": 162335714230644,
+        "t_last_ns": 162335714696355,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 2,
+        "serial": 21,
+        "content_range": "bytes 2790741-2807124/8388608",
+        "length": 16384,
+        "sha256": "1866c8c7e5b578808fee94d8172e979b997289b8ebe1f5544d222a7eb724aef9",
+        "client_error": null,
+        "admit_ms": 11.628,
+        "total_ms": 12.094,
+        "expected_range_sha256": "1866c8c7e5b578808fee94d8172e979b997289b8ebe1f5544d222a7eb724aef9",
+        "expected_content_range": "bytes 2790741-2807124/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r2-w06",
+        "kind": "window",
+        "start": 3348889,
+        "end": 3365273,
+        "t_call_ns": 162335702809166,
+        "t_connect_ns": 162335703696129,
+        "t_send_ns": 162335703696379,
+        "t_headers_ns": 162335715267275,
+        "t_last_ns": 162335716170280,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 2,
+        "serial": 24,
+        "content_range": "bytes 3348889-3365272/8388608",
+        "length": 16384,
+        "sha256": "72c0fba12c5ae0d5e338b44f9bf5833d2fec3b991850784a1929ec057a18af10",
+        "client_error": null,
+        "admit_ms": 11.571,
+        "total_ms": 12.474,
+        "expected_range_sha256": "72c0fba12c5ae0d5e338b44f9bf5833d2fec3b991850784a1929ec057a18af10",
+        "expected_content_range": "bytes 3348889-3365272/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r2-w07",
+        "kind": "window",
+        "start": 3907037,
+        "end": 3923421,
+        "t_call_ns": 162335703977131,
+        "t_connect_ns": 162335704381341,
+        "t_send_ns": 162335704381550,
+        "t_headers_ns": 162335714990565,
+        "t_last_ns": 162335715664236,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 2,
+        "serial": 22,
+        "content_range": "bytes 3907037-3923420/8388608",
+        "length": 16384,
+        "sha256": "7d32a00e9088eca4fd0bf3c034f481f48b062faac97ed1803aedf7cae11c0fe5",
+        "client_error": null,
+        "admit_ms": 10.609,
+        "total_ms": 11.283,
+        "expected_range_sha256": "7d32a00e9088eca4fd0bf3c034f481f48b062faac97ed1803aedf7cae11c0fe5",
+        "expected_content_range": "bytes 3907037-3923420/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r2-w08",
+        "kind": "window",
+        "start": 4465186,
+        "end": 4481570,
+        "t_call_ns": 162335713755350,
+        "t_connect_ns": 162335714426812,
+        "t_send_ns": 162335714426979,
+        "t_headers_ns": 162335717782455,
+        "t_last_ns": 162335718143666,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 2,
+        "serial": 26,
+        "content_range": "bytes 4465186-4481569/8388608",
+        "length": 16384,
+        "sha256": "b26e317e412d16eb89de0e4cd908102b426899e16c9a8e64736e5aaac91f7df2",
+        "client_error": null,
+        "admit_ms": 3.355,
+        "total_ms": 3.717,
+        "expected_range_sha256": "b26e317e412d16eb89de0e4cd908102b426899e16c9a8e64736e5aaac91f7df2",
+        "expected_content_range": "bytes 4465186-4481569/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r2-w09",
+        "kind": "window",
+        "start": 5023334,
+        "end": 5039718,
+        "t_call_ns": 162335713901226,
+        "t_connect_ns": 162335714061185,
+        "t_send_ns": 162335714061435,
+        "t_headers_ns": 162335719015795,
+        "t_last_ns": 162335719042795,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 2,
+        "serial": 31,
+        "content_range": "bytes 5023334-5039717/8388608",
+        "length": 16384,
+        "sha256": "48cf3f24b5faeee97022544d01a05ab89d7063a164e6f1eb77cce745a0d529b4",
+        "client_error": null,
+        "admit_ms": 4.954,
+        "total_ms": 4.981,
+        "expected_range_sha256": "48cf3f24b5faeee97022544d01a05ab89d7063a164e6f1eb77cce745a0d529b4",
+        "expected_content_range": "bytes 5023334-5039717/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r2-w10",
+        "kind": "window",
+        "start": 5581482,
+        "end": 5597866,
+        "t_call_ns": 162335714721355,
+        "t_connect_ns": 162335715323025,
+        "t_send_ns": 162335715323192,
+        "t_headers_ns": 162335719775008,
+        "t_last_ns": 162335720426136,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 2,
+        "serial": 36,
+        "content_range": "bytes 5581482-5597865/8388608",
+        "length": 16384,
+        "sha256": "68056c21502ad7e396b88d32d297a4a59eecd239ca35a9614756a7007a6a3b41",
+        "client_error": null,
+        "admit_ms": 4.452,
+        "total_ms": 5.103,
+        "expected_range_sha256": "68056c21502ad7e396b88d32d297a4a59eecd239ca35a9614756a7007a6a3b41",
+        "expected_content_range": "bytes 5581482-5597865/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r2-w11",
+        "kind": "window",
+        "start": 6139630,
+        "end": 6156014,
+        "t_call_ns": 162335715554193,
+        "t_connect_ns": 162335715806070,
+        "t_send_ns": 162335715806278,
+        "t_headers_ns": 162335718550209,
+        "t_last_ns": 162335718643960,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 2,
+        "serial": 30,
+        "content_range": "bytes 6139630-6156013/8388608",
+        "length": 16384,
+        "sha256": "e8e927015bc1e6a99d243dd36863409f3952b816d334fc5267d4df22f5e61071",
+        "client_error": null,
+        "admit_ms": 2.744,
+        "total_ms": 2.838,
+        "expected_range_sha256": "e8e927015bc1e6a99d243dd36863409f3952b816d334fc5267d4df22f5e61071",
+        "expected_content_range": "bytes 6139630-6156013/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r2-w12",
+        "kind": "window",
+        "start": 6697779,
+        "end": 6714163,
+        "t_call_ns": 162335715613944,
+        "t_connect_ns": 162335716116821,
+        "t_send_ns": 162335716116905,
+        "t_headers_ns": 162335719262172,
+        "t_last_ns": 162335719286172,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 2,
+        "serial": 32,
+        "content_range": "bytes 6697779-6714162/8388608",
+        "length": 16384,
+        "sha256": "e3ec3c2761c2aefc6f39a7fce209a2cb40dba157d7546d280a23792c8d0e3c46",
+        "client_error": null,
+        "admit_ms": 3.145,
+        "total_ms": 3.169,
+        "expected_range_sha256": "e3ec3c2761c2aefc6f39a7fce209a2cb40dba157d7546d280a23792c8d0e3c46",
+        "expected_content_range": "bytes 6697779-6714162/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r2-w13",
+        "kind": "window",
+        "start": 7255927,
+        "end": 7272311,
+        "t_call_ns": 162335715748819,
+        "t_connect_ns": 162335716149030,
+        "t_send_ns": 162335716149196,
+        "t_headers_ns": 162335719193296,
+        "t_last_ns": 162335719217630,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 2,
+        "serial": 34,
+        "content_range": "bytes 7255927-7272310/8388608",
+        "length": 16384,
+        "sha256": "4042b3b4cfd71d8ed649db15dc5dc5f99dd3406abbcc5ee5793ea0ee36b70b3e",
+        "client_error": null,
+        "admit_ms": 3.044,
+        "total_ms": 3.068,
+        "expected_range_sha256": "4042b3b4cfd71d8ed649db15dc5dc5f99dd3406abbcc5ee5793ea0ee36b70b3e",
+        "expected_content_range": "bytes 7255927-7272310/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r2-w14",
+        "kind": "window",
+        "start": 7814075,
+        "end": 7830459,
+        "t_call_ns": 162335716047613,
+        "t_connect_ns": 162335716078488,
+        "t_send_ns": 162335716078613,
+        "t_headers_ns": 162335719663757,
+        "t_last_ns": 162335719800758,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 2,
+        "serial": 35,
+        "content_range": "bytes 7814075-7830458/8388608",
+        "length": 16384,
+        "sha256": "39bbf3c2e940eb600850d2ab04cf830aba221a336da4ea365587767630d021b0",
+        "client_error": null,
+        "admit_ms": 3.585,
+        "total_ms": 3.722,
+        "expected_range_sha256": "39bbf3c2e940eb600850d2ab04cf830aba221a336da4ea365587767630d021b0",
+        "expected_content_range": "bytes 7814075-7830458/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "r2-w15",
+        "kind": "window",
+        "start": 8372224,
+        "end": 8388608,
+        "t_call_ns": 162335716418615,
+        "t_connect_ns": 162335717206744,
+        "t_send_ns": 162335717206994,
+        "t_headers_ns": 162335720500303,
+        "t_last_ns": 162335720534345,
+        "status": 206,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 2,
+        "serial": 37,
+        "content_range": "bytes 8372224-8388607/8388608",
+        "length": 16384,
+        "sha256": "b8356e314766f73ae3f26e9b5915fa3d5d6c90a1beecdb6db7ebe1e88dba85df",
+        "client_error": null,
+        "admit_ms": 3.293,
+        "total_ms": 3.327,
+        "expected_range_sha256": "b8356e314766f73ae3f26e9b5915fa3d5d6c90a1beecdb6db7ebe1e88dba85df",
+        "expected_content_range": "bytes 8372224-8388607/8388608",
+        "digest_match": true,
+        "range_header_match": true,
+        "classification": "complete"
+      }
+    ],
+    "admission_opportunity_checks": [
+      {
+        "tag": "r2-third-full",
+        "client_serial": 23,
+        "client_generation": 2,
+        "queue_admit_events": [
+          {
+            "wid": 17,
+            "serial": 23,
+            "generation": 2,
+            "wait_ms": 13.608
+          }
+        ],
+        "server_delivery": {
+          "serial": 23,
+          "tag": "r2-third-full",
+          "generation": 2,
+          "result": "complete",
+          "sent": 8388608,
+          "expected": 8388608
+        },
+        "server_tag_matches": true,
+        "server_result_complete": true,
+        "admission_observed": true
+      },
+      {
+        "tag": "r2-w00",
+        "client_serial": 33,
+        "client_generation": 2,
+        "queue_admit_events": [
+          {
+            "wid": 21,
+            "serial": 33,
+            "generation": 2,
+            "wait_ms": 15.082
+          }
+        ],
+        "server_delivery": {
+          "serial": 33,
+          "tag": "r2-w00",
+          "generation": 2,
+          "result": "complete",
+          "sent": 16384,
+          "expected": 16384
+        },
+        "server_tag_matches": true,
+        "server_result_complete": true,
+        "admission_observed": true
+      },
+      {
+        "tag": "r2-w01",
+        "client_serial": 25,
+        "client_generation": 2,
+        "queue_admit_events": [
+          {
+            "wid": 18,
+            "serial": 25,
+            "generation": 2,
+            "wait_ms": 14.872
+          }
+        ],
+        "server_delivery": {
+          "serial": 25,
+          "tag": "r2-w01",
+          "generation": 2,
+          "result": "complete",
+          "sent": 16384,
+          "expected": 16384
+        },
+        "server_tag_matches": true,
+        "server_result_complete": true,
+        "admission_observed": true
+      },
+      {
+        "tag": "r2-w02",
+        "client_serial": 28,
+        "client_generation": 2,
+        "queue_admit_events": [
+          {
+            "wid": 19,
+            "serial": 28,
+            "generation": 2,
+            "wait_ms": 15.553
+          }
+        ],
+        "server_delivery": {
+          "serial": 28,
+          "tag": "r2-w02",
+          "generation": 2,
+          "result": "complete",
+          "sent": 16384,
+          "expected": 16384
+        },
+        "server_tag_matches": true,
+        "server_result_complete": true,
+        "admission_observed": true
+      },
+      {
+        "tag": "r2-w03",
+        "client_serial": 27,
+        "client_generation": 2,
+        "queue_admit_events": [
+          {
+            "wid": 24,
+            "serial": 27,
+            "generation": 2,
+            "wait_ms": 13.449
+          }
+        ],
+        "server_delivery": {
+          "serial": 27,
+          "tag": "r2-w03",
+          "generation": 2,
+          "result": "complete",
+          "sent": 16384,
+          "expected": 16384
+        },
+        "server_tag_matches": true,
+        "server_result_complete": true,
+        "admission_observed": true
+      },
+      {
+        "tag": "r2-w04",
+        "client_serial": 29,
+        "client_generation": 2,
+        "queue_admit_events": [
+          {
+            "wid": 22,
+            "serial": 29,
+            "generation": 2,
+            "wait_ms": 14.278
+          }
+        ],
+        "server_delivery": {
+          "serial": 29,
+          "tag": "r2-w04",
+          "generation": 2,
+          "result": "complete",
+          "sent": 16384,
+          "expected": 16384
+        },
+        "server_tag_matches": true,
+        "server_result_complete": true,
+        "admission_observed": true
+      },
+      {
+        "tag": "r2-w05",
+        "client_serial": 21,
+        "client_generation": 2,
+        "queue_admit_events": [
+          {
+            "wid": 20,
+            "serial": 21,
+            "generation": 2,
+            "wait_ms": 10.027
+          }
+        ],
+        "server_delivery": {
+          "serial": 21,
+          "tag": "r2-w05",
+          "generation": 2,
+          "result": "complete",
+          "sent": 16384,
+          "expected": 16384
+        },
+        "server_tag_matches": true,
+        "server_result_complete": true,
+        "admission_observed": true
+      },
+      {
+        "tag": "r2-w06",
+        "client_serial": 24,
+        "client_generation": 2,
+        "queue_admit_events": [
+          {
+            "wid": 23,
+            "serial": 24,
+            "generation": 2,
+            "wait_ms": 10.689
+          }
+        ],
+        "server_delivery": {
+          "serial": 24,
+          "tag": "r2-w06",
+          "generation": 2,
+          "result": "complete",
+          "sent": 16384,
+          "expected": 16384
+        },
+        "server_tag_matches": true,
+        "server_result_complete": true,
+        "admission_observed": true
+      },
+      {
+        "tag": "r2-w07",
+        "client_serial": 22,
+        "client_generation": 2,
+        "queue_admit_events": [
+          {
+            "wid": 25,
+            "serial": 22,
+            "generation": 2,
+            "wait_ms": 9.622
+          }
+        ],
+        "server_delivery": {
+          "serial": 22,
+          "tag": "r2-w07",
+          "generation": 2,
+          "result": "complete",
+          "sent": 16384,
+          "expected": 16384
+        },
+        "server_tag_matches": true,
+        "server_result_complete": true,
+        "admission_observed": true
+      },
+      {
+        "tag": "r2-w08",
+        "client_serial": 26,
+        "client_generation": 2,
+        "queue_admit_events": [],
+        "server_delivery": {
+          "serial": 26,
+          "tag": "r2-w08",
+          "generation": 2,
+          "result": "complete",
+          "sent": 16384,
+          "expected": 16384
+        },
+        "server_tag_matches": true,
+        "server_result_complete": true,
+        "admission_observed": true
+      },
+      {
+        "tag": "r2-w09",
+        "client_serial": 31,
+        "client_generation": 2,
+        "queue_admit_events": [
+          {
+            "wid": 28,
+            "serial": 31,
+            "generation": 2,
+            "wait_ms": 0.307
+          }
+        ],
+        "server_delivery": {
+          "serial": 31,
+          "tag": "r2-w09",
+          "generation": 2,
+          "result": "complete",
+          "sent": 16384,
+          "expected": 16384
+        },
+        "server_tag_matches": true,
+        "server_result_complete": true,
+        "admission_observed": true
+      },
+      {
+        "tag": "r2-w10",
+        "client_serial": 36,
+        "client_generation": 2,
+        "queue_admit_events": [],
+        "server_delivery": {
+          "serial": 36,
+          "tag": "r2-w10",
+          "generation": 2,
+          "result": "complete",
+          "sent": 16384,
+          "expected": 16384
+        },
+        "server_tag_matches": true,
+        "server_result_complete": true,
+        "admission_observed": true
+      },
+      {
+        "tag": "r2-w11",
+        "client_serial": 30,
+        "client_generation": 2,
+        "queue_admit_events": [],
+        "server_delivery": {
+          "serial": 30,
+          "tag": "r2-w11",
+          "generation": 2,
+          "result": "complete",
+          "sent": 16384,
+          "expected": 16384
+        },
+        "server_tag_matches": true,
+        "server_result_complete": true,
+        "admission_observed": true
+      },
+      {
+        "tag": "r2-w12",
+        "client_serial": 32,
+        "client_generation": 2,
+        "queue_admit_events": [
+          {
+            "wid": 31,
+            "serial": 32,
+            "generation": 2,
+            "wait_ms": 0.112
+          }
+        ],
+        "server_delivery": {
+          "serial": 32,
+          "tag": "r2-w12",
+          "generation": 2,
+          "result": "complete",
+          "sent": 16384,
+          "expected": 16384
+        },
+        "server_tag_matches": true,
+        "server_result_complete": true,
+        "admission_observed": true
+      },
+      {
+        "tag": "r2-w13",
+        "client_serial": 34,
+        "client_generation": 2,
+        "queue_admit_events": [
+          {
+            "wid": 27,
+            "serial": 34,
+            "generation": 2,
+            "wait_ms": 0.835
+          }
+        ],
+        "server_delivery": {
+          "serial": 34,
+          "tag": "r2-w13",
+          "generation": 2,
+          "result": "complete",
+          "sent": 16384,
+          "expected": 16384
+        },
+        "server_tag_matches": true,
+        "server_result_complete": true,
+        "admission_observed": true
+      },
+      {
+        "tag": "r2-w14",
+        "client_serial": 35,
+        "client_generation": 2,
+        "queue_admit_events": [
+          {
+            "wid": 29,
+            "serial": 35,
+            "generation": 2,
+            "wait_ms": 0.659
+          }
+        ],
+        "server_delivery": {
+          "serial": 35,
+          "tag": "r2-w14",
+          "generation": 2,
+          "result": "complete",
+          "sent": 16384,
+          "expected": 16384
+        },
+        "server_tag_matches": true,
+        "server_result_complete": true,
+        "admission_observed": true
+      },
+      {
+        "tag": "r2-w15",
+        "client_serial": 37,
+        "client_generation": 2,
+        "queue_admit_events": [
+          {
+            "wid": 30,
+            "serial": 37,
+            "generation": 2,
+            "wait_ms": 1.264
+          }
+        ],
+        "server_delivery": {
+          "serial": 37,
+          "tag": "r2-w15",
+          "generation": 2,
+          "result": "complete",
+          "sent": 16384,
+          "expected": 16384
+        },
+        "server_tag_matches": true,
+        "server_result_complete": true,
+        "admission_observed": true
+      }
+    ],
+    "delivery_totals_at_end": {
+      "complete": 37,
+      "queued_disconnect": 1
+    },
+    "metrics": {
+      "submitted": 16,
+      "complete": 16,
+      "timeout": 0,
+      "disconnected": 0,
+      "other": 0,
+      "p95_send_to_last_ms": 17.553,
+      "max_send_to_last_ms": 17.828,
+      "p95_send_to_headers_ms": 17.323,
+      "max_send_to_headers_ms": 17.545
+    },
+    "gates": {
+      "at_least_15_complete": true,
+      "p95_send_to_last_le_500_ms": true,
+      "all_complete_within_500_ms": true,
+      "third_full_new_generation": true,
+      "third_full_admitted_within_500ms_after_publish": true,
+      "three_full_summaries_verified": true,
+      "disconnect_probe_not_delivered": true,
+      "disconnect_probe_did_not_consume_serial": true,
+      "subsequent_requests_got_admission": true,
+      "process_identity_unchanged": true,
+      "passed": true
+    }
+  },
+  "control": {
+    "round": "control_saturation",
+    "title": "满载持续超过预算对照",
+    "process_before": {
+      "pid": 9817,
+      "boot_id": "4e715f9c-4c03-47c5-b054-c1c5ecfe122d",
+      "start_ticks": 16233321,
+      "status": "available",
+      "threads": 3,
+      "rss_bytes": 25096192,
+      "io_rchar": 87922127,
+      "captured_ns": 162338131577652
+    },
+    "process_after": {
+      "pid": 9817,
+      "boot_id": "4e715f9c-4c03-47c5-b054-c1c5ecfe122d",
+      "start_ticks": 16233321,
+      "status": "available",
+      "threads": 3,
+      "rss_bytes": 25497600,
+      "io_rchar": 104699882,
+      "captured_ns": 162340386389160
+    },
+    "process_identity_same": true,
+    "os_crosscheck_before": {
+      "checked": true,
+      "os_pid": 9817,
+      "os_start_ticks": 16233321,
+      "cmdline": "python3 -m relay.drill --label r013-self --out /workspace/evidence/r013-drill-report.json",
+      "start_ticks_matches": true
+    },
+    "normalize_conserve": {
+      "status": 200,
+      "generation_before": 2,
+      "generation_after": 3,
+      "profile_name": "介质保护",
+      "apply_send_ns": 162338132629199,
+      "apply_confirmed_ns": 162338133050993,
+      "apply_rtt_ms": 0.422
+    },
+    "generation_used": 3,
+    "server_wait_budget_ms": 420,
+    "client_deadline_ms": 500.0,
+    "saturation_at_timeout": [
+      {
+        "serial": 38,
+        "generation": 3,
+        "sent": 1703936,
+        "ratio": 0.2031
+      },
+      {
+        "serial": 39,
+        "generation": 3,
+        "sent": 1638400,
+        "ratio": 0.1953
+      }
+    ],
+    "window_set": [
+      {
+        "tag": "ctrl-w00",
+        "start": 0,
+        "end": 16384,
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "ctrl-w01",
+        "start": 1674444,
+        "end": 1690828,
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "ctrl-w02",
+        "start": 2790741,
+        "end": 2807125,
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "ctrl-w03",
+        "start": 5581482,
+        "end": 5597866,
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "ctrl-w04",
+        "start": 7814075,
+        "end": 7830459,
+        "is_sealed_tail": false
+      },
+      {
+        "tag": "ctrl-w05",
+        "start": 8372224,
+        "end": 8388608,
+        "is_sealed_tail": true
+      }
+    ],
+    "windows": [
+      {
+        "tag": "ctrl-w00",
+        "kind": "window",
+        "start": 0,
+        "end": 16384,
+        "t_call_ns": 162338141332204,
+        "t_connect_ns": 162338141374788,
+        "t_send_ns": 162338141374913,
+        "t_headers_ns": 162338566041656,
+        "t_last_ns": 162338566053365,
+        "status": 429,
+        "error_code": "admission_timeout",
+        "error_extra": {
+          "wait_ms": 423.105,
+          "budget_ms": 420
+        },
+        "generation": null,
+        "serial": null,
+        "content_range": "",
+        "length": 139,
+        "sha256": null,
+        "client_error": null,
+        "admit_ms": 424.667,
+        "total_ms": 424.678,
+        "expected_range_sha256": "4c0fa951853201ab4475a5d6d90fbcd43c0f94080378c8b09dd3ec4f1885a1cf",
+        "expected_content_range": "bytes 0-16383/8388608",
+        "digest_match": false,
+        "range_header_match": false,
+        "classification": "timeout"
+      },
+      {
+        "tag": "ctrl-w01",
+        "kind": "window",
+        "start": 1674444,
+        "end": 1690828,
+        "t_call_ns": 162338141519372,
+        "t_connect_ns": 162338141593747,
+        "t_send_ns": 162338141593914,
+        "t_headers_ns": 162338566118740,
+        "t_last_ns": 162338566133115,
+        "status": 429,
+        "error_code": "admission_timeout",
+        "error_extra": {
+          "wait_ms": 423.194,
+          "budget_ms": 420
+        },
+        "generation": null,
+        "serial": null,
+        "content_range": "",
+        "length": 139,
+        "sha256": null,
+        "client_error": null,
+        "admit_ms": 424.525,
+        "total_ms": 424.539,
+        "expected_range_sha256": "80d8d7f0a4869814e102fc72a1e3435337bd0f5fc037568f7eca828b54c8efe9",
+        "expected_content_range": "bytes 1674444-1690827/8388608",
+        "digest_match": false,
+        "range_header_match": false,
+        "classification": "timeout"
+      },
+      {
+        "tag": "ctrl-w02",
+        "kind": "window",
+        "start": 2790741,
+        "end": 2807125,
+        "t_call_ns": 162338141731998,
+        "t_connect_ns": 162338141973708,
+        "t_send_ns": 162338141973999,
+        "t_headers_ns": 162338568494295,
+        "t_last_ns": 162338568511878,
+        "status": 429,
+        "error_code": "admission_timeout",
+        "error_extra": {
+          "wait_ms": 425.679,
+          "budget_ms": 420
+        },
+        "generation": null,
+        "serial": null,
+        "content_range": "",
+        "length": 139,
+        "sha256": null,
+        "client_error": null,
+        "admit_ms": 426.52,
+        "total_ms": 426.538,
+        "expected_range_sha256": "1866c8c7e5b578808fee94d8172e979b997289b8ebe1f5544d222a7eb724aef9",
+        "expected_content_range": "bytes 2790741-2807124/8388608",
+        "digest_match": false,
+        "range_header_match": false,
+        "classification": "timeout"
+      },
+      {
+        "tag": "ctrl-w03",
+        "kind": "window",
+        "start": 5581482,
+        "end": 5597866,
+        "t_call_ns": 162338142312918,
+        "t_connect_ns": 162338142566628,
+        "t_send_ns": 162338142566794,
+        "t_headers_ns": 162338565945614,
+        "t_last_ns": 162338565965739,
+        "status": 429,
+        "error_code": "admission_timeout",
+        "error_extra": {
+          "wait_ms": 421.92,
+          "budget_ms": 420
+        },
+        "generation": null,
+        "serial": null,
+        "content_range": "",
+        "length": 138,
+        "sha256": null,
+        "client_error": null,
+        "admit_ms": 423.379,
+        "total_ms": 423.399,
+        "expected_range_sha256": "68056c21502ad7e396b88d32d297a4a59eecd239ca35a9614756a7007a6a3b41",
+        "expected_content_range": "bytes 5581482-5597865/8388608",
+        "digest_match": false,
+        "range_header_match": false,
+        "classification": "timeout"
+      },
+      {
+        "tag": "ctrl-w04",
+        "kind": "window",
+        "start": 7814075,
+        "end": 7830459,
+        "t_call_ns": 162338142629211,
+        "t_connect_ns": 162338142834712,
+        "t_send_ns": 162338142834754,
+        "t_headers_ns": 162338567162871,
+        "t_last_ns": 162338567186454,
+        "status": 429,
+        "error_code": "admission_timeout",
+        "error_extra": {
+          "wait_ms": 423.087,
+          "budget_ms": 420
+        },
+        "generation": null,
+        "serial": null,
+        "content_range": "",
+        "length": 139,
+        "sha256": null,
+        "client_error": null,
+        "admit_ms": 424.328,
+        "total_ms": 424.352,
+        "expected_range_sha256": "39bbf3c2e940eb600850d2ab04cf830aba221a336da4ea365587767630d021b0",
+        "expected_content_range": "bytes 7814075-7830458/8388608",
+        "digest_match": false,
+        "range_header_match": false,
+        "classification": "timeout"
+      },
+      {
+        "tag": "ctrl-w05",
+        "kind": "window",
+        "start": 8372224,
+        "end": 8388608,
+        "t_call_ns": 162338142815004,
+        "t_connect_ns": 162338143104964,
+        "t_send_ns": 162338143105131,
+        "t_headers_ns": 162338567696249,
+        "t_last_ns": 162338567715040,
+        "status": 429,
+        "error_code": "admission_timeout",
+        "error_extra": {
+          "wait_ms": 423.562,
+          "budget_ms": 420
+        },
+        "generation": null,
+        "serial": null,
+        "content_range": "",
+        "length": 139,
+        "sha256": null,
+        "client_error": null,
+        "admit_ms": 424.591,
+        "total_ms": 424.61,
+        "expected_range_sha256": "b8356e314766f73ae3f26e9b5915fa3d5d6c90a1beecdb6db7ebe1e88dba85df",
+        "expected_content_range": "bytes 8372224-8388607/8388608",
+        "digest_match": false,
+        "range_header_match": false,
+        "classification": "timeout"
+      }
+    ],
+    "timeout_queue_events": {
+      "ctrl-w00": [
+        {
+          "at_ns": 162338565580320,
+          "kind": "timeout",
+          "wid": 32,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "expected": 16384,
+          "tag": "ctrl-w00",
+          "wait_ms": 423.105,
+          "budget_ms": 420
+        }
+      ],
+      "ctrl-w01": [
+        {
+          "at_ns": 162338565800197,
+          "kind": "timeout",
+          "wid": 33,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "expected": 16384,
+          "tag": "ctrl-w01",
+          "wait_ms": 423.194,
+          "budget_ms": 420
+        }
+      ],
+      "ctrl-w02": [
+        {
+          "at_ns": 162338568354377,
+          "kind": "timeout",
+          "wid": 34,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "expected": 16384,
+          "tag": "ctrl-w02",
+          "wait_ms": 425.679,
+          "budget_ms": 420
+        }
+      ],
+      "ctrl-w03": [
+        {
+          "at_ns": 162338564852692,
+          "kind": "timeout",
+          "wid": 35,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "expected": 16384,
+          "tag": "ctrl-w03",
+          "wait_ms": 421.92,
+          "budget_ms": 420
+        }
+      ],
+      "ctrl-w04": [
+        {
+          "at_ns": 162338566953120,
+          "kind": "timeout",
+          "wid": 36,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "expected": 16384,
+          "tag": "ctrl-w04",
+          "wait_ms": 423.087,
+          "budget_ms": 420
+        }
+      ],
+      "ctrl-w05": [
+        {
+          "at_ns": 162338567605623,
+          "kind": "timeout",
+          "wid": 37,
+          "channel": "beam",
+          "key": "shelf-amulet",
+          "expected": 16384,
+          "tag": "ctrl-w05",
+          "wait_ms": 423.562,
+          "budget_ms": 420
+        }
+      ]
+    },
+    "supplementary_full_slices": [
+      {
+        "tag": "ctrl-full-1",
+        "kind": "full",
+        "start": null,
+        "end": null,
+        "t_call_ns": 162338133158202,
+        "t_connect_ns": 162338133250369,
+        "t_send_ns": 162338133250494,
+        "t_headers_ns": 162338133982123,
+        "t_last_ns": 162340385719239,
+        "status": 200,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 3,
+        "serial": 38,
+        "content_range": "",
+        "length": 8388608,
+        "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "client_error": null,
+        "admit_ms": 0.732,
+        "total_ms": 2252.469,
+        "catalog_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "archive_file_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "summary_match": true,
+        "classification": "complete"
+      },
+      {
+        "tag": "ctrl-full-2",
+        "kind": "full",
+        "start": null,
+        "end": null,
+        "t_call_ns": 162338133361120,
+        "t_connect_ns": 162338133630455,
+        "t_send_ns": 162338133630621,
+        "t_headers_ns": 162338134382500,
+        "t_last_ns": 162340368577564,
+        "status": 200,
+        "error_code": null,
+        "error_extra": null,
+        "generation": 3,
+        "serial": 39,
+        "content_range": "",
+        "length": 8388608,
+        "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "client_error": null,
+        "admit_ms": 0.752,
+        "total_ms": 2234.947,
+        "catalog_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "archive_file_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "summary_match": true,
+        "classification": "complete"
+      }
+    ],
+    "metrics": {
+      "submitted": 6,
+      "complete": 0,
+      "timeout": 6,
+      "disconnected": 0,
+      "other": 0,
+      "p95_send_to_last_ms": null,
+      "max_send_to_last_ms": null,
+      "p95_send_to_headers_ms": null,
+      "max_send_to_headers_ms": null
+    },
+    "timeout_latency_ms": {
+      "values": [
+        424.678,
+        424.539,
+        426.538,
+        423.399,
+        424.352,
+        424.61
+      ],
+      "min": 423.399,
+      "p95": 426.073,
+      "max": 426.538
+    },
+    "gates": {
+      "all_six_windows_explicit_timeout": true,
+      "timeout_result_within_500ms": true,
+      "explicit_admission_timeout_code": true,
+      "server_queue_timeout_events": true,
+      "two_fulls_still_active_at_timeout": true,
+      "control_full_delivery_longer_than_budget": true,
+      "process_identity_unchanged": true,
+      "passed": true
+    }
+  },
+  "process_identity_chain": [
+    {
+      "round": "round1",
+      "before": {
+        "pid": 9817,
+        "boot_id": "4e715f9c-4c03-47c5-b054-c1c5ecfe122d",
+        "start_ticks": 16233321,
+        "status": "available",
+        "threads": 3,
+        "rss_bytes": 22511616,
+        "io_rchar": 2984757,
+        "captured_ns": 162333316631285
+      },
+      "after": {
+        "pid": 9817,
+        "boot_id": "4e715f9c-4c03-47c5-b054-c1c5ecfe122d",
+        "start_ticks": 16233321,
+        "status": "available",
+        "threads": 3,
+        "rss_bytes": 24334336,
+        "io_rchar": 20024562,
+        "captured_ns": 162335675871313
+      },
+      "same": true
+    },
+    {
+      "round": "round2",
+      "before": {
+        "pid": 9817,
+        "boot_id": "4e715f9c-4c03-47c5-b054-c1c5ecfe122d",
+        "start_ticks": 16233321,
+        "status": "available",
+        "threads": 3,
+        "rss_bytes": 24346624,
+        "io_rchar": 37064835,
+        "captured_ns": 162335691380022
+      },
+      "after": {
+        "pid": 9817,
+        "boot_id": "4e715f9c-4c03-47c5-b054-c1c5ecfe122d",
+        "start_ticks": 16233321,
+        "status": "available",
+        "threads": 3,
+        "rss_bytes": 25141248,
+        "io_rchar": 62493341,
+        "captured_ns": 162338111418835
+      },
+      "same": true
+    },
+    {
+      "round": "control",
+      "before": {
+        "pid": 9817,
+        "boot_id": "4e715f9c-4c03-47c5-b054-c1c5ecfe122d",
+        "start_ticks": 16233321,
+        "status": "available",
+        "threads": 3,
+        "rss_bytes": 25096192,
+        "io_rchar": 87922127,
+        "captured_ns": 162338131577652
+      },
+      "after": {
+        "pid": 9817,
+        "boot_id": "4e715f9c-4c03-47c5-b054-c1c5ecfe122d",
+        "start_ticks": 16233321,
+        "status": "available",
+        "threads": 3,
+        "rss_bytes": 25497600,
+        "io_rchar": 104699882,
+        "captured_ns": 162340386389160
+      },
+      "same": true
+    }
+  ],
+  "summary": {
+    "all_gates_passed": true,
+    "process_identity_chain_unchanged": true,
+    "round1_complete_windows": 16,
+    "round2_complete_windows": 16,
+    "round1_p95_ms": 227.507,
+    "round2_p95_ms": 17.553,
+    "round2_publish_to_third_ms": 1.228,
+    "control_timeout_max_ms": 426.538,
+    "verified_full_slices": [
+      "r1-full-1",
+      "r1-full-2",
+      "r2-pair-a",
+      "r2-pair-b",
+      "r2-third-full"
+    ],
+    "disconnect_probe_delivered": false
+  },
+  "markdown": "# r013 接单等待演练证据（r013-self）\n\n- 生成时间（UTC）：2026-12-10T01:45:12+00:00\n- 模式：`self`\n- 服务：`http://127.0.0.1:34927`，归档：`/workspace/evidence/runs/r013-self-20261210-014512/archive`\n- 总体结论：**全部门槛通过**\n\n## 第一轮 · 自然释放轮\n\n- 进程启动身份前后一致：True （pid=9817，boot_id=4e715f9c-4c03-47c5-b054-c1c5ecfe122d，start_ticks=16233321）\n- 门槛：`{\"at_least_15_complete\": true, \"p95_send_to_last_le_500_ms\": true, \"all_complete_within_500_ms\": true, \"two_full_summaries_verified\": true, \"tail_window_correct\": true, \"process_identity_unchanged\": true, \"passed\": true}`\n\n### 触发时刻（首条 ≥90%，两条仍占额度）\n\n  - serial 1 G1 sent=7569408 (0.902)\n  - serial 2 G1 sent=7471104 (0.891)\n\n### 已接单整片真实实收摘要（2 条）\n\n| 标签 | serial | 代次 | 状态 | 实收字节 | SHA-256（前16） | 摘要核对 | 发出→末字节 ms |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| r1-full-1 | 1 | G1 | 200 | 8388608 | `79f3f79d4bb02dfa` | ✅ | 2334.954 |\n| r1-full-2 | 2 | G1 | 200 | 8388608 | `79f3f79d4bb02dfa` | ✅ | 2321.964 |\n\n### 16 个窗口分段时刻与分类\n\n- 完整交付 16/16；超时 0；主动断开 0；其他 0\n- 完整窗口 发出→实收末字节 p95 = **227.507 ms**，max = 229.906 ms（限 500 ms）\n- 发出→接单响应 p95 = 227.43 ms\n\n| 标签 | 区间 | 批次 | 结果 | 状态/错误 | serial/G | 接单 ms | 末字节 ms | 字节核对 | 分类 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| r1-w00 | [0,16384) | — | ✅ | 206  | #14 / G1 | 229.763 | 229.906 | ✅ | complete |\n| r1-w01 | [558148,574532) | — | ✅ | 206  | #7 / G1 | 226.181 | 226.226 | ✅ | complete |\n| r1-w02 | [1116296,1132680) | — | ✅ | 206  | #9 / G1 | 224.941 | 224.995 | ✅ | complete |\n| r1-w03 | [1674444,1690828) | — | ✅ | 206  | #11 / G1 | 225.452 | 225.475 | ✅ | complete |\n| r1-w04 | [2232593,2248977) | — | ✅ | 206  | #4 / G1 | 221.171 | 221.778 | ✅ | complete |\n| r1-w05 | [2790741,2807125) | — | ✅ | 206  | #13 / G1 | 226.653 | 226.707 | ✅ | complete |\n| r1-w06 | [3348889,3365273) | — | ✅ | 206  | #12 / G1 | 224.024 | 224.694 | ✅ | complete |\n| r1-w07 | [3907037,3923421) | — | ✅ | 206  | #16 / G1 | 224.592 | 224.618 | ✅ | complete |\n| r1-w08 | [4465186,4481570) | — | ✅ | 206  | #6 / G1 | 221.154 | 222.424 | ✅ | complete |\n| r1-w09 | [5023334,5039718) | — | ✅ | 206  | #10 / G1 | 222.774 | 223.112 | ✅ | complete |\n| r1-w10 | [5581482,5597866) | — | ✅ | 206  | #5 / G1 | 220.109 | 221.172 | ✅ | complete |\n| r1-w11 | [6139630,6156014) | — | ✅ | 206  | #17 / G1 | 222.404 | 222.518 | ✅ | complete |\n| r1-w12 | [6697779,6714163) | — | ✅ | 206  | #8 / G1 | 221.118 | 221.161 | ✅ | complete |\n| r1-w13 | [7255927,7272311) | — | ✅ | 206  | #3 / G1 | 216.92 | 217.294 | ✅ | complete |\n| r1-w14 | [7814075,7830459) | — | ✅ | 206  | #18 / G1 | 221.638 | 221.662 | ✅ | complete |\n| r1-w15 | [8372224,8388608) | — | ✅ | 206  | #15 / G1 | 221.478 | 221.516 | ✅ | complete |\n\n## 第二轮 · 原地扩容轮\n\n- 进程启动身份前后一致：True （pid=9817，boot_id=4e715f9c-4c03-47c5-b054-c1c5ecfe122d，start_ticks=16233321）\n- 门槛：`{\"at_least_15_complete\": true, \"p95_send_to_last_le_500_ms\": true, \"all_complete_within_500_ms\": true, \"third_full_new_generation\": true, \"third_full_admitted_within_500ms_after_publish\": true, \"three_full_summaries_verified\": true, \"disconnect_probe_not_delivered\": true, \"disconnect_probe_did_not_consume_serial\": true, \"subsequent_requests_got_admission\": true, \"process_identity_unchanged\": true, \"passed\": true}`\n\n### 原地发布\n\n- G1 → G2（常态交付），发布 RTT 1.284 ms\n- 发布确认 → 第三条整片接单响应：**1.228 ms**（限 500）\n- 断开探针：排队条目 wid=26，未交付=True，未消耗 serial=True\n\n### 已接单整片真实实收摘要（3 条）\n\n| 标签 | serial | 代次 | 状态 | 实收字节 | SHA-256（前16） | 摘要核对 | 发出→末字节 ms |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| r2-pair-a | 19 | G1 | 200 | 8388608 | `79f3f79d4bb02dfa` | ✅ | 2267.127 |\n| r2-pair-b | 20 | G1 | 200 | 8388608 | `79f3f79d4bb02dfa` | ✅ | 2240.931 |\n| r2-third-full | 23 | G2 | 200 | 8388608 | `79f3f79d4bb02dfa` | ✅ | 364.722 |\n\n### 16 个窗口分段时刻与分类\n\n- 完整交付 16/16；超时 0；主动断开 0；其他 0\n- 完整窗口 发出→实收末字节 p95 = **17.553 ms**，max = 17.828 ms（限 500 ms）\n- 发出→接单响应 p95 = 17.323 ms\n\n| 标签 | 区间 | 批次 | 结果 | 状态/错误 | serial/G | 接单 ms | 末字节 ms | 字节核对 | 分类 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| r2-w00 | [0,16384) | A_before_publish | ✅ | 206  | #33 / G2 | 17.545 | 17.828 | ✅ | complete |\n| r2-w01 | [558148,574532) | A_before_publish | ✅ | 206  | #25 / G2 | 16.582 | 16.613 | ✅ | complete |\n| r2-w02 | [1116296,1132680) | A_before_publish | ✅ | 206  | #28 / G2 | 17.249 | 17.462 | ✅ | complete |\n| r2-w03 | [1674444,1690828) | A_before_publish | ✅ | 206  | #27 / G2 | 15.451 | 15.482 | ✅ | complete |\n| r2-w04 | [2232593,2248977) | A_before_publish | ✅ | 206  | #29 / G2 | 16.624 | 16.744 | ✅ | complete |\n| r2-w05 | [2790741,2807125) | A_before_publish | ✅ | 206  | #21 / G2 | 11.628 | 12.094 | ✅ | complete |\n| r2-w06 | [3348889,3365273) | A_before_publish | ✅ | 206  | #24 / G2 | 11.571 | 12.474 | ✅ | complete |\n| r2-w07 | [3907037,3923421) | A_before_publish | ✅ | 206  | #22 / G2 | 10.609 | 11.283 | ✅ | complete |\n| r2-w08 | [4465186,4481570) | B_after_publish | ✅ | 206  | #26 / G2 | 3.355 | 3.717 | ✅ | complete |\n| r2-w09 | [5023334,5039718) | B_after_publish | ✅ | 206  | #31 / G2 | 4.954 | 4.981 | ✅ | complete |\n| r2-w10 | [5581482,5597866) | B_after_publish | ✅ | 206  | #36 / G2 | 4.452 | 5.103 | ✅ | complete |\n| r2-w11 | [6139630,6156014) | B_after_publish | ✅ | 206  | #30 / G2 | 2.744 | 2.838 | ✅ | complete |\n| r2-w12 | [6697779,6714163) | B_after_publish | ✅ | 206  | #32 / G2 | 3.145 | 3.169 | ✅ | complete |\n| r2-w13 | [7255927,7272311) | B_after_publish | ✅ | 206  | #34 / G2 | 3.044 | 3.068 | ✅ | complete |\n| r2-w14 | [7814075,7830459) | B_after_publish | ✅ | 206  | #35 / G2 | 3.585 | 3.722 | ✅ | complete |\n| r2-w15 | [8372224,8388608) | B_after_publish | ✅ | 206  | #37 / G2 | 3.293 | 3.327 | ✅ | complete |\n\n## 对照 · 满载超预算\n\n- 进程启动身份前后一致：True （pid=9817，boot_id=4e715f9c-4c03-47c5-b054-c1c5ecfe122d，start_ticks=16233321）\n- 门槛：`{\"all_six_windows_explicit_timeout\": true, \"timeout_result_within_500ms\": true, \"explicit_admission_timeout_code\": true, \"server_queue_timeout_events\": true, \"two_fulls_still_active_at_timeout\": true, \"control_full_delivery_longer_than_budget\": true, \"process_identity_unchanged\": true, \"passed\": true}`\n\n### 16 个窗口分段时刻与分类\n\n- 完整交付 0/16；超时 6；主动断开 0；其他 0\n- 完整窗口 发出→实收末字节 p95 = **None ms**，max = None ms（限 500 ms）\n- 发出→接单响应 p95 = None ms\n\n| 标签 | 区间 | 批次 | 结果 | 状态/错误 | serial/G | 接单 ms | 末字节 ms | 字节核对 | 分类 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| ctrl-w00 | [0,16384) | — | ⏱ 超时 | 429 admission_timeout | #- / G- | 424.667 | 424.678 | — | timeout |\n| ctrl-w01 | [1674444,1690828) | — | ⏱ 超时 | 429 admission_timeout | #- / G- | 424.525 | 424.539 | — | timeout |\n| ctrl-w02 | [2790741,2807125) | — | ⏱ 超时 | 429 admission_timeout | #- / G- | 426.52 | 426.538 | — | timeout |\n| ctrl-w03 | [5581482,5597866) | — | ⏱ 超时 | 429 admission_timeout | #- / G- | 423.379 | 423.399 | — | timeout |\n| ctrl-w04 | [7814075,7830459) | — | ⏱ 超时 | 429 admission_timeout | #- / G- | 424.328 | 424.352 | — | timeout |\n| ctrl-w05 | [8372224,8388608) | — | ⏱ 超时 | 429 admission_timeout | #- / G- | 424.591 | 424.61 | — | timeout |\n\n### 超时结果延迟（发出 → 明确超时结果）\n\n- values=[424.678, 424.539, 426.538, 423.399, 424.352, 424.61]；min=423.399，p95=426.073，max=**426.538 ms**（限 500）\n\n## 结论对照\n\n1. 自然释放轮 16 窗中至少 15 个正确完整，p95 ≤ 500 ms；两条整片实收摘要与目录/归档一致。\n2. 扩容轮第三条整片在发布确认后 500 ms 内取得新代次接单；三条整片摘要一致。\n3. 发布前断开的探针未转为交付、未占用 serial，后续 16 窗与第三片均正常接单。\n4. 满载对照中未接单窗口均在 500 ms 内收到 admission_timeout 明确结果。\n5. 各检查点 /process 的 pid/boot_id/start_ticks 一致，策略为进程内原地切换。\n"
+}

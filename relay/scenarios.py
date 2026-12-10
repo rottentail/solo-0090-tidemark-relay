@@ -72,6 +72,9 @@ def transition(probe):
         assert all(row['generation'] == slow for row in during['active'])
         busy = probe.fetch(BEAM)
         assert busy.status == 429
+        # The saturated request parks in the bounded waiting seat; it is not
+        # rejected instantly and the explicit deadline result lands ~420 ms in.
+        assert busy.elapsed_ms >= 300
         desk = probe.fetch(DESK, 'desk', (251, 12777))
         assert desk.status == 206 and desk.generation == slow
         assert probe.request('/apply', {'expected': slow, 'profile': {**profile('steady'), 'desk': 25}})[0] == 422
@@ -94,7 +97,8 @@ def transition(probe):
     if end['status'] == 'available':
         assert end['io']['rchar'] - process_before['io']['rchar'] >= 3 * seal['size']
     log = probe.get('/deliveries')
-    assert log['totals']['complete'] >= 5 and log['totals']['channel_busy'] == 1
+    assert log['totals']['complete'] >= 5
+    assert log['totals'].get('admission_timeout', 0) == 1
     return {'slow_generation': slow, 'fast_generation': fast, 'rollback': restored,
             'old': [asdict(item) for item in old], 'fresh': asdict(fresh), 'desk': asdict(desk),
             'busy': asdict(busy), 'before': process_before, 'after': end, 'switch': switched, 'delivery_history': log}

@@ -7,9 +7,10 @@ from .window import select_window
 def transfer(relay, handler, seal, query):
     window = select_window(query, seal.size)
     channel = query.get('channel', 'beam')
+    tag = handler.headers.get('X-Tide-Wait-Tag') if handler.headers is not None else None
     with open_seal(relay.catalog, seal) as medium:
         medium.seek(window.start)
-        lease = relay.control.admit(channel, seal, window)
+        lease = relay.control.admit(channel, seal, window, handler=handler, tag=tag)
         profile = lease.revision.profile
         outcome = 'io_error'
         try:

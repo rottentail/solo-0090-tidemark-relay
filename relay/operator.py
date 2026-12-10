@@ -59,11 +59,30 @@ def main():
     applying = commands.add_parser('apply')
     applying.add_argument('url')
     applying.add_argument('name', choices=['steady', 'conserve'])
+    drill = commands.add_parser('drill', help='r013 接单等待两轮演练与证据包')
+    drill.add_argument('--url', default=None)
+    drill.add_argument('--archive', type=Path, default=None)
+    drill.add_argument('--label', default='r013-self')
+    drill.add_argument('--run-dir', type=Path, default=None)
+    drill.add_argument('--out', type=Path, default=None)
     args = parser.parse_args()
     if args.command == 'verify':
         result = check(args.workflow)
     elif args.command == 'apply':
         result = {'generation': change(Probe(args.url), args.name)}
+    elif args.command == 'drill':
+        from .drill import main as drill_main
+        drill_argv = []
+        if args.url:
+            drill_argv += ['--url', args.url]
+        if args.archive:
+            drill_argv += ['--archive', str(args.archive)]
+        drill_argv += ['--label', args.label]
+        if args.run_dir:
+            drill_argv += ['--run-dir', str(args.run_dir)]
+        if args.out:
+            drill_argv += ['--out', str(args.out)]
+        raise SystemExit(drill_main(drill_argv))
     else:
         if not (0 <= args.pace <= 0.1 and 0 <= args.window_bytes <= 2**20):
             parser.error('读流参数超出可用范围')
