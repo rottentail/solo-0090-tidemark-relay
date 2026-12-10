@@ -1,0 +1,302 @@
+{
+  "stage": "replay",
+  "title": "相同初始告警复现（两阶段双 429）",
+  "started_at_wall": "2026-12-10T01:54:21.603",
+  "server": {
+    "port": 34389,
+    "pid": 10785,
+    "log": "drill/evidence/server-replay.log"
+  },
+  "process_before": {
+    "pid": 10785,
+    "captured_ns": 162882384674791,
+    "cpu_ns": 128154123,
+    "start_ticks": 16288223,
+    "threads": 2,
+    "rss_bytes": 21348352,
+    "io": {
+      "rchar": 2638687,
+      "wchar": 18874945,
+      "syscr": 250,
+      "syscw": 291,
+      "read_bytes": 86016,
+      "write_bytes": 18874945,
+      "cancelled_write_bytes": 0
+    },
+    "boot_id": "4e715f9c-4c03-47c5-b054-c1c5ecfe122d",
+    "status": "available"
+  },
+  "proc_stat_before": {
+    "pid": 10785,
+    "threads": 1,
+    "start_ticks": 16288223,
+    "rss_pages": 5212
+  },
+  "startup_policy": {
+    "generation": 1,
+    "profile": {
+      "schema": 1,
+      "name": "常态交付",
+      "chunk_bytes": 65536,
+      "pause_ms": 1,
+      "slots": 8,
+      "beam": 6,
+      "desk": 4
+    }
+  },
+  "temp_apply": {
+    "actor": "oncall-a",
+    "at_wall": "2026-12-10T01:54:21.761",
+    "request_expected": 1,
+    "request_profile": {
+      "schema": 1,
+      "name": "介质保护-总额2临时档",
+      "chunk_bytes": 32768,
+      "pause_ms": 8,
+      "slots": 2,
+      "beam": 2,
+      "desk": 2
+    },
+    "status": 200,
+    "response": {
+      "generation": 2,
+      "profile": {
+        "schema": 1,
+        "name": "介质保护-总额2临时档",
+        "chunk_bytes": 32768,
+        "pause_ms": 8,
+        "slots": 2,
+        "beam": 2,
+        "desk": 2
+      }
+    },
+    "roundtrip_ms": 0.591
+  },
+  "protect_generation": 2,
+  "beams_in_transit_confirmed": [
+    {
+      "serial": 1,
+      "channel": "beam",
+      "key": "shelf-amulet",
+      "generation": 2,
+      "expected": 8388608,
+      "admitted_ns": 162882388503936,
+      "sent": 32768
+    },
+    {
+      "serial": 2,
+      "channel": "beam",
+      "key": "shelf-amulet",
+      "generation": 2,
+      "expected": 8388608,
+      "admitted_ns": 162882389825110,
+      "sent": 32768
+    }
+  ],
+  "admitted_count_at_confirmation": 2,
+  "phase_p1_marker": {
+    "phase": "just_accepted",
+    "at_wall": "2026-12-10T01:54:21.824",
+    "active_beams": [
+      {
+        "serial": 1,
+        "channel": "beam",
+        "key": "shelf-amulet",
+        "generation": 2,
+        "expected": 8388608,
+        "admitted_ns": 162882388503936,
+        "sent": 229376
+      },
+      {
+        "serial": 2,
+        "channel": "beam",
+        "key": "shelf-amulet",
+        "generation": 2,
+        "expected": 8388608,
+        "admitted_ns": 162882389825110,
+        "sent": 229376
+      }
+    ]
+  },
+  "alert_p1_just_accepted": {
+    "beam_16k": {
+      "status": 429,
+      "generation": 0,
+      "serial": 0,
+      "length": 75,
+      "sha256": "a5e387a906dd03fe6f5b3fc04fed7493516c594911f9ce4a22c651fce8f34b0b",
+      "elapsed_ms": 0.575,
+      "start_ns": 162882450915147,
+      "end_ns": 162882451490233,
+      "content_range": ""
+    },
+    "desk_16k": {
+      "status": 429,
+      "generation": 0,
+      "serial": 0,
+      "length": 75,
+      "sha256": "a5e387a906dd03fe6f5b3fc04fed7493516c594911f9ce4a22c651fce8f34b0b",
+      "elapsed_ms": 0.809,
+      "start_ns": 162882451531400,
+      "end_ns": 162882452340321,
+      "content_range": ""
+    },
+    "both_429": true
+  },
+  "phase_p2_marker": {
+    "phase": "near_first_release",
+    "at_wall": "2026-12-10T01:54:23.989",
+    "captured_ns": 162884614698357,
+    "active_beams": [
+      {
+        "serial": 1,
+        "channel": "beam",
+        "key": "shelf-amulet",
+        "generation": 2,
+        "expected": 8388608,
+        "admitted_ns": 162882388503936,
+        "sent": 8224768
+      },
+      {
+        "serial": 2,
+        "channel": "beam",
+        "key": "shelf-amulet",
+        "generation": 2,
+        "expected": 8388608,
+        "admitted_ns": 162882389825110,
+        "sent": 8257536
+      }
+    ]
+  },
+  "alert_p2_near_release": {
+    "beam_16k": {
+      "status": 429,
+      "generation": 0,
+      "serial": 0,
+      "length": 75,
+      "sha256": "a5e387a906dd03fe6f5b3fc04fed7493516c594911f9ce4a22c651fce8f34b0b",
+      "elapsed_ms": 0.981,
+      "start_ns": 162884615500737,
+      "end_ns": 162884616481950,
+      "content_range": ""
+    },
+    "desk_16k": {
+      "status": 429,
+      "generation": 0,
+      "serial": 0,
+      "length": 75,
+      "sha256": "a5e387a906dd03fe6f5b3fc04fed7493516c594911f9ce4a22c651fce8f34b0b",
+      "elapsed_ms": 0.941,
+      "start_ns": 162884616541326,
+      "end_ns": 162884617482206,
+      "content_range": ""
+    },
+    "both_429": true
+  },
+  "original_beams_final": [
+    {
+      "label": "original-beam-1",
+      "admitted_serial": 1,
+      "receipt": {
+        "status": 200,
+        "generation": 2,
+        "serial": 1,
+        "length": 8388608,
+        "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "elapsed_ms": 2265.102,
+        "start_ns": 162882387658015,
+        "end_ns": 162884652760479,
+        "content_range": ""
+      },
+      "catalog_size": 8388608,
+      "catalog_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+      "length_complete": true,
+      "sha_matches_catalog": true,
+      "generation_pinned": 2
+    },
+    {
+      "label": "original-beam-2",
+      "admitted_serial": 2,
+      "receipt": {
+        "status": 200,
+        "generation": 2,
+        "serial": 2,
+        "length": 8388608,
+        "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "elapsed_ms": 2256.468,
+        "start_ns": 162882388173976,
+        "end_ns": 162884644642393,
+        "content_range": ""
+      },
+      "catalog_size": 8388608,
+      "catalog_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+      "length_complete": true,
+      "sha_matches_catalog": true,
+      "generation_pinned": 2
+    }
+  ],
+  "delivery_book_entries": [
+    {
+      "serial": 1,
+      "channel": "beam",
+      "key": "shelf-amulet",
+      "generation": 2,
+      "expected": 8388608,
+      "admitted_ns": 162882388503936,
+      "sent": 8388608,
+      "result": "complete",
+      "finished_ns": 162884652509436,
+      "elapsed_ms": 2264.006
+    },
+    {
+      "serial": 2,
+      "channel": "beam",
+      "key": "shelf-amulet",
+      "generation": 2,
+      "expected": 8388608,
+      "admitted_ns": 162882389825110,
+      "sent": 8388608,
+      "result": "complete",
+      "finished_ns": 162884644734394,
+      "elapsed_ms": 2254.909
+    }
+  ],
+  "deliveries_totals": {
+    "channel_busy": 4,
+    "complete": 2
+  },
+  "process_after": {
+    "pid": 10785,
+    "captured_ns": 162884654348321,
+    "cpu_ns": 361537231,
+    "start_ticks": 16288223,
+    "threads": 2,
+    "rss_bytes": 21757952,
+    "io": {
+      "rchar": 19416347,
+      "wchar": 18874945,
+      "syscr": 768,
+      "syscw": 291,
+      "read_bytes": 86016,
+      "write_bytes": 18874945,
+      "cancelled_write_bytes": 0
+    },
+    "boot_id": "4e715f9c-4c03-47c5-b054-c1c5ecfe122d",
+    "status": "available"
+  },
+  "proc_stat_after": {
+    "pid": 10785,
+    "threads": 1,
+    "start_ticks": 16288223,
+    "rss_pages": 5312
+  },
+  "identity_same_before_after": true,
+  "checks": {
+    "p1_two_429": true,
+    "p2_two_429": true,
+    "two_beams_confirmed_in_transit": true,
+    "both_original_beams_complete_correct": true,
+    "process_identity_unchanged": true
+  },
+  "ok": true
+}

@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "name": "介质保护-总额2临时档",
+  "chunk_bytes": 32768,
+  "pause_ms": 8,
+  "slots": 2,
+  "beam": 2,
+  "desk": 2
+}

@@ -1,0 +1,1065 @@
+{
+  "stage": "natural",
+  "mode": "natural",
+  "title": "自然恢复组（保持总额度 2，等待在途整片释放）",
+  "started_at_wall": "2026-12-10T01:51:54.576",
+  "server": {
+    "port": 57037,
+    "pid": 9706,
+    "log": "drill/evidence/server-natural.log"
+  },
+  "process_before": {
+    "pid": 9706,
+    "captured_ns": 162735310838799,
+    "cpu_ns": 87717582,
+    "start_ticks": 16273520,
+    "threads": 2,
+    "rss_bytes": 21397504,
+    "io": {
+      "rchar": 2638683,
+      "wchar": 18874945,
+      "syscr": 250,
+      "syscw": 291,
+      "read_bytes": 0,
+      "write_bytes": 18874945,
+      "cancelled_write_bytes": 0
+    },
+    "boot_id": "4e715f9c-4c03-47c5-b054-c1c5ecfe122d",
+    "status": "available"
+  },
+  "proc_stat_before": {
+    "pid": 9706,
+    "threads": 1,
+    "start_ticks": 16273520,
+    "rss_pages": 5224
+  },
+  "startup_policy": {
+    "generation": 1,
+    "profile": {
+      "schema": 1,
+      "name": "常态交付",
+      "chunk_bytes": 65536,
+      "pause_ms": 1,
+      "slots": 8,
+      "beam": 6,
+      "desk": 4
+    }
+  },
+  "temp_apply": {
+    "actor": "oncall-a",
+    "at_wall": "2026-12-10T01:51:54.686",
+    "request_expected": 1,
+    "request_profile": {
+      "schema": 1,
+      "name": "介质保护-总额2临时档",
+      "chunk_bytes": 32768,
+      "pause_ms": 8,
+      "slots": 2,
+      "beam": 2,
+      "desk": 2
+    },
+    "status": 200,
+    "response": {
+      "generation": 2,
+      "profile": {
+        "schema": 1,
+        "name": "介质保护-总额2临时档",
+        "chunk_bytes": 32768,
+        "pause_ms": 8,
+        "slots": 2,
+        "beam": 2,
+        "desk": 2
+      }
+    },
+    "roundtrip_ms": 0.423
+  },
+  "protect_generation": 2,
+  "idempotent_reapply": {
+    "status": 200,
+    "generation": 2,
+    "same_generation": true
+  },
+  "original_beams_setup": [
+    {
+      "serial": 1,
+      "channel": "beam",
+      "key": "shelf-amulet",
+      "generation": 2,
+      "expected": 8388608,
+      "admitted_ns": 162735313961274,
+      "sent": 32768
+    },
+    {
+      "serial": 2,
+      "channel": "beam",
+      "key": "shelf-amulet",
+      "generation": 2,
+      "expected": 8388608,
+      "admitted_ns": 162735314029733,
+      "sent": 65536
+    }
+  ],
+  "beams_confirmed_at_wall": "2026-12-10T01:51:54.696",
+  "phase_p1_marker": {
+    "phase": "just_accepted",
+    "at_wall": "2026-12-10T01:51:54.696",
+    "active_beams": [
+      {
+        "serial": 1,
+        "channel": "beam",
+        "key": "shelf-amulet",
+        "generation": 2,
+        "expected": 8388608,
+        "admitted_ns": 162735313961274,
+        "sent": 65536
+      },
+      {
+        "serial": 2,
+        "channel": "beam",
+        "key": "shelf-amulet",
+        "generation": 2,
+        "expected": 8388608,
+        "admitted_ns": 162735314029733,
+        "sent": 65536
+      }
+    ]
+  },
+  "initial_alert_pair_p1": {
+    "beam_16k": {
+      "status": 429,
+      "generation": 0,
+      "serial": 0,
+      "length": 75,
+      "sha256": "a5e387a906dd03fe6f5b3fc04fed7493516c594911f9ce4a22c651fce8f34b0b",
+      "elapsed_ms": 0.487,
+      "start_ns": 162735323268116,
+      "end_ns": 162735323754744,
+      "content_range": ""
+    },
+    "desk_16k": {
+      "status": 429,
+      "generation": 0,
+      "serial": 0,
+      "length": 75,
+      "sha256": "a5e387a906dd03fe6f5b3fc04fed7493516c594911f9ce4a22c651fce8f34b0b",
+      "elapsed_ms": 0.76,
+      "start_ns": 162735323782494,
+      "end_ns": 162735324542665,
+      "content_range": ""
+    },
+    "both_429": true,
+    "t_first_desk_429_ns": 162735324542665
+  },
+  "catalog_beam": {
+    "key": "shelf-amulet",
+    "cruise": "南坡 04",
+    "label": "远场阵列 · 低频段",
+    "size": 8388608,
+    "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f"
+  },
+  "phase_decision_marker": {
+    "phase": "near_first_release",
+    "at_wall": "2026-12-10T01:51:56.980",
+    "active_beams": [
+      {
+        "serial": 1,
+        "channel": "beam",
+        "key": "shelf-amulet",
+        "generation": 2,
+        "expected": 8388608,
+        "admitted_ns": 162735313961274,
+        "sent": 8257536
+      },
+      {
+        "serial": 2,
+        "channel": "beam",
+        "key": "shelf-amulet",
+        "generation": 2,
+        "expected": 8388608,
+        "admitted_ns": 162735314029733,
+        "sent": 8257536
+      }
+    ]
+  },
+  "decision_first_desk_429": {
+    "status": 429,
+    "generation": 0,
+    "serial": 0,
+    "length": 75,
+    "sha256": "a5e387a906dd03fe6f5b3fc04fed7493516c594911f9ce4a22c651fce8f34b0b",
+    "elapsed_ms": 0.854,
+    "start_ns": 162737607078647,
+    "end_ns": 162737607932277,
+    "content_range": ""
+  },
+  "first_success": {
+    "at_wall": "2026-12-10T01:51:57.016",
+    "monotonic_ns": 162737642819007,
+    "window": [
+      0,
+      16384
+    ],
+    "record": {
+      "key": "shelf-beacon",
+      "channel": "desk",
+      "start": 0,
+      "end": 16384,
+      "status": 206,
+      "generation": 2,
+      "serial": 4,
+      "length": 16384,
+      "sha256": "d0a2c413f922c4a888682bcb0addbb39e63a9138c7fa90adb9ed193679d342c3",
+      "expected_sha256": "d0a2c413f922c4a888682bcb0addbb39e63a9138c7fa90adb9ed193679d342c3",
+      "bytes_correct": true,
+      "client_ms": 35.74,
+      "final_fetch_elapsed_ms": 0.688,
+      "content_range": "bytes 0-16383/8388608",
+      "attempts": [
+        {
+          "status": 429,
+          "generation": 0,
+          "serial": 0,
+          "elapsed_ms": 0.854,
+          "start_ns": 162737607078647,
+          "end_ns": 162737607932277
+        },
+        {
+          "status": 429,
+          "generation": 0,
+          "serial": 0,
+          "elapsed_ms": 1.414,
+          "start_ns": 162737618868502,
+          "end_ns": 162737620282010
+        },
+        {
+          "status": 429,
+          "generation": 0,
+          "serial": 0,
+          "elapsed_ms": 1.006,
+          "start_ns": 162737627737175,
+          "end_ns": 162737628742764
+        },
+        {
+          "status": 429,
+          "generation": 0,
+          "serial": 0,
+          "elapsed_ms": 0.95,
+          "start_ns": 162737635076923,
+          "end_ns": 162737636026470
+        },
+        {
+          "status": 206,
+          "generation": 2,
+          "serial": 4,
+          "elapsed_ms": 0.688,
+          "start_ns": 162737642130753,
+          "end_ns": 162737642819007
+        }
+      ]
+    },
+    "from_first_desk_429_ms": 34.887,
+    "within_300ms": true
+  },
+  "policy_decision": {
+    "action": "retain_protection",
+    "generation": 2,
+    "profile_slots": 2,
+    "reason": "P2 阶段最近整片在 4 个块内释放，实测 300ms 内自然恢复"
+  },
+  "streak": {
+    "n": 20,
+    "first_correct_counts_as_one": true,
+    "windows": [
+      {
+        "key": "shelf-beacon",
+        "channel": "desk",
+        "start": 0,
+        "end": 16384,
+        "status": 206,
+        "generation": 2,
+        "serial": 4,
+        "length": 16384,
+        "sha256": "d0a2c413f922c4a888682bcb0addbb39e63a9138c7fa90adb9ed193679d342c3",
+        "expected_sha256": "d0a2c413f922c4a888682bcb0addbb39e63a9138c7fa90adb9ed193679d342c3",
+        "bytes_correct": true,
+        "client_ms": 35.74,
+        "final_fetch_elapsed_ms": 0.688,
+        "content_range": "bytes 0-16383/8388608",
+        "attempts": [
+          {
+            "status": 429,
+            "generation": 0,
+            "serial": 0,
+            "elapsed_ms": 0.854,
+            "start_ns": 162737607078647,
+            "end_ns": 162737607932277
+          },
+          {
+            "status": 429,
+            "generation": 0,
+            "serial": 0,
+            "elapsed_ms": 1.414,
+            "start_ns": 162737618868502,
+            "end_ns": 162737620282010
+          },
+          {
+            "status": 429,
+            "generation": 0,
+            "serial": 0,
+            "elapsed_ms": 1.006,
+            "start_ns": 162737627737175,
+            "end_ns": 162737628742764
+          },
+          {
+            "status": 429,
+            "generation": 0,
+            "serial": 0,
+            "elapsed_ms": 0.95,
+            "start_ns": 162737635076923,
+            "end_ns": 162737636026470
+          },
+          {
+            "status": 206,
+            "generation": 2,
+            "serial": 4,
+            "elapsed_ms": 0.688,
+            "start_ns": 162737642130753,
+            "end_ns": 162737642819007
+          }
+        ]
+      },
+      {
+        "key": "shelf-beacon",
+        "channel": "desk",
+        "start": 16384,
+        "end": 32768,
+        "status": 206,
+        "generation": 2,
+        "serial": 5,
+        "length": 16384,
+        "sha256": "f71304202c7903dea3bb66ef39aa042da9a447499033af0366b997b5ccec71f5",
+        "expected_sha256": "f71304202c7903dea3bb66ef39aa042da9a447499033af0366b997b5ccec71f5",
+        "bytes_correct": true,
+        "client_ms": 0.739,
+        "final_fetch_elapsed_ms": 0.723,
+        "content_range": "bytes 16384-32767/8388608",
+        "attempts": [
+          {
+            "status": 206,
+            "generation": 2,
+            "serial": 5,
+            "elapsed_ms": 0.723,
+            "start_ns": 162737643112717,
+            "end_ns": 162737643835221
+          }
+        ]
+      },
+      {
+        "key": "shelf-beacon",
+        "channel": "desk",
+        "start": 32768,
+        "end": 49152,
+        "status": 206,
+        "generation": 2,
+        "serial": 10,
+        "length": 16384,
+        "sha256": "2ac19bff01c995ba7ea3b48d25a9b08c14a29f8b313c9d699786fd692e0bfa08",
+        "expected_sha256": "2ac19bff01c995ba7ea3b48d25a9b08c14a29f8b313c9d699786fd692e0bfa08",
+        "bytes_correct": true,
+        "client_ms": 0.714,
+        "final_fetch_elapsed_ms": 0.689,
+        "content_range": "bytes 32768-49151/8388608",
+        "attempts": [
+          {
+            "status": 206,
+            "generation": 2,
+            "serial": 10,
+            "elapsed_ms": 0.689,
+            "start_ns": 162737666041049,
+            "end_ns": 162737666730469
+          }
+        ]
+      },
+      {
+        "key": "shelf-beacon",
+        "channel": "desk",
+        "start": 49152,
+        "end": 65536,
+        "status": 206,
+        "generation": 2,
+        "serial": 15,
+        "length": 16384,
+        "sha256": "deea3abaa8dcc5287b36d0b87d362f8a7ef3ed27b3622070acb0075da97c17d1",
+        "expected_sha256": "deea3abaa8dcc5287b36d0b87d362f8a7ef3ed27b3622070acb0075da97c17d1",
+        "bytes_correct": true,
+        "client_ms": 0.485,
+        "final_fetch_elapsed_ms": 0.47,
+        "content_range": "bytes 49152-65535/8388608",
+        "attempts": [
+          {
+            "status": 206,
+            "generation": 2,
+            "serial": 15,
+            "elapsed_ms": 0.47,
+            "start_ns": 162737687629832,
+            "end_ns": 162737688099376
+          }
+        ]
+      },
+      {
+        "key": "shelf-beacon",
+        "channel": "desk",
+        "start": 65536,
+        "end": 81920,
+        "status": 206,
+        "generation": 2,
+        "serial": 21,
+        "length": 16384,
+        "sha256": "52cd948b536afa4d5021f25892add94a2d7f942e80c901315b29357d2bdb9c8d",
+        "expected_sha256": "52cd948b536afa4d5021f25892add94a2d7f942e80c901315b29357d2bdb9c8d",
+        "bytes_correct": true,
+        "client_ms": 0.413,
+        "final_fetch_elapsed_ms": 0.401,
+        "content_range": "bytes 65536-81919/8388608",
+        "attempts": [
+          {
+            "status": 206,
+            "generation": 2,
+            "serial": 21,
+            "elapsed_ms": 0.401,
+            "start_ns": 162737709988202,
+            "end_ns": 162737710388913
+          }
+        ]
+      },
+      {
+        "key": "shelf-beacon",
+        "channel": "desk",
+        "start": 81920,
+        "end": 98304,
+        "status": 206,
+        "generation": 2,
+        "serial": 26,
+        "length": 16384,
+        "sha256": "a6c64f3a8a4557c87d9ba2b0a43afc250aaac168fa9285c8d3f3fcc9dec9f688",
+        "expected_sha256": "a6c64f3a8a4557c87d9ba2b0a43afc250aaac168fa9285c8d3f3fcc9dec9f688",
+        "bytes_correct": true,
+        "client_ms": 0.645,
+        "final_fetch_elapsed_ms": 0.625,
+        "content_range": "bytes 81920-98303/8388608",
+        "attempts": [
+          {
+            "status": 206,
+            "generation": 2,
+            "serial": 26,
+            "elapsed_ms": 0.625,
+            "start_ns": 162737732552241,
+            "end_ns": 162737733176911
+          }
+        ]
+      },
+      {
+        "key": "shelf-beacon",
+        "channel": "desk",
+        "start": 98304,
+        "end": 114688,
+        "status": 206,
+        "generation": 2,
+        "serial": 31,
+        "length": 16384,
+        "sha256": "60c716b95ede35319d5f73754c7345f868bb5fbab6a698b7ece5d2184fbeef32",
+        "expected_sha256": "60c716b95ede35319d5f73754c7345f868bb5fbab6a698b7ece5d2184fbeef32",
+        "bytes_correct": true,
+        "client_ms": 0.79,
+        "final_fetch_elapsed_ms": 0.769,
+        "content_range": "bytes 98304-114687/8388608",
+        "attempts": [
+          {
+            "status": 206,
+            "generation": 2,
+            "serial": 31,
+            "elapsed_ms": 0.769,
+            "start_ns": 162737753819397,
+            "end_ns": 162737754588068
+          }
+        ]
+      },
+      {
+        "key": "shelf-beacon",
+        "channel": "desk",
+        "start": 114688,
+        "end": 131072,
+        "status": 206,
+        "generation": 2,
+        "serial": 37,
+        "length": 16384,
+        "sha256": "a038d24481961fb1ee16f189b5a3f71f765ae9481d5586e575f8b7531c50cb72",
+        "expected_sha256": "a038d24481961fb1ee16f189b5a3f71f765ae9481d5586e575f8b7531c50cb72",
+        "bytes_correct": true,
+        "client_ms": 1.597,
+        "final_fetch_elapsed_ms": 1.568,
+        "content_range": "bytes 114688-131071/8388608",
+        "attempts": [
+          {
+            "status": 206,
+            "generation": 2,
+            "serial": 37,
+            "elapsed_ms": 1.568,
+            "start_ns": 162737777088440,
+            "end_ns": 162737778655948
+          }
+        ]
+      },
+      {
+        "key": "shelf-beacon",
+        "channel": "desk",
+        "start": 131072,
+        "end": 147456,
+        "status": 206,
+        "generation": 2,
+        "serial": 41,
+        "length": 16384,
+        "sha256": "43b3b8545f126baa16dd4abb9f905197fc16d4625891bf4291619bb9ef3bb536",
+        "expected_sha256": "43b3b8545f126baa16dd4abb9f905197fc16d4625891bf4291619bb9ef3bb536",
+        "bytes_correct": true,
+        "client_ms": 3.709,
+        "final_fetch_elapsed_ms": 3.669,
+        "content_range": "bytes 131072-147455/8388608",
+        "attempts": [
+          {
+            "status": 206,
+            "generation": 2,
+            "serial": 41,
+            "elapsed_ms": 3.669,
+            "start_ns": 162737799274059,
+            "end_ns": 162737802943329
+          }
+        ]
+      },
+      {
+        "key": "shelf-beacon",
+        "channel": "desk",
+        "start": 147456,
+        "end": 163840,
+        "status": 206,
+        "generation": 2,
+        "serial": 46,
+        "length": 16384,
+        "sha256": "ec6276bc2344271e1d9d0dff6988b964377c60138c5a4b6a4d86b4436c58f8e5",
+        "expected_sha256": "ec6276bc2344271e1d9d0dff6988b964377c60138c5a4b6a4d86b4436c58f8e5",
+        "bytes_correct": true,
+        "client_ms": 2.164,
+        "final_fetch_elapsed_ms": 2.133,
+        "content_range": "bytes 147456-163839/8388608",
+        "attempts": [
+          {
+            "status": 206,
+            "generation": 2,
+            "serial": 46,
+            "elapsed_ms": 2.133,
+            "start_ns": 162737823569107,
+            "end_ns": 162737825701618
+          }
+        ]
+      },
+      {
+        "key": "shelf-beacon",
+        "channel": "desk",
+        "start": 163840,
+        "end": 180224,
+        "status": 206,
+        "generation": 2,
+        "serial": 50,
+        "length": 16384,
+        "sha256": "5867c086b0f5dfb845637e41726629ba79fc41a9259e065c3fbfdc30b915cfbc",
+        "expected_sha256": "5867c086b0f5dfb845637e41726629ba79fc41a9259e065c3fbfdc30b915cfbc",
+        "bytes_correct": true,
+        "client_ms": 3.545,
+        "final_fetch_elapsed_ms": 3.505,
+        "content_range": "bytes 163840-180223/8388608",
+        "attempts": [
+          {
+            "status": 206,
+            "generation": 2,
+            "serial": 50,
+            "elapsed_ms": 3.505,
+            "start_ns": 162737848353991,
+            "end_ns": 162737851858718
+          }
+        ]
+      },
+      {
+        "key": "shelf-beacon",
+        "channel": "desk",
+        "start": 180224,
+        "end": 196608,
+        "status": 206,
+        "generation": 2,
+        "serial": 55,
+        "length": 16384,
+        "sha256": "fb3aa4b93a81628e7598bb0254ef3a78bce7af9871f53c9586ed002ef356bb3d",
+        "expected_sha256": "fb3aa4b93a81628e7598bb0254ef3a78bce7af9871f53c9586ed002ef356bb3d",
+        "bytes_correct": true,
+        "client_ms": 1.877,
+        "final_fetch_elapsed_ms": 1.855,
+        "content_range": "bytes 180224-196607/8388608",
+        "attempts": [
+          {
+            "status": 206,
+            "generation": 2,
+            "serial": 55,
+            "elapsed_ms": 1.855,
+            "start_ns": 162737875223094,
+            "end_ns": 162737877077979
+          }
+        ]
+      },
+      {
+        "key": "shelf-beacon",
+        "channel": "desk",
+        "start": 196608,
+        "end": 212992,
+        "status": 206,
+        "generation": 2,
+        "serial": 59,
+        "length": 16384,
+        "sha256": "1061f4e5e4e0ad64a61ad106c74f65b88e279b8f1f643b62d47bb7e8539944e8",
+        "expected_sha256": "1061f4e5e4e0ad64a61ad106c74f65b88e279b8f1f643b62d47bb7e8539944e8",
+        "bytes_correct": true,
+        "client_ms": 1.176,
+        "final_fetch_elapsed_ms": 1.146,
+        "content_range": "bytes 196608-212991/8388608",
+        "attempts": [
+          {
+            "status": 206,
+            "generation": 2,
+            "serial": 59,
+            "elapsed_ms": 1.146,
+            "start_ns": 162737899928852,
+            "end_ns": 162737901075109
+          }
+        ]
+      },
+      {
+        "key": "shelf-beacon",
+        "channel": "desk",
+        "start": 212992,
+        "end": 229376,
+        "status": 206,
+        "generation": 2,
+        "serial": 64,
+        "length": 16384,
+        "sha256": "fa8aeb7514eca45e67d2b15d88031bfcacec1a409060ed86bb6b291f7038c046",
+        "expected_sha256": "fa8aeb7514eca45e67d2b15d88031bfcacec1a409060ed86bb6b291f7038c046",
+        "bytes_correct": true,
+        "client_ms": 2.596,
+        "final_fetch_elapsed_ms": 2.55,
+        "content_range": "bytes 212992-229375/8388608",
+        "attempts": [
+          {
+            "status": 206,
+            "generation": 2,
+            "serial": 64,
+            "elapsed_ms": 2.55,
+            "start_ns": 162737922302431,
+            "end_ns": 162737924852528
+          }
+        ]
+      },
+      {
+        "key": "shelf-beacon",
+        "channel": "desk",
+        "start": 229376,
+        "end": 245760,
+        "status": 206,
+        "generation": 2,
+        "serial": 69,
+        "length": 16384,
+        "sha256": "4aadcd7d7978ddf411a72e00f5a2b1bacb1b1c058931f0411870bffa07a82f1d",
+        "expected_sha256": "4aadcd7d7978ddf411a72e00f5a2b1bacb1b1c058931f0411870bffa07a82f1d",
+        "bytes_correct": true,
+        "client_ms": 0.716,
+        "final_fetch_elapsed_ms": 0.695,
+        "content_range": "bytes 229376-245759/8388608",
+        "attempts": [
+          {
+            "status": 206,
+            "generation": 2,
+            "serial": 69,
+            "elapsed_ms": 0.695,
+            "start_ns": 162737946929523,
+            "end_ns": 162737947624776
+          }
+        ]
+      },
+      {
+        "key": "shelf-beacon",
+        "channel": "desk",
+        "start": 245760,
+        "end": 262144,
+        "status": 206,
+        "generation": 2,
+        "serial": 72,
+        "length": 16384,
+        "sha256": "bcf3618c6756859730fe06559e8d77dbdd621c97d736ce447b0cb5e31217f5f8",
+        "expected_sha256": "bcf3618c6756859730fe06559e8d77dbdd621c97d736ce447b0cb5e31217f5f8",
+        "bytes_correct": true,
+        "client_ms": 1.886,
+        "final_fetch_elapsed_ms": 1.845,
+        "content_range": "bytes 245760-262143/8388608",
+        "attempts": [
+          {
+            "status": 206,
+            "generation": 2,
+            "serial": 72,
+            "elapsed_ms": 1.845,
+            "start_ns": 162737968075553,
+            "end_ns": 162737969920105
+          }
+        ]
+      },
+      {
+        "key": "shelf-beacon",
+        "channel": "desk",
+        "start": 262144,
+        "end": 278528,
+        "status": 206,
+        "generation": 2,
+        "serial": 77,
+        "length": 16384,
+        "sha256": "fa587477f0e4f4e1bc12411c3de0afa1c5db15c8035a931ba5f9d42a95278194",
+        "expected_sha256": "fa587477f0e4f4e1bc12411c3de0afa1c5db15c8035a931ba5f9d42a95278194",
+        "bytes_correct": true,
+        "client_ms": 1.604,
+        "final_fetch_elapsed_ms": 1.576,
+        "content_range": "bytes 262144-278527/8388608",
+        "attempts": [
+          {
+            "status": 206,
+            "generation": 2,
+            "serial": 77,
+            "elapsed_ms": 1.576,
+            "start_ns": 162737990278506,
+            "end_ns": 162737991854682
+          }
+        ]
+      },
+      {
+        "key": "shelf-beacon",
+        "channel": "desk",
+        "start": 278528,
+        "end": 294912,
+        "status": 206,
+        "generation": 2,
+        "serial": 81,
+        "length": 16384,
+        "sha256": "84372b47f7f6bba88cba9d26deaef955ed841dd8dfadb09d60fc6d444a650944",
+        "expected_sha256": "84372b47f7f6bba88cba9d26deaef955ed841dd8dfadb09d60fc6d444a650944",
+        "bytes_correct": true,
+        "client_ms": 1.424,
+        "final_fetch_elapsed_ms": 1.285,
+        "content_range": "bytes 278528-294911/8388608",
+        "attempts": [
+          {
+            "status": 206,
+            "generation": 2,
+            "serial": 81,
+            "elapsed_ms": 1.285,
+            "start_ns": 162738014076135,
+            "end_ns": 162738015361434
+          }
+        ]
+      },
+      {
+        "key": "shelf-beacon",
+        "channel": "desk",
+        "start": 294912,
+        "end": 311296,
+        "status": 206,
+        "generation": 2,
+        "serial": 86,
+        "length": 16384,
+        "sha256": "a9b991147569440aec2eab889e095e5bfb0b0f17b1518c58104ca798595cd006",
+        "expected_sha256": "a9b991147569440aec2eab889e095e5bfb0b0f17b1518c58104ca798595cd006",
+        "bytes_correct": true,
+        "client_ms": 6.54,
+        "final_fetch_elapsed_ms": 6.512,
+        "content_range": "bytes 294912-311295/8388608",
+        "attempts": [
+          {
+            "status": 206,
+            "generation": 2,
+            "serial": 86,
+            "elapsed_ms": 6.512,
+            "start_ns": 162738037332177,
+            "end_ns": 162738043844337
+          }
+        ]
+      },
+      {
+        "key": "shelf-beacon",
+        "channel": "desk",
+        "start": 311296,
+        "end": 327680,
+        "status": 206,
+        "generation": 2,
+        "serial": 91,
+        "length": 16384,
+        "sha256": "a555ccbba19636844cbf3ad1e7f972d890a3877aa137c2963c5232aea4be36ce",
+        "expected_sha256": "a555ccbba19636844cbf3ad1e7f972d890a3877aa137c2963c5232aea4be36ce",
+        "bytes_correct": true,
+        "client_ms": 2.367,
+        "final_fetch_elapsed_ms": 2.326,
+        "content_range": "bytes 311296-327679/8388608",
+        "attempts": [
+          {
+            "status": 206,
+            "generation": 2,
+            "serial": 91,
+            "elapsed_ms": 2.326,
+            "start_ns": 162738067124004,
+            "end_ns": 162738069450225
+          }
+        ]
+      }
+    ],
+    "all_status_206": true,
+    "all_bytes_correct": true,
+    "latencies_ms": [
+      35.74,
+      0.739,
+      0.714,
+      0.485,
+      0.413,
+      0.645,
+      0.79,
+      1.597,
+      3.709,
+      2.164,
+      3.545,
+      1.877,
+      1.176,
+      2.596,
+      0.716,
+      1.886,
+      1.604,
+      1.424,
+      6.54,
+      2.367
+    ],
+    "p95_nearest_rank_ms": 6.54,
+    "p95_linear_ms": 8.0,
+    "max_ms": 35.74,
+    "wall_duration_ms": 426.667,
+    "p95_within_limit": true
+  },
+  "beam_window_load": {
+    "requests": 73,
+    "ok": 70,
+    "busy_429": 3,
+    "other": 0,
+    "bytes_correct": 70,
+    "bytes_wrong": 0,
+    "latencies_ms": [
+      0.747,
+      1.372,
+      1.006,
+      1.029,
+      0.827,
+      1.145,
+      1.132,
+      0.899,
+      1.006,
+      1.004,
+      0.82,
+      0.775,
+      0.514,
+      0.721,
+      0.634,
+      1.042,
+      0.696,
+      0.506,
+      1.03,
+      0.805,
+      0.826,
+      0.723,
+      0.578,
+      0.505,
+      1.231,
+      0.719,
+      0.977,
+      2.688,
+      2.635,
+      2.489,
+      1.788,
+      3.464,
+      3.803,
+      2.245,
+      1.159,
+      2.433,
+      3.011,
+      2.154,
+      2.848,
+      4.666,
+      1.416,
+      1.216,
+      4.772,
+      1.722,
+      1.119,
+      2.412,
+      5.886,
+      1.376,
+      1.392,
+      4.115,
+      1.612,
+      1.507,
+      1.464,
+      2.29,
+      1.475,
+      2.489,
+      4.707,
+      1.671,
+      1.27,
+      3.928,
+      2.187,
+      1.263,
+      1.447,
+      3.441,
+      1.0,
+      1.689,
+      1.19,
+      0.92,
+      7.305,
+      0.987,
+      0.727,
+      3.964,
+      3.252
+    ],
+    "duration_ms": 463.824,
+    "p95_ms": 4.666
+  },
+  "current_policy_after": {
+    "generation": 2,
+    "profile": {
+      "schema": 1,
+      "name": "介质保护-总额2临时档",
+      "chunk_bytes": 32768,
+      "pause_ms": 8,
+      "slots": 2,
+      "beam": 2,
+      "desk": 2
+    }
+  },
+  "policy_retained_generation": true,
+  "original_beams_final": [
+    {
+      "label": "original-beam-1",
+      "admitted_serial": 2,
+      "receipt": {
+        "status": 200,
+        "generation": 2,
+        "serial": 2,
+        "length": 8388608,
+        "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "elapsed_ms": 2328.158,
+        "start_ns": 162735313121270,
+        "end_ns": 162737641279707,
+        "content_range": ""
+      },
+      "catalog_size": 8388608,
+      "catalog_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+      "length_complete": true,
+      "sha_matches_catalog": true,
+      "generation_pinned": 2
+    },
+    {
+      "label": "original-beam-2",
+      "admitted_serial": 1,
+      "receipt": {
+        "status": 200,
+        "generation": 2,
+        "serial": 1,
+        "length": 8388608,
+        "sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+        "elapsed_ms": 2330.173,
+        "start_ns": 162735313295437,
+        "end_ns": 162737643468469,
+        "content_range": ""
+      },
+      "catalog_size": 8388608,
+      "catalog_sha256": "79f3f79d4bb02dfa1bffdeeacc9ca516753573d31e39bc1d79178f07df43565f",
+      "length_complete": true,
+      "sha_matches_catalog": true,
+      "generation_pinned": 2
+    }
+  ],
+  "delivery_book_entries": [
+    {
+      "serial": 2,
+      "channel": "beam",
+      "key": "shelf-amulet",
+      "generation": 2,
+      "expected": 8388608,
+      "admitted_ns": 162735314029733,
+      "sent": 8388608,
+      "result": "complete",
+      "finished_ns": 162737640924788,
+      "elapsed_ms": 2326.895
+    },
+    {
+      "serial": 1,
+      "channel": "beam",
+      "key": "shelf-amulet",
+      "generation": 2,
+      "expected": 8388608,
+      "admitted_ns": 162735313961274,
+      "sent": 8388608,
+      "result": "complete",
+      "finished_ns": 162737643510344,
+      "elapsed_ms": 2329.549
+    }
+  ],
+  "deliveries_totals": {
+    "channel_busy": 9,
+    "complete": 92
+  },
+  "process_after": {
+    "pid": 9706,
+    "captured_ns": 162738077440018,
+    "cpu_ns": 434824739,
+    "start_ticks": 16273520,
+    "threads": 2,
+    "rss_bytes": 21790720,
+    "io": {
+      "rchar": 20890895,
+      "wchar": 18874945,
+      "syscr": 858,
+      "syscw": 291,
+      "read_bytes": 0,
+      "write_bytes": 18874945,
+      "cancelled_write_bytes": 0
+    },
+    "boot_id": "4e715f9c-4c03-47c5-b054-c1c5ecfe122d",
+    "status": "available"
+  },
+  "proc_stat_after": {
+    "pid": 9706,
+    "threads": 2,
+    "start_ticks": 16273520,
+    "rss_pages": 5320
+  },
+  "identity_same_before_after": true,
+  "checks": {
+    "p1_initial_pair_both_429": true,
+    "two_original_beams_confirmed": true,
+    "both_original_beams_complete_correct": true,
+    "streak_20_windows_all_correct": true,
+    "streak_p95_within_150ms": true,
+    "beam_window_load_continued": true,
+    "process_identity_unchanged": true,
+    "first_correct_within_300ms_of_first_429": true,
+    "quota_2_retained_generation_unchanged": true,
+    "no_rollback_or_apply_after_temp": true
+  },
+  "ok": true
+}
