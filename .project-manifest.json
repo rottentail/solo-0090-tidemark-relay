@@ -26,7 +26,8 @@
       "responsibility": "文件身份、打开时长度及实际内容",
       "paths": [
         "relay/medium.py",
-        "relay/inspect_medium.py"
+        "relay/inspect_medium.py",
+        "relay/verify.py"
       ]
     },
     {
@@ -209,6 +210,26 @@
       ]
     },
     {
+      "id": "verify",
+      "name": "分段核验介质",
+      "entry": "POST /seals/{key}/verify 与 /seals/{key}/verify/{session}",
+      "success": "每轮最多 512 KiB，暂停续验，完结摘要可由完整读取独立核对",
+      "failure": "介质变化作废旧进度 409，跨片段会话 404",
+      "verification": "python3 -m relay.operator verify verification",
+      "steps": [
+        "连接上限、路由及响应头",
+        "稳定片段身份、潮次、长度与承诺摘要",
+        "文件身份、打开时长度及实际内容",
+        "实收数据、摘要和客户端时标"
+      ],
+      "module_ids": [
+        "http",
+        "catalog",
+        "medium",
+        "client"
+      ]
+    },
+    {
       "id": "live",
       "name": "浏览在途",
       "entry": "GET /live",
@@ -337,7 +358,8 @@
       "时标与系统启动身份结合",
       "摘要和文件身份二次核验",
       "有界运行记录",
-      "相同发布内容幂等"
+      "相同发布内容幂等",
+      "分段核验会话绑定介质指纹"
     ]
   }
 }

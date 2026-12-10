@@ -1,5 +1,6 @@
 import hashlib
 import json
+import math
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 from pathlib import Path
@@ -8,6 +9,10 @@ from time import monotonic, sleep
 BEAM = 'shelf-amulet'
 DESK = 'shelf-beacon'
 PROFILES = Path(__file__).resolve().parents[1] / 'profiles'
+ROUND_LIMIT = 512 * 1024
+DESK_WINDOWS = 24
+WINDOW_BYTES = 16 * 1024
+P95_BUDGET_MS = 100
 
 
 def profile(name):
@@ -98,6 +103,106 @@ def transition(probe):
     return {'slow_generation': slow, 'fast_generation': fast, 'rollback': restored,
             'old': [asdict(item) for item in old], 'fresh': asdict(fresh), 'desk': asdict(desk),
             'busy': asdict(busy), 'before': process_before, 'after': end, 'switch': switched, 'delivery_history': log}
+
+
+def verification(probe, archive):
+    process_before = probe.get('/process')
+    generation = probe.get('/live')['current']['generation']
+    roomy = {'schema': 1, 'name': '核验演练', 'chunk_bytes': 65536, 'pause_ms': 0,
+             'slots': 24, 'beam': 4, 'desk': 24}
+    status, applied = probe.request('/apply', {'expected': generation, 'profile': roomy})
+    assert status == 200, applied
+
+    seal = probe.get('/seals/' + BEAM)
+    size = seal['size']
+    assert size % ROUND_LIMIT == 0 and size >= 2 * ROUND_LIMIT
+    total_rounds = size // ROUND_LIMIT
+
+    status, first = probe.request(f'/seals/{BEAM}/verify', {'limit': ROUND_LIMIT})
+    assert status == 200, first
+    assert first['state'] == 'active' and first['confirmed'] == ROUND_LIMIT
+    token = first['session']
+    rounds = [first]
+    with ThreadPoolExecutor(max_workers=DESK_WINDOWS) as pool:
+        pending = [pool.submit(probe.fetch, BEAM, 'desk',
+                               (index * WINDOW_BYTES, (index + 1) * WINDOW_BYTES))
+                   for index in range(DESK_WINDOWS)]
+        while len(rounds) < total_rounds:
+            status, row = probe.request(f'/seals/{BEAM}/verify/{token}', {'limit': ROUND_LIMIT})
+            assert status == 200, row
+            rounds.append(row)
+            progress = probe.get(f'/seals/{BEAM}/verify/{token}')
+            assert progress['key'] == BEAM and progress['confirmed'] == len(rounds) * ROUND_LIMIT
+        receipts = [job.result() for job in pending]
+
+    assert all(row['round_bytes'] <= ROUND_LIMIT for row in rounds)
+    assert [row['confirmed'] for row in rounds] == [ROUND_LIMIT * (index + 1)
+                                                    for index in range(total_rounds)]
+    final = rounds[-1]
+    assert final['state'] == 'complete' and final['result'] == 'match'
+    assert final['observed'] == seal['sha256']
+
+    assert all(item.status == 206 and item.length == WINDOW_BYTES for item in receipts)
+    with (archive / (BEAM + '.capture')).open('rb') as source:
+        blob = source.read(DESK_WINDOWS * WINDOW_BYTES)
+    for index, item in enumerate(receipts):
+        expect = hashlib.sha256(blob[index * WINDOW_BYTES:(index + 1) * WINDOW_BYTES]).hexdigest()
+        assert item.sha256 == expect
+    latencies = sorted(item.elapsed_ms for item in receipts)
+    p95 = latencies[math.ceil(0.95 * len(latencies)) - 1]
+    assert p95 <= P95_BUDGET_MS, p95
+
+    status, full = probe.request(f'/seals/{BEAM}/inspect', {})
+    assert status == 200 and full['status'] == 'match' and full['observed'] == final['observed']
+    status, closed = probe.request(f'/seals/{BEAM}/verify/{token}', {'limit': ROUND_LIMIT})
+    assert status == 409 and closed['error'] == 'session_closed'
+
+    other = probe.get('/seals/' + DESK)
+    assert other['size'] == size and other['sha256'] != seal['sha256']
+    status, begun = probe.request(f'/seals/{DESK}/verify', {'limit': ROUND_LIMIT})
+    assert status == 200 and begun['confirmed'] == ROUND_LIMIT
+    stale_token = begun['session']
+    path = archive / (DESK + '.capture')
+    with path.open('r+b') as stream:
+        stream.seek(7)
+        original = stream.read(4096)
+        stream.seek(7)
+        stream.write(bytes(value ^ 0x5A for value in original))
+    assert path.stat().st_size == size
+
+    status, denied = probe.request(f'/seals/{DESK}/verify/{stale_token}', {'limit': ROUND_LIMIT})
+    assert status == 409 and denied['error'] == 'medium_changed'
+    stale = probe.get(f'/seals/{DESK}/verify/{stale_token}')
+    assert stale['state'] == 'stale' and stale['confirmed'] == ROUND_LIMIT and stale['observed'] is None
+    status, again = probe.request(f'/seals/{DESK}/verify/{stale_token}', {'limit': ROUND_LIMIT})
+    assert status == 409 and again['error'] == 'medium_changed'
+    status, foreign = probe.request(f'/seals/{DESK}/verify/{token}', {'limit': ROUND_LIMIT})
+    assert status == 404 and foreign['error'] == 'unknown_session'
+
+    status, renewed = probe.request(f'/seals/{DESK}/verify', {'limit': ROUND_LIMIT})
+    assert status == 200 and renewed['confirmed'] == ROUND_LIMIT
+    assert renewed['session'] != stale_token
+    row = renewed
+    while row['state'] == 'active':
+        status, row = probe.request(f'/seals/{DESK}/verify/{renewed["session"]}', {'limit': ROUND_LIMIT})
+        assert status == 200, row
+    assert row['state'] == 'complete' and row['result'] == 'mismatch'
+    with path.open('rb') as stream:
+        current = hashlib.sha256(stream.read()).hexdigest()
+    assert row['observed'] == current != other['sha256']
+    status, recheck = probe.request(f'/seals/{DESK}/inspect', {})
+    assert status == 200 and recheck['status'] == 'mismatch' and recheck['observed'] == row['observed']
+
+    with path.open('r+b') as stream:
+        stream.seek(7)
+        stream.write(original)
+    process_after = probe.get('/process')
+    assert same_process(process_before, process_after)
+    return {'rounds': total_rounds, 'round_limit': ROUND_LIMIT, 'final': final,
+            'windows': {'count': len(receipts), 'window_bytes': WINDOW_BYTES,
+                        'p95_ms': p95, 'max_ms': latencies[-1]},
+            'independent': full, 'stale': stale, 'foreign': foreign, 'closed': closed,
+            'renewed': row, 'recheck': recheck, 'before': process_before, 'after': process_after}
 
 
 def medium(probe, archive):

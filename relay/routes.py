@@ -6,6 +6,7 @@ from .inspect_medium import inspect
 from .process import sample
 from .profile import decode
 from .transfer import transfer
+from .verify import ROUND_LIMIT
 
 PREFIX = '/tide/v1'
 
@@ -32,6 +33,8 @@ def route_request(handler):
             seal = relay.catalog.get(parts[0])
             if len(parts) == 1:
                 return handler.json(asdict(seal))
+            if len(parts) == 3 and parts[1] == 'verify':
+                return handler.json(relay.verify.snapshot(seal, parts[2]))
             if parts[1:] == ['bytes']:
                 try:
                     pairs = parse_qsl(url.query, keep_blank_values=True, max_num_fields=3, strict_parsing=True)
@@ -41,9 +44,20 @@ def route_request(handler):
                 if len(pairs) != len(query) or set(query) - {'start', 'end', 'channel'}:
                     raise RelayError(400, 'invalid_query', '读流查询参数有误')
                 return transfer(relay, handler, seal, query)
-    if handler.command == 'POST' and path.startswith(PREFIX + '/seals/') and path.endswith('/inspect'):
-        key = path.removeprefix(PREFIX + '/seals/').removesuffix('/inspect')
-        return handler.json(inspect(relay.catalog, relay.catalog.get(key)))
+    if handler.command == 'POST' and path.startswith(PREFIX + '/seals/'):
+        parts = path.removeprefix(PREFIX + '/seals/').split('/')
+        seal = relay.catalog.get(parts[0])
+        if parts[1:] == ['inspect']:
+            return handler.json(inspect(relay.catalog, seal))
+        if parts[1:] == ['verify'] or (len(parts) == 3 and parts[1] == 'verify'):
+            message = handler.body()
+            if not isinstance(message, dict) or set(message) - {'limit'}:
+                raise RelayError(422, 'invalid_verify', '核验请求结构有误')
+            limit = message.get('limit', ROUND_LIMIT)
+            if type(limit) is not int or limit <= 0:
+                raise RelayError(422, 'invalid_verify', '每轮核验字节须为正整数')
+            token = parts[2] if len(parts) == 3 else None
+            return handler.json(relay.verify.advance(seal, token, min(limit, ROUND_LIMIT)))
     if handler.command == 'POST' and path in (f'{PREFIX}/apply', f'{PREFIX}/rollback'):
         message = handler.body()
         applying = path.endswith('/apply')

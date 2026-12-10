@@ -31,6 +31,10 @@
       "command": "python3 -m relay.operator verify medium"
     },
     {
+      "workflow_id": "verify",
+      "command": "python3 -m relay.operator verify verification"
+    },
+    {
       "workflow_id": "live",
       "command": "python3 -m relay.operator verify transition"
     },
